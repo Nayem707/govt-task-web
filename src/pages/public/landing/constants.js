@@ -13,20 +13,14 @@ export const steps = [
   {
     title: 'Check if the new e-Passport is already available in your area',
     body: 'Confirm that e-Passport services are open at an office near you before you start.',
-    actionLabel: 'List of functional e-Passport Offices',
-    actionHref: OFFICIAL,
   },
   {
     title: 'Fill in your e-Passport application online',
     body: 'Complete the online form carefully and review every detail before submitting.',
-    actionLabel: 'For Online Application Click Here',
-    actionHref: OFFICIAL,
   },
   {
     title: 'Pay passport fees',
     body: 'Pay the applicable fee using the payment options and banks listed on the official portal.',
-    actionLabel: 'For Passport Fees and Bank List Click Here',
-    actionHref: OFFICIAL,
   },
   {
     title: 'Visit your Passport Office for biometric enrolment',
