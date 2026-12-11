@@ -1,5 +1,20 @@
 import { OFFICIAL, steps } from '../constants'
-import { ChevronRight } from '../icons'
+import {
+  CardIcon,
+  ChevronRight,
+  DocumentIcon,
+  FingerprintIcon,
+  MapPinIcon,
+  PassportCollectIcon,
+} from '../icons'
+
+const stepVisuals = [
+  { icon: MapPinIcon, tone: 'bg-sky-100 text-sky-700' },
+  { icon: DocumentIcon, tone: 'bg-violet-100 text-violet-700' },
+  { icon: CardIcon, tone: 'bg-emerald-100 text-emerald-700' },
+  { icon: FingerprintIcon, tone: 'bg-amber-100 text-amber-700' },
+  { icon: PassportCollectIcon, tone: 'bg-brand-100 text-brand-700' },
+]
 
 export default function HowItWorksSection() {
   return (
@@ -85,6 +100,9 @@ export default function HowItWorksSection() {
 
           {steps.map((step, index) => {
             const isLast = index === steps.length - 1
+            const visual = stepVisuals[index] || stepVisuals[0]
+            const Icon = visual.icon
+
             return (
               <li
                 key={step.title}
@@ -105,24 +123,33 @@ export default function HowItWorksSection() {
                     className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-gradient-to-br from-brand-100 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
 
-                  <div className="relative">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-700 ring-1 ring-brand-700/10">
-                        Step {index + 1}
-                      </span>
-                      {isLast && (
-                        <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-600/15">
-                          Final
+                  <div className="relative flex items-start gap-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-700 ring-1 ring-brand-700/10">
+                          Step {index + 1}
                         </span>
-                      )}
+                        {isLast && (
+                          <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-600/15">
+                            Final
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="mt-3 text-lg font-bold leading-snug tracking-tight text-ink-900 sm:text-xl">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-pretty leading-relaxed text-ink-600">
+                        {step.body}
+                      </p>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-bold leading-snug tracking-tight text-ink-900 sm:text-xl">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-pretty leading-relaxed text-ink-600">
-                      {step.body}
-                    </p>
+                    <span
+                      className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl sm:h-14 sm:w-14 ${visual.tone}`}
+                      aria-hidden="true"
+                    >
+                      <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                    </span>
                   </div>
                 </div>
               </li>

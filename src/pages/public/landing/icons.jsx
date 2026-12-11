@@ -124,3 +124,22 @@ export function BuildingIcon(props) {
     </Svg>
   )
 }
+
+export function MapPinIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </Svg>
+  )
+}
+
+export function PassportCollectIcon(props) {
+  return (
+    <Svg {...props}>
+      <rect x="5" y="2.5" width="14" height="19" rx="2" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M8.5 17h7" />
+    </Svg>
+  )
+}
