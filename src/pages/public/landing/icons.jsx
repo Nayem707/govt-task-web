@@ -143,3 +143,57 @@ export function PassportCollectIcon(props) {
     </Svg>
   )
 }
+
+export function GlobeIcon(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
+    </Svg>
+  )
+}
+
+export function ClockIcon(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </Svg>
+  )
+}
+
+export function BankIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M4 18h16M12 3l9 7H3l9-7z" />
+    </Svg>
+  )
+}
+
+export function UsersIcon(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3 19c0-3 2.5-5 6-5s6 2 6 5" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M21 19c0-2.2-1.5-3.8-4-4.5" />
+    </Svg>
+  )
+}
+
+export function WalletIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+      <path d="M16 12h.01M3 10h18" />
+    </Svg>
+  )
+}
+
+export function BoltFastIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+    </Svg>
+  )
+}

@@ -1,76 +1,141 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { OFFICIAL } from '../landing/constants'
-import { ChevronRight } from '../landing/icons'
 import OfficialCta from '../shared/OfficialCta.jsx'
 import PageHero from '../shared/PageHero.jsx'
 
-const contacts = [
-  {
-    title: 'Official helpline & support',
-    body: 'Find phone numbers, email options and office guidance on the government portal.',
-    href: OFFICIAL,
-    external: true,
-    action: 'Open contact & support',
-  },
-  {
-    title: 'Application steps',
-    body: 'Review the 5 steps before contacting support about process questions.',
-    href: '/steps',
-    action: 'View 5 steps',
-  },
-  {
-    title: 'Instructions & documents',
-    body: 'Check what to prepare before your biometric appointment.',
-    href: '/instructions',
-    action: 'View instructions',
-  },
-]
+const initialForm = {
+  applicationId: '',
+  fullName: '',
+  email: '',
+  problem: '',
+}
 
 export default function Contact() {
+  const [form, setForm] = useState(initialForm)
+
+  function updateField(field) {
+    return (event) => {
+      setForm((current) => ({ ...current, [field]: event.target.value }))
+    }
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    window.open(OFFICIAL, '_blank', 'noopener,noreferrer')
+  }
+
   return (
     <main>
       <PageHero
         eyebrow="CONTACT"
         title="Contact"
-        description="Need help with your application? Use official support channels and helpful guides below."
+        description="Home / Contact — send a support request about your e-Passport application."
       />
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
-        <div className="grid gap-4 md:grid-cols-3">
-          {contacts.map(({ title, body, href, external, action }) => (
-            <article
-              key={title}
-              className="flex flex-col rounded-3xl border border-ink-100 bg-white p-6"
+
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+        <nav className="mb-8 text-sm text-ink-500">
+          <Link to="/" className="hover:text-brand-800">
+            Home
+          </Link>
+          <span className="mx-2">/</span>
+          <span className="font-medium text-ink-800">Contact</span>
+        </nav>
+
+        <section className="rounded-3xl border border-ink-100 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">Contact</h2>
+          <p className="mt-2 text-ink-600">
+            Fill in the form below. Live support is handled on the official portal.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div>
+              <label
+                htmlFor="applicationId"
+                className="block text-sm font-semibold text-ink-800"
+              >
+                Application ID / Online Registration ID
+              </label>
+              <input
+                id="applicationId"
+                name="applicationId"
+                type="text"
+                value={form.applicationId}
+                onChange={updateField('applicationId')}
+                placeholder="Please state the OID if you have an application"
+                autoComplete="off"
+                className="mt-2 w-full rounded-xl border border-ink-300 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="fullName" className="block text-sm font-semibold text-ink-800">
+                Full Name
+              </label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                value={form.fullName}
+                onChange={updateField('fullName')}
+                placeholder="Given name & Surname"
+                autoComplete="name"
+                required
+                className="mt-2 w-full rounded-xl border border-ink-300 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="email" className="block text-sm font-semibold text-ink-800">
+                Email address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={form.email}
+                onChange={updateField('email')}
+                placeholder="Email address of account holder"
+                autoComplete="email"
+                required
+                className="mt-2 w-full rounded-xl border border-ink-300 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="problem" className="block text-sm font-semibold text-ink-800">
+                Please describe your problem
+              </label>
+              <textarea
+                id="problem"
+                name="problem"
+                rows={6}
+                value={form.problem}
+                onChange={updateField('problem')}
+                placeholder="Please describe your problem"
+                required
+                className="mt-2 w-full resize-y rounded-xl border border-ink-300 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-800 px-6 py-3 text-base font-semibold text-white transition hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-auto"
             >
-              <h2 className="text-lg font-bold text-ink-900">{title}</h2>
-              <p className="mt-2 flex-1 text-sm text-ink-600">{body}</p>
-              {external ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 hover:text-brand-900"
-                >
-                  {action}
-                  <ChevronRight className="h-4 w-4" />
-                </a>
-              ) : (
-                <Link
-                  to={href}
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 hover:text-brand-900"
-                >
-                  {action}
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
-              )}
-            </article>
-          ))}
-        </div>
+              Post Request
+            </button>
+          </form>
+
+          <p className="mt-5 text-sm text-ink-500">
+            This concept form opens the official portal. Support tickets are not stored on this site.
+          </p>
+        </section>
 
         <div className="mt-10">
           <OfficialCta
-            title="Get help on the official portal"
-            body="Helpline numbers, office locations and support options are published by the authorities."
-            button="Contact & support"
+            title="Need official contact & support?"
+            body="Helpline numbers and support options are published on epassport.gov.bd."
+            button="Open official support"
           />
         </div>
       </div>

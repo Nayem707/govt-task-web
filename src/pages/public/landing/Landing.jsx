@@ -19,7 +19,7 @@ export default function Landing() {
       <HeroSection />
       <ServicesSection />
       <HowItWorksSection />
-      <DocumentsNoticesSection />
+      {/* <DocumentsNoticesSection /> */}
       <FaqSection />
       <HelpSection />
     </main>
