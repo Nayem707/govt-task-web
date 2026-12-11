@@ -1,64 +1,183 @@
+import { Link } from 'react-router'
 import { OFFICIAL } from '../landing/constants'
-import { CardIcon, ChevronRight } from '../landing/icons'
+import { ChevronRight } from '../landing/icons'
 import OfficialCta from '../shared/OfficialCta.jsx'
 import PageHero from '../shared/PageHero.jsx'
+import {
+  bangladeshFees,
+  deliveryNotes,
+  govEmployeeNotes,
+  missionGeneralFees,
+  missionLaborStudentFees,
+  paymentMethods,
+  receiptLinks,
+} from './content.js'
 
-const feeNotes = [
-  {
-    title: 'Fees depend on passport type',
-    body: 'Ordinary, official and other categories may have different amounts and delivery options.',
-  },
-  {
-    title: 'Pay only through listed channels',
-    body: 'Use the bank list and payment methods shown during the official application flow.',
-  },
-  {
-    title: 'Keep your payment receipt',
-    body: 'You may need proof of payment when you visit for biometric enrolment.',
-  },
-]
+function FeeTable({ title, groups }) {
+  return (
+    <section className="mt-12">
+      <h2 className="text-xl font-extrabold tracking-tight text-ink-900 sm:text-2xl">
+        {title}
+      </h2>
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
+        {groups.map((group) => (
+          <article
+            key={group.title}
+            className="overflow-hidden rounded-3xl border border-ink-100 bg-white"
+          >
+            <div className="border-b border-ink-100 bg-ink-100/50 px-5 py-4">
+              <h3 className="font-bold text-ink-900">{group.title}</h3>
+            </div>
+            <ul className="divide-y divide-ink-100">
+              {group.rows.map(([label, amount]) => (
+                <li
+                  key={label}
+                  className="flex items-center justify-between gap-4 px-5 py-3.5"
+                >
+                  <span className="text-sm text-ink-600">{label}</span>
+                  <span className="shrink-0 text-sm font-bold text-brand-800">
+                    {amount}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 export default function Fees() {
   return (
     <main>
       <PageHero
         eyebrow="FEES"
-        title="Passport fees"
-        description="Payment information and options for your e-Passport application."
+        title="e-Passport Fees and Payment Options"
+        description="Home / Passport fees — payment methods, delivery times and current fee schedules."
+        meta="Last updated: 12 July 2026"
       />
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
-        <div className="grid gap-4 md:grid-cols-3">
-          {feeNotes.map(({ title, body }) => (
-            <article
-              key={title}
-              className="rounded-3xl border border-ink-100 bg-white p-6"
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-emerald-100 text-emerald-700">
-                <CardIcon />
-              </span>
-              <h2 className="mt-4 text-lg font-bold text-ink-900">{title}</h2>
-              <p className="mt-2 text-sm text-ink-600">{body}</p>
-            </article>
-          ))}
-        </div>
 
-        <div className="mt-8">
-          <a
-            href={OFFICIAL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-900"
-          >
-            For Passport Fees and Bank List Click Here
-            <ChevronRight className="h-4 w-4" />
-          </a>
-        </div>
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
+        <nav className="mb-8 text-sm text-ink-500">
+          <Link to="/" className="hover:text-brand-800">
+            Home
+          </Link>
+          <span className="mx-2">/</span>
+          <span className="font-medium text-ink-800">Passport fees</span>
+        </nav>
 
-        <div className="mt-10">
+        <section className="rounded-3xl border border-ink-100 bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-extrabold text-ink-900">e-Passport Payment</h2>
+          <p className="mt-2 text-ink-600">
+            e-Passport fees can be paid in the following ways:
+          </p>
+
+          <div className="mt-6 space-y-5">
+            <div className="rounded-2xl bg-ink-100/60 p-5">
+              <h3 className="font-bold text-ink-900">1. Online</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                Through <strong>A-Challan</strong>, <strong>DGePay</strong> and{' '}
+                <strong>ShurjoPay</strong>.
+              </p>
+              <p className="mt-2 text-sm text-ink-500">
+                Payment option: {paymentMethods}
+              </p>
+              <ul className="mt-4 space-y-2">
+                {receiptLinks.map(({ label }) => (
+                  <li key={label}>
+                    <a
+                      href={OFFICIAL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-800 hover:text-brand-900"
+                    >
+                      To check and download online payment slip for {label} Click here
+                      <ChevronRight className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-ink-100/60 p-5">
+              <h3 className="font-bold text-ink-900">2. Offline</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                Can be paid at any government or private banks through A-Challan.
+              </p>
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <a
+                  href={OFFICIAL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-800 hover:text-brand-900"
+                >
+                  For Self payment Click Here
+                  <ChevronRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={OFFICIAL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-800 hover:text-brand-900"
+                >
+                  To check and download offline payment slip (aChallan) Click Here
+                  <ChevronRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-10 rounded-3xl border border-ink-100 bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-extrabold text-ink-900">Note</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {deliveryNotes.map(({ title, body }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-ink-100 bg-ink-100/40 p-4"
+              >
+                <h3 className="font-bold text-brand-800">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">{body}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl bg-brand-50 p-5 ring-1 ring-brand-700/10">
+            <h3 className="font-bold text-ink-900">
+              Govt employees who have No Objection Certificate (NOC) / Retirement document (PRL)
+            </h3>
+            <ul className="mt-3 space-y-2">
+              {govEmployeeNotes.map((item, index) => (
+                <li key={item} className="flex gap-2 text-sm text-ink-700">
+                  <span className="font-semibold text-brand-800">
+                    {String.fromCharCode(97 + index)}.
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <FeeTable
+          title="e-Passport fees for inside Bangladesh (Including 15% VAT)"
+          groups={bangladeshFees}
+        />
+        <FeeTable
+          title="e-Passport fees for Bangladesh Mission's General Applicants"
+          groups={missionGeneralFees}
+        />
+        <FeeTable
+          title="e-Passport fees for Bangladesh Mission's Labors and Students"
+          groups={missionLaborStudentFees}
+        />
+
+        <div className="mt-12">
           <OfficialCta
-            title="See current fees on the official portal"
-            body="Amounts and bank lists can change. Always check the live fee schedule before paying."
-            button="Open fee information"
+            title="Confirm fees on the official portal"
+            body="Amounts and payment channels can change. Always verify the live schedule before paying."
+            button="Open official fee information"
           />
         </div>
       </div>
