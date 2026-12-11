@@ -3,7 +3,7 @@ import { OFFICIAL } from '../constants'
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-l from-green-900 via-green-800 to-transparent text-ink-900">
+    <section className="relative overflow-hidden bg-gradient-to-l from-green-500 via-green-200 to-transparent text-ink-900">
       <img
         src="/images/hero-bg.png"
         alt=""

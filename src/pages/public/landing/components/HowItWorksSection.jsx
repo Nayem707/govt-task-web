@@ -27,7 +27,7 @@ export default function HowItWorksSection() {
         <div className="absolute -right-24 bottom-40 h-96 w-96 rounded-full bg-ink-300/20 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-28">
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-28">
         {/* Hero header */}
         <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
           <div className="max-w-2xl">
@@ -89,7 +89,7 @@ export default function HowItWorksSection() {
         </div>
 
         {/* Timeline */}
-        <ol className="relative mx-auto mt-16 max-w-4xl">
+        <ol className="relative mx-auto mt-16 max-w-6xl">
           {/* Animated connector */}
           <div
             aria-hidden="true"
@@ -158,8 +158,8 @@ export default function HowItWorksSection() {
         </ol>
 
         {/* CTA — split panel */}
-        <div className="mx-auto mt-16 max-w-4xl">
-          <div className="relative overflow-hidden rounded-[2rem] border border-ink-900/10 bg-ink-900 p-1 shadow-2xl shadow-ink-900/20">
+        <div className="mx-auto mt-16 max-w-7xl">
+          <div className="relative overflow-hidden rounded-[2rem] bg-green-100 p-1 shadow-2xl shadow-gray-800/20">
             {/* Inner gradient frame */}
             <div className="relative overflow-hidden rounded-[1.85rem] bg-gradient-to-br from-brand-800 via-brand-900 to-ink-900 p-8 sm:p-10">
               {/* Decorative rings */}
