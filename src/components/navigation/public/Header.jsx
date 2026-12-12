@@ -30,9 +30,9 @@ export default function Header() {
 
   return (
     <header className="border-ink-100 sticky top-0 z-40 border-b bg-white/90 backdrop-blur">
-      <div className="bg-[#006329] text-white">
-        <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-3 sm:min-h-[50px]">
-          <div className="flex items-center gap-2">
+      <div className="bg-brand-800 text-white">
+        <div className="mx-auto flex h-16 min-h-20 max-w-7xl items-center justify-between gap-3 px-2 sm:min-h-[50px]">
+          <div className="flex items-center">
             <img
               src="/images/logo-left-sm.png"
               alt="Bangladesh national emblem"
@@ -44,7 +44,7 @@ export default function Header() {
               People&apos;s Republic of Bangladesh
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             <p className="text-right text-[11px] leading-tight font-bold sm:text-sm">
               Department of
               <br />
@@ -53,7 +53,7 @@ export default function Header() {
             <img
               src="/images/logo-right-sm.png"
               alt="Department of Immigration and Passports emblem"
-              className="h-10 w-10 shrink-0 object-contain sm:h-14 sm:w-14"
+              className="h-10 w-10 shrink-0 object-contain p-1 sm:h-14 sm:w-14"
             />
           </div>
         </div>

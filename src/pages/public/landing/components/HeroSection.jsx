@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { OFFICIAL } from "../constants";
+import Button from "../../../../components/ui/Button.jsx";
 import FadeIn from "./FadeIn.jsx";
 
 export default function HeroSection() {
@@ -31,31 +32,31 @@ export default function HeroSection() {
             অনলাইনে আবেদন করুন, অ্যাপয়েন্টমেন্ট নিন এবং আবেদনের অবস্থা দেখুন।
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
+            <Button
               href={OFFICIAL}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-brand-800 hover:bg-brand-900 focus-visible:outline-brand-600 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold text-white shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
+              className="w-full sm:w-auto"
             >
-              Start application
               <svg
-                className="h-4 w-4 shrink-0"
+                className="relative mr-2 h-5 w-5 text-white"
                 fill="none"
-                viewBox="0 0 24 24"
                 stroke="currentColor"
-                strokeWidth={2.25}
+                viewBox="0 0 24 24"
                 aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                  strokeWidth="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7"
                 />
               </svg>
+              Start application
               <span className="sr-only">
                 (opens official portal in a new tab)
               </span>
-            </a>
+            </Button>
             <Link
               to="/steps"
               className="border-brand-700/35 text-brand-800 hover:border-brand-700 hover:bg-brand-50 focus-visible:outline-brand-600 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border bg-white/90 px-6 py-3.5 text-base font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
