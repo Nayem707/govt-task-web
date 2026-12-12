@@ -74,9 +74,9 @@ export function ShieldIcon(props) {
   )
 }
 
-export function CheckIcon() {
+export function CheckIcon({ className = 'h-5 w-5 shrink-0 text-brand-600' }) {
   return (
-    <Svg className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" strokeWidth={2.5}>
+    <Svg className={className} strokeWidth={2.5}>
       <path d="m5 12 5 5L20 7" />
     </Svg>
   )
