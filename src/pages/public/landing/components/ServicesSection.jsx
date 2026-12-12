@@ -21,36 +21,36 @@ const primaryService = {
 
 const services = [
   {
-    title: "5 STEPS TO e‑PASSPORT",
-    body: "Information about all application steps",
+    title: "ই-পাসপোর্টের ৫টি ধাপ",
+    body: "আবেদনের সব ধাপ সম্পর্কে বিস্তারিত তথ্য",
     to: "/steps",
     icon: StepsIcon,
     tone: "bg-amber-100 text-sky-700",
   },
   {
-    title: "Urgent applications",
-    body: "Need a passport quickly?",
+    title: "জরুরি আবেদন",
+    body: "দ্রুত পাসপোর্ট প্রয়োজন?",
     to: "/urgent",
     icon: BoltIcon,
     tone: "bg-amber-100 text-sky-700",
   },
   {
-    title: "Instructions",
-    body: "Have a look before applying",
+    title: "নির্দেশাবলী",
+    body: "আবেদনের আগে একবার দেখে নিন",
     to: "/instructions",
     icon: BookIcon,
     tone: "bg-sky-100 text-sky-700",
   },
   {
-    title: "Passport fees",
-    body: "Payment information and options",
+    title: "পাসপোর্ট ফি",
+    body: "পেমেন্ট সংক্রান্ত তথ্য ও মাধ্যমসমূহ",
     to: "/fees",
     icon: CardIcon,
     tone: "bg-green-100 text-sky-700",
   },
   {
-    title: "Check status",
-    body: "Track progress and delivery",
+    title: "স্ট্যাটাস চেক করুন",
+    body: "আবেদনের অগ্রগতি ও ডেলিভারি ট্র্যাক করুন",
     to: "/status",
     icon: SearchIcon,
     tone: "bg-green-100 text-sky-700",
@@ -86,24 +86,26 @@ export default function ServicesSection() {
     <section id="services" className="bg-ink-100/40 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
         <div className="max-w-2xl">
-          <p className="text-brand-700 text-sm font-semibold">SERVICES</p>
+          <p className="text-brand-700 text-sm font-semibold">সেবাসমূহ</p>
           <h2 className="text-ink-900 mt-2 text-3xl font-extrabold tracking-tight">
-            Choose what you need
+            আপনার প্রয়োজনীয় সেবা বেছে নিন
           </h2>
           <p className="text-ink-500 mt-3">
-            Quick links to apply, learn the steps, check fees, and find office
-            guidance.
+            আবেদন শুরু করতে, ধাপগুলো জানতে, ফি যাচাই করতে এবং অফিস সংক্রান্ত নির্দেশনা
+            পেতে দ্রুত লিংক।
           </p>
         </div>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
-          <img
-            src="/images/services-apply-bg.jpg"
-            alt=""
-            aria-hidden="true"
-            className="ring-brand-800 ring-offset-brand-100 min-h-[300px] w-full rounded-3xl object-cover object-center ring-2 ring-offset-2 transition duration-500 group-hover:scale-105 lg:col-span-5"
-            draggable={false}
-          />
+          <div className="ring-brand-800 ring-offset-brand-100 relative min-h-[200px] overflow-hidden rounded-3xl ring-2 ring-offset-2 lg:col-span-5">
+            <img
+              src="/images/services-passport-office.jpeg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              draggable={false}
+            />
+          </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
             {services.map((service) => (
               <ServiceRow key={service.title} {...service} />
