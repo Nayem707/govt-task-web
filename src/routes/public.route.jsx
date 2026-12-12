@@ -1,5 +1,4 @@
 import { Route } from 'react-router'
-import { EPassportLayout } from '../components/layouts/epassport'
 import { PublicLayout } from '../components/layouts/public'
 import { About } from '../pages/public/about'
 import { Contact } from '../pages/public/contact'
@@ -11,18 +10,14 @@ import { Steps } from '../pages/public/steps'
 import { Urgent } from '../pages/public/urgent'
 
 export const publicRoutes = (
-  <>
-    <Route element={<EPassportLayout />}>
-      <Route index element={<Landing />} />
-      <Route path="steps" element={<Steps />} />
-      <Route path="urgent" element={<Urgent />} />
-      <Route path="instructions" element={<Instructions />} />
-      <Route path="fees" element={<Fees />} />
-      <Route path="status" element={<Status />} />
-      <Route path="contact" element={<Contact />} />
-    </Route>
-    <Route element={<PublicLayout />}>
-      <Route path="about" element={<About />} />
-    </Route>
-  </>
+  <Route element={<PublicLayout />}>
+    <Route index element={<Landing />} />
+    <Route path="steps" element={<Steps />} />
+    <Route path="urgent" element={<Urgent />} />
+    <Route path="instructions" element={<Instructions />} />
+    <Route path="fees" element={<Fees />} />
+    <Route path="status" element={<Status />} />
+    <Route path="contact" element={<Contact />} />
+    <Route path="about" element={<About />} />
+  </Route>
 )

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
-import { OFFICIAL, nav } from "../constants";
-import { Svg } from "../icons";
+import { OFFICIAL, nav } from "../../../pages/public/landing/constants";
+import { Svg } from "../../../pages/public/landing/icons";
 
 function navClass({ isActive }) {
   return [
