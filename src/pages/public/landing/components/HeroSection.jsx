@@ -39,7 +39,7 @@ export default function HeroSection() {
               className="w-full sm:w-auto"
             >
               <svg
-                className="relative mr-2 h-5 w-5 text-white"
+                className="block h-5 w-5 shrink-0 text-white"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -59,9 +59,31 @@ export default function HeroSection() {
             </Button>
             <Link
               to="/steps"
-              className="border-brand-700/35 text-brand-800 hover:border-brand-700 hover:bg-brand-50 focus-visible:outline-brand-600 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border bg-white/90 px-6 py-3.5 text-base font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
+              className="group border-ink-300 text-ink-700 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-800 focus-visible:ring-brand-500 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border bg-white px-6 py-3.5 text-base font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-0 sm:w-auto"
             >
+              <span className="bg-brand-100 text-brand-700 group-hover:bg-brand-600 grid h-5 w-5 place-items-center rounded-full transition group-hover:text-white">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-3 w-3"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
               See how it works
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </Link>
           </div>
           <p className="text-ink-500 mt-3 text-sm">
@@ -73,7 +95,6 @@ export default function HeroSection() {
         <FadeIn
           className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center lg:max-w-none lg:justify-end"
           delay={0.12}
-          hover
         >
           <img
             src="/images/passports.png?v=5"
