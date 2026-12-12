@@ -1,38 +1,70 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
-import { OFFICIAL, nav } from '../constants'
-import { Svg } from '../icons'
+import { useState } from "react";
+import { Link, NavLink } from "react-router";
+import { OFFICIAL, nav } from "../constants";
+import { Svg } from "../icons";
 
 function navClass({ isActive }) {
   return [
-    'rounded-lg px-2.5 py-2 whitespace-nowrap transition',
+    "rounded-lg px-2.5 py-2 whitespace-nowrap transition",
     isActive
-      ? 'bg-brand-50 font-semibold text-brand-800'
-      : 'hover:bg-brand-50 hover:text-brand-800',
-  ].join(' ')
+      ? "bg-brand-50 font-semibold text-brand-800"
+      : "hover:bg-brand-50 hover:text-brand-800",
+  ].join(" ");
 }
 
 function mobileNavClass({ isActive }) {
   return [
-    'rounded-lg px-3 py-2.5 transition',
+    "rounded-lg px-3 py-2.5 transition",
     isActive
-      ? 'bg-brand-50 font-semibold text-brand-800'
-      : 'hover:bg-brand-50 hover:text-brand-800',
-  ].join(' ')
+      ? "bg-brand-50 font-semibold text-brand-800"
+      : "hover:bg-brand-50 hover:text-brand-800",
+  ].join(" ");
 }
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
-    setMenuOpen(false)
+    setMenuOpen(false);
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/90 backdrop-blur">
+    <header className="border-ink-100 sticky top-0 z-40 border-b bg-white/90 backdrop-blur">
+      <div className="bg-[#006329] text-white">
+        <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-3 sm:min-h-[50px]">
+          <div className="flex items-center gap-2">
+            <img
+              src="/images/logo-left-sm.png"
+              alt="Bangladesh national emblem"
+              className="h-10 w-10 shrink-0 object-contain p-2 sm:h-16 sm:w-16"
+            />
+            <p className="text-[11px] leading-tight font-bold sm:text-sm">
+              Government of the
+              <br />
+              People&apos;s Republic of Bangladesh
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <p className="text-right text-[11px] leading-tight font-bold sm:text-sm">
+              Department of
+              <br />
+              Immigration &amp; Passports
+            </p>
+            <img
+              src="/images/logo-right-sm.png"
+              alt="Department of Immigration and Passports emblem"
+              className="h-10 w-10 shrink-0 object-contain sm:h-14 sm:w-14"
+            />
+          </div>
+        </div>
+      </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5" onClick={closeMenu}>
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-800 text-white">
+        <Link
+          to="/"
+          className="flex shrink-0 items-center gap-2.5"
+          onClick={closeMenu}
+        >
+          <span className="bg-brand-800 grid h-9 w-9 place-items-center rounded-xl text-white">
             <Svg className="h-5 w-5">
               <rect x="5" y="2.5" width="14" height="19" rx="2" />
               <circle cx="12" cy="10" r="3" />
@@ -40,13 +72,17 @@ export default function Header() {
             </Svg>
           </span>
           <span className="leading-tight">
-            <span className="block text-[15px] font-bold">E-Passport Portal</span>
-            <span className="block text-[11px] text-ink-500">ই-পাসপোর্ট অনলাইন সেবা</span>
+            <span className="block text-[15px] font-bold">
+              E-Passport Portal
+            </span>
+            <span className="text-ink-500 block text-[11px]">
+              ই-পাসপোর্ট অনলাইন সেবা
+            </span>
           </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-0.5 text-[13px] font-medium text-ink-700 xl:flex"
+          className="text-ink-700 hidden items-center gap-0.5 text-[13px] font-medium xl:flex"
           aria-label="Main"
         >
           {nav.map(({ to, label }) => (
@@ -59,7 +95,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="hidden items-center gap-1 rounded-lg border border-ink-300 px-3 py-1.5 text-sm font-semibold hover:bg-ink-100 lg:inline-flex"
+            className="border-ink-300 hover:bg-ink-100 hidden items-center gap-1 rounded-lg border px-3 py-1.5 text-sm font-semibold lg:inline-flex"
             aria-label="Language"
           >
             <Svg className="h-4 w-4">
@@ -72,15 +108,15 @@ export default function Header() {
             href={OFFICIAL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-lg bg-brand-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900 sm:inline-flex"
+            className="bg-brand-800 hover:bg-brand-900 hidden rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition sm:inline-flex"
           >
             Apply now
           </a>
           <button
             id="menuBtn"
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-lg border border-ink-300 xl:hidden"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            className="border-ink-300 grid h-10 w-10 place-items-center rounded-lg border xl:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
@@ -92,7 +128,7 @@ export default function Header() {
       </div>
       <div
         id="mobileNav"
-        className={`${menuOpen ? '' : 'hidden'} border-t border-ink-100 bg-white xl:hidden`}
+        className={`${menuOpen ? "" : "hidden"} border-ink-100 border-t bg-white xl:hidden`}
       >
         <div className="mx-auto grid max-w-7xl gap-1 px-4 py-3 text-sm font-medium">
           {nav.map(({ to, label }) => (
@@ -109,7 +145,7 @@ export default function Header() {
             href={OFFICIAL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 rounded-lg bg-brand-800 px-4 py-3 text-center font-semibold text-white hover:bg-brand-900"
+            className="bg-brand-800 hover:bg-brand-900 mt-2 rounded-lg px-4 py-3 text-center font-semibold text-white"
             onClick={closeMenu}
           >
             Apply now
@@ -117,5 +153,5 @@ export default function Header() {
         </div>
       </div>
     </header>
-  )
+  );
 }

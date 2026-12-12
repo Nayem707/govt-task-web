@@ -62,7 +62,7 @@ function ServiceRow({ title, body, to, icon: Icon, tone }) {
     <li>
       <Link
         to={to}
-        className="group flex min-h-[4.75rem] items-center gap-4 rounded-2xl border border-ink-100 bg-white p-4 transition hover:border-brand-300 hover:bg-brand-50/60 hover:shadow-sm sm:p-5"
+        className="group border-ink-100 hover:border-brand-300 hover:bg-brand-50/60 flex min-h-[4.75rem] items-center gap-4 rounded-2xl border bg-white p-4 transition hover:shadow-sm sm:p-5"
       >
         <span
           className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tone}`}
@@ -70,10 +70,10 @@ function ServiceRow({ title, body, to, icon: Icon, tone }) {
           <Icon />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-ink-900">{title}</span>
-          <span className="mt-0.5 block text-sm text-ink-500">{body}</span>
+          <span className="text-ink-900 block font-semibold">{title}</span>
+          <span className="text-ink-500 mt-0.5 block text-sm">{body}</span>
         </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-brand-700" />
+        <ChevronRight className="text-ink-300 group-hover:text-brand-700 h-5 w-5 shrink-0 transition group-hover:translate-x-0.5" />
       </Link>
     </li>
   );
@@ -83,14 +83,14 @@ export default function ServicesSection() {
   const PrimaryIcon = primaryService.icon;
 
   return (
-    <section id="services" className="scroll-mt-20 bg-ink-100/40">
+    <section id="services" className="bg-ink-100/40 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-brand-700">SERVICES</p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
+          <p className="text-brand-700 text-sm font-semibold">SERVICES</p>
+          <h2 className="text-ink-900 mt-2 text-3xl font-extrabold tracking-tight">
             Choose what you need
           </h2>
-          <p className="mt-3 text-ink-500">
+          <p className="text-ink-500 mt-3">
             Quick links to apply, learn the steps, check fees, and find office
             guidance.
           </p>
@@ -101,14 +101,13 @@ export default function ServicesSection() {
             src="/images/services-apply-bg.jpg"
             alt=""
             aria-hidden="true"
-            className="min-h-[300px] lg:col-span-5 w-full rounded-3xl object-cover object-center transition duration-500 group-hover:scale-105"
+            className="min-h-[300px] w-full rounded-3xl object-cover object-center transition duration-500 group-hover:scale-105 lg:col-span-5"
             draggable={false}
           />
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
             {services.map((service) => (
               <ServiceRow key={service.title} {...service} />
             ))}
-          
           </ul>
         </div>
       </div>

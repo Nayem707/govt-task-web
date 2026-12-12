@@ -1,6 +1,6 @@
 import { Route } from 'react-router'
-import { EPassportLayout } from '../layouts/epassport'
-import { PublicLayout } from '../layouts/public'
+import { EPassportLayout } from '../components/layouts/epassport'
+import { PublicLayout } from '../components/layouts/public'
 import { About } from '../pages/public/about'
 import { Contact } from '../pages/public/contact'
 import { Fees } from '../pages/public/fees'

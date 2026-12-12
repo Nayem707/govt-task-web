@@ -3,7 +3,7 @@ import {
   DisclaimerBanner,
   Footer,
   Header,
-} from '../../pages/public/landing/components'
+} from '../../../pages/public/landing/components'
 
 export default function EPassportLayout() {
   return (

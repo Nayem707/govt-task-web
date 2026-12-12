@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux'
 import { NavLink, Outlet } from 'react-router'
-import { LogoutButton } from '../../../features/auth'
+import { LogoutButton } from '../../../../features/auth'
 
 function navClass({ isActive }) {
   return isActive ? 'text-white' : 'text-amber-200/70 hover:text-white'

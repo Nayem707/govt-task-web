@@ -1,4 +1,5 @@
 export { default as DisclaimerBanner } from './DisclaimerBanner.jsx'
+export { default as FadeIn } from './FadeIn.jsx'
 export { default as Header } from './Header.jsx'
 export { default as HeroSection } from './HeroSection.jsx'
 export { default as ServicesSection } from './ServicesSection.jsx'

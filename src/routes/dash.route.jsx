@@ -1,6 +1,6 @@
 import { Route } from 'react-router'
-import { AdminLayout } from '../layouts/dash/admin'
-import { UserLayout } from '../layouts/dash/user'
+import { AdminLayout } from '../components/layouts/dash/admin'
+import { UserLayout } from '../components/layouts/dash/user'
 import { AdminHome } from '../pages/dash/admin'
 import { Dashboard } from '../pages/dash/user'
 import RequireAuth from './guard/require-auth.guard'
