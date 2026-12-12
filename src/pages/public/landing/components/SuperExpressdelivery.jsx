@@ -3,7 +3,7 @@ import { ChevronRight } from "../icons";
 
 export default function SuperExpressdelivery() {
   return (
-    <div className="mx-auto mb-20 max-w-7xl px-2 sm:px-4 lg:px-6">
+    <div className="mx-auto mb-20 max-w-5xl px-2 sm:px-4 lg:px-6">
       <div className="relative overflow-hidden rounded-[2rem] bg-green-100 shadow shadow-gray-800/20">
         <div className="from-brand-800 via-brand-900 to-ink-900 relative overflow-hidden rounded-[1.85rem] bg-gradient-to-br p-8 sm:p-10">
           <div
