@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
+import Button from "../../ui/Button.jsx";
 import { OFFICIAL, nav } from "../../../pages/public/landing/constants";
 import {
   BankIcon,
@@ -94,17 +95,18 @@ export default function PortalNavigation() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <a
+          <Button
             href={OFFICIAL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-brand-800 hover:bg-brand-900 focus-visible:ring-brand-300 hidden items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white shadow-sm transition focus-visible:ring-2 focus-visible:outline-none active:translate-y-px sm:inline-flex"
+            size="sm"
+            className="hidden sm:inline-flex"
           >
             Apply now
             <Svg className="h-4 w-4">
               <path d="M7 17 17 7M9 7h8v8" />
             </Svg>
-          </a>
+          </Button>
 
           <button
             id="menuBtn"
@@ -161,18 +163,19 @@ export default function PortalNavigation() {
           })}
 
           <div className="border-ink-100 mt-2 grid gap-2 border-t pt-3">
-            <a
+            <Button
               href={OFFICIAL}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-brand-800 hover:bg-brand-900 inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-center text-xs font-semibold text-white transition"
+              size="sm"
+              className="w-full justify-center"
               onClick={closeMenu}
             >
               Apply now
               <Svg className="h-4 w-4">
                 <path d="M7 17 17 7M9 7h8v8" />
               </Svg>
-            </a>
+            </Button>
           </div>
         </div>
       </div>
