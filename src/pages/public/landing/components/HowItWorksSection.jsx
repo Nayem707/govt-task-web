@@ -1,5 +1,5 @@
 import { steps } from "../constants";
-import HowItWorksCta from "./HowItWorksCta.jsx";
+import HowItWorksCta from "./SuperExpressdelivery.jsx";
 
 const stepIllustrations = [
   // Step 01: Check Availability (Passport Office + Map Pin + Clock)
@@ -607,7 +607,7 @@ const stepIllustrations = [
   },
 ];
 
-export default function HowItWorksSection() {
+export default function HowItWorksSection({ showHeader = true }) {
   return (
     <section
       id="how"
@@ -621,45 +621,50 @@ export default function HowItWorksSection() {
         <div className="bg-ink-300/20 absolute -right-24 bottom-40 h-96 w-96 rounded-full blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-20">
-        {/* Hero header */}
-        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <span className="border-brand-700/15 text-brand-700 inline-flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1 text-xs font-semibold tracking-[0.16em] uppercase backdrop-blur">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="bg-brand-500 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
-              <span className="bg-brand-600 relative inline-flex h-1.5 w-1.5 rounded-full" />
-            </span>
-            How it works
-          </span>
-
-          <h2 className="text-ink-900 mt-5 w-full text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Five steps to your{" "}
-            <span className="relative whitespace-nowrap">
-              <span className="from-brand-700 via-brand-600 to-brand-800 relative z-10 bg-gradient-to-r bg-clip-text text-transparent">
-                e-Passport
+      <div
+        className={`relative mx-auto max-w-7xl px-4 pb-20 sm:pb-20 ${
+          showHeader ? "pt-20 sm:pt-20" : "pt-0"
+        }`}
+      >
+        {showHeader ? (
+          <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+            <span className="border-brand-700/15 text-brand-700 inline-flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1 text-xs font-semibold tracking-[0.16em] uppercase backdrop-blur">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="bg-brand-500 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
+                <span className="bg-brand-600 relative inline-flex h-1.5 w-1.5 rounded-full" />
               </span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 300 12"
-                className="text-brand-700/70 absolute -bottom-1.5 left-0 h-3 w-full"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M2 9C60 3 120 3 180 6s90 3 118 1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
+              How it works
             </span>
-          </h2>
 
-          <p className="text-ink-600 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-            Everything from registration to collection — clear, quick, and
-            secure. Follow the path below and you'll be done in no time.
-          </p>
-        </div>
+            <h2 className="text-ink-900 mt-5 w-full text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+              Five steps to your{" "}
+              <span className="relative whitespace-nowrap">
+                <span className="from-brand-700 via-brand-600 to-brand-800 relative z-10 bg-gradient-to-r bg-clip-text text-transparent">
+                  e-Passport
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 12"
+                  className="text-brand-700/70 absolute -bottom-1.5 left-0 h-3 w-full"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M2 9C60 3 120 3 180 6s90 3 118 1"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h2>
+
+            <p className="text-ink-600 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+              Everything from registration to collection — clear, quick, and
+              secure. Follow the path below and you'll be done in no time.
+            </p>
+          </div>
+        ) : null}
 
         {/* Top Passport Graphic + Dashed Connector */}
         <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center">
@@ -690,7 +695,7 @@ export default function HowItWorksSection() {
               <li key={step.title} className="flex flex-col items-center">
                 <div className="relative flex w-full items-center">
                   {/* Left Pill Badge (01 - 05) */}
-                  <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white shadow-sm sm:-mr-4 sm:h-10 sm:w-10">
+                  <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white shadow-sm ring-2 ring-amber-100 sm:-mr-4 sm:h-10 sm:w-10">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
@@ -738,8 +743,6 @@ export default function HowItWorksSection() {
             );
           })}
         </ol>
-
-        <HowItWorksCta />
       </div>
     </section>
   );

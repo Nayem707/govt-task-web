@@ -7,6 +7,7 @@ import {
   HowItWorksSection,
   ServicesSection,
 } from "./components";
+import SuperExpressdelivery from "./components/SuperExpressdelivery";
 
 export default function Landing() {
   useEffect(() => {
@@ -19,9 +20,10 @@ export default function Landing() {
       <HeroSection />
       <ServicesSection />
       <HowItWorksSection />
+      <SuperExpressdelivery />
       <DocumentsNoticesSection />
       <FaqSection />
-      <HelpSection />
+      {/* <HelpSection /> */}
     </main>
   );
 }

@@ -1,9 +1,15 @@
 import { HowItWorksSection } from '../landing/components'
+import PageHero from '../shared/PageHero.jsx'
 
 export default function Steps() {
   return (
     <main>
-      <HowItWorksSection />
+      <PageHero
+        eyebrow="APPLICATION GUIDE"
+        title="How to apply for an e-Passport"
+        description="Follow these five steps, from online registration through passport collection."
+      />
+      <HowItWorksSection showHeader={false} />
     </main>
   )
 }
