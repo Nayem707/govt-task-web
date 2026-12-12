@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect } from "react";
 import {
   DocumentsNoticesSection,
   FaqSection,
@@ -6,22 +6,22 @@ import {
   HeroSection,
   HowItWorksSection,
   ServicesSection,
-} from './components'
+} from "./components";
 
 export default function Landing() {
   useEffect(() => {
-    document.documentElement.classList.add('scroll-smooth')
-    return () => document.documentElement.classList.remove('scroll-smooth')
-  }, [])
+    document.documentElement.classList.add("scroll-smooth");
+    return () => document.documentElement.classList.remove("scroll-smooth");
+  }, []);
 
   return (
     <main id="top">
       <HeroSection />
       <ServicesSection />
       <HowItWorksSection />
-      {/* <DocumentsNoticesSection /> */}
+      <DocumentsNoticesSection />
       <FaqSection />
       <HelpSection />
     </main>
-  )
+  );
 }
