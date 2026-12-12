@@ -136,15 +136,6 @@ export default function Footer() {
         </div>
       </div>
 
-      <img
-        src="/images/footer_top_bg.png"
-        alt=""
-        aria-hidden="true"
-        className="block h-auto w-full"
-        loading="lazy"
-        decoding="async"
-      />
-
       {/* Floating Support / Help Trigger Slot (Bottom Right) */}
       <a
         href="#contact"

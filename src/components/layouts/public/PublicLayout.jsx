@@ -7,6 +7,14 @@ export default function PublicLayout() {
       <DisclaimerBanner />
       <Header />
       <Outlet />
+      <img
+        src="/images/footer_top_bg.png"
+        alt=""
+        aria-hidden="true"
+        className="block h-auto w-full"
+        loading="lazy"
+        decoding="async"
+      />
       <Footer />
     </div>
   );

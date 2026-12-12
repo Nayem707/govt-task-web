@@ -6,13 +6,13 @@ export default function HeroSection() {
   return (
     <section className="text-ink-900 relative overflow-hidden bg-gradient-to-l from-green-500 via-green-200 to-transparent">
       <img
-        src="/images/hero-bg.png"
+        src="/images/hero-bangladesh-background.jpeg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 h-full w-[92%] max-w-6xl object-contain object-right opacity-[0.45] select-none sm:w-[80%] sm:opacity-[0.55] lg:w-[70%]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
         draggable={false}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-white via-white/90 to-transparent" />
+      <div className="pointer-events-none absolute inset-0" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-2 lg:gap-6 lg:py-24">
         <FadeIn className="relative z-10 max-w-xl">

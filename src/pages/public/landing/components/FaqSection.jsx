@@ -18,7 +18,7 @@ export default function FaqSection() {
   }
 
   return (
-    <section id="faq" className="bg-ink-100/60 scroll-mt-20">
+    <section id="faq" className="scroll-mt-20">
       <div className="mx-auto max-w-4xl px-4 py-16 sm:py-20">
         <FadeIn className="text-center">
           <p className="text-brand-700 text-sm font-semibold">FAQ</p>
