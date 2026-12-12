@@ -31,6 +31,8 @@ export default function Contact() {
         eyebrow="CONTACT"
         title="Contact"
         description="Contact — send a support request about your e-Passport application."
+        imageSrc="/images/passport-contact-header.png"
+        imageAlt="e-Passport customer support and contact options"
       />
 
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">

@@ -21,6 +21,8 @@ export default function Status() {
         title="Check status"
         description="Check status — track your e-Passport application with your ID and date of birth."
         meta="Last updated: 3 June 2026"
+        imageSrc="/images/passport-status-header.png"
+        imageAlt="Checking e-Passport application status"
       />
 
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">

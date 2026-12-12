@@ -58,6 +58,8 @@ export default function Instructions() {
         title="ই-পাসপোর্ট ফরম পূরণের নির্দেশাবলী"
         description="Instructions — আবেদনের আগে এই নির্দেশাবলী ভালোভাবে পড়ে নিন।"
         meta="Last updated: 10 December 2026"
+        imageSrc="/images/passport-instructions-header.png"
+        imageAlt="Bangladesh e-Passport application instructions and required documents"
       />
 
       <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
