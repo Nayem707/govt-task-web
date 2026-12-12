@@ -9,11 +9,11 @@ import {
 } from "../icons";
 
 const stepVisuals = [
-  { icon: MapPinIcon, tone: "bg-sky-100 text-sky-700" },
-  { icon: DocumentIcon, tone: "bg-violet-100 text-violet-700" },
-  { icon: CardIcon, tone: "bg-emerald-100 text-emerald-700" },
-  { icon: FingerprintIcon, tone: "bg-amber-100 text-amber-700" },
-  { icon: PassportCollectIcon, tone: "bg-brand-100 text-brand-700" },
+  { icon: MapPinIcon, tone: "bg-emerald-50 text-emerald-700" },
+  { icon: DocumentIcon, tone: "bg-teal-50 text-teal-700" },
+  { icon: CardIcon, tone: "bg-emerald-50 text-emerald-700" },
+  { icon: FingerprintIcon, tone: "bg-teal-50 text-teal-700" },
+  { icon: PassportCollectIcon, tone: "bg-emerald-50 text-emerald-700" },
 ];
 
 export default function HowItWorksSection() {
@@ -30,133 +30,123 @@ export default function HowItWorksSection() {
         <div className="bg-ink-300/20 absolute -right-24 bottom-40 h-96 w-96 rounded-full blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-28">
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-24">
         {/* Hero header */}
-        <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
-          <div className="max-w-2xl">
-            <span className="border-brand-700/15 text-brand-700 inline-flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1 text-xs font-semibold tracking-[0.16em] uppercase backdrop-blur">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="bg-brand-500 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
-                <span className="bg-brand-600 relative inline-flex h-1.5 w-1.5 rounded-full" />
-              </span>
-              How it works
+        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <span className="border-brand-700/15 text-brand-700 inline-flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1 text-xs font-semibold tracking-[0.16em] uppercase backdrop-blur">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="bg-brand-500 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
+              <span className="bg-brand-600 relative inline-flex h-1.5 w-1.5 rounded-full" />
             </span>
+            How it works
+          </span>
 
-            <h2 className="text-ink-900 mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              Five steps to your{" "}
-              <span className="relative whitespace-nowrap">
-                <span className="from-brand-700 via-brand-600 to-brand-800 relative z-10 bg-gradient-to-r bg-clip-text text-transparent">
-                  e-Passport
-                </span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 300 12"
-                  className="text-brand-400/70 absolute -bottom-1.5 left-0 h-3 w-full"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M2 9C60 3 120 3 180 6s90 3 118 1"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </svg>
+          <h2 className="text-ink-900 mt-5 w-full text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            Five steps to your{" "}
+            <span className="relative whitespace-nowrap">
+              <span className="from-brand-700 via-brand-600 to-brand-800 relative z-10 bg-gradient-to-r bg-clip-text text-transparent">
+                e-Passport
               </span>
-            </h2>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 12"
+                className="text-brand-700/70 absolute -bottom-1.5 left-0 h-3 w-full"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 9C60 3 120 3 180 6s90 3 118 1"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
 
-            <p className="text-ink-600 mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-              Everything from registration to collection — clear, quick, and
-              secure. Follow the path below and you'll be done in no time.
-            </p>
-          </div>
+          <p className="text-ink-600 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+            Everything from registration to collection — clear, quick, and
+            secure. Follow the path below and you'll be done in no time.
+          </p>
+        </div>
 
-          {/* Meta stat card */}
-          <div className="border-ink-200/70 flex items-stretch gap-3 rounded-2xl border bg-white/80 p-4 shadow-sm backdrop-blur lg:flex-col lg:items-start">
-            <div className="flex-1 lg:flex-none">
-              <p className="text-ink-900 text-3xl font-extrabold tracking-tight">
-                5<span className="text-brand-600">.</span>
-              </p>
-              <p className="text-ink-500 mt-0.5 text-xs font-medium tracking-wider uppercase">
-                Easy steps
-              </p>
-            </div>
-            <div className="bg-ink-200/70 w-px lg:h-px lg:w-full" />
-            <div className="flex-1 lg:flex-none">
-              <p className="text-ink-500 text-xs font-medium tracking-wider uppercase">
-                Updated
-              </p>
-              <p className="text-ink-800 mt-0.5 text-sm font-semibold">
-                3 Jun 2026
-              </p>
-            </div>
+        {/* Top Passport Graphic + Dashed Connector */}
+        <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center">
+          <img
+            src="/images/bd-epassport.png"
+            alt="Bangladesh e-Passport cover"
+            loading="lazy"
+            decoding="async"
+            className="h-44 w-auto object-contain drop-shadow-sm sm:h-52"
+          />
+
+          {/* Top dashed line into Step 01 */}
+          <div aria-hidden="true" className="flex flex-col items-center py-1">
+            <span className="h-2 w-2 rounded-full bg-emerald-800" />
+            <span className="h-7 w-0.5 border-l-2 border-dashed border-emerald-700/70" />
+            <span className="h-2 w-2 rounded-full bg-emerald-800" />
           </div>
         </div>
 
-        {/* Timeline */}
-        <ol className="relative mx-auto mt-16 max-w-6xl">
-          {/* Animated connector */}
-          <div
-            aria-hidden="true"
-            className="from-brand-500 via-brand-300 absolute top-3 bottom-3 left-[27px] hidden w-0.5 rounded-full bg-gradient-to-b to-transparent sm:block"
-          >
-            <span className="bg-brand-600 shadow-brand-500/20 absolute top-0 -left-[3px] h-2 w-2 rounded-full shadow-[0_0_0_4px]" />
-          </div>
-
+        {/* Vertical Step Cards Flow */}
+        <ol className="mx-auto max-w-2xl">
           {steps.map((step, index) => {
             const isLast = index === steps.length - 1;
             const visual = stepVisuals[index] || stepVisuals[0];
             const Icon = visual.icon;
 
             return (
-              <li
-                key={step.title}
-                className="group relative grid grid-cols-[auto_1fr] gap-x-4 gap-y-4 pb-5 last:pb-0 sm:gap-x-8"
-              >
-                {/* Number badge */}
-                <div className="relative z-10">
-                  <span className="border-brand-700/10 text-brand-800 shadow-brand-900/25 group-hover:border-brand-600/30 group-hover:bg-brand-700 grid h-14 w-14 place-items-center rounded-2xl border bg-white text-lg font-extrabold shadow-[0_8px_24px_-8px] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-6 group-hover:text-white">
+              <li key={step.title} className="flex flex-col items-center">
+                {/* Step Card with Left Pill Badge */}
+                <div className="relative flex w-full items-center">
+                  {/* Left Pill Badge (01 - 05) */}
+                  <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white shadow-sm sm:-mr-4 sm:h-10 sm:w-14">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                </div>
 
-                {/* Card */}
-                <div className="group-hover:border-brand-300/60 group-hover:shadow-brand-900/5 relative overflow-hidden rounded-3xl bg-white/90 p-5 shadow-sm backdrop-blur transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl sm:p-6">
-                  {/* Corner accent */}
-                  <span
-                    aria-hidden="true"
-                    className="from-brand-100 absolute -top-10 -right-10 h-24 w-24 rounded-full bg-gradient-to-br to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  />
-
-                  <div className="relative flex items-start gap-4">
+                  {/* Card Body */}
+                  <div className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-emerald-800/35 bg-white/95 py-4 pr-4 pl-7 shadow-xs transition-colors hover:border-emerald-700/60 sm:gap-6 sm:py-5 sm:pr-6 sm:pl-9">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="bg-brand-50 text-brand-700 ring-brand-700/10 rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase ring-1">
-                          Step {index + 1}
-                        </span>
+                        <h3 className="text-ink-900 text-base font-bold tracking-tight sm:text-lg">
+                          {step.title}
+                        </h3>
                         {isLast && (
-                          <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold tracking-wider text-emerald-700 uppercase ring-1 ring-emerald-600/15">
+                          <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
                             Final
                           </span>
                         )}
                       </div>
-
-                      <h3 className="text-ink-900 mt-3 text-lg leading-snug font-bold tracking-tight sm:text-xl">
-                        {step.title}
-                      </h3>
-                      <p className="text-ink-600 mt-2 leading-relaxed text-pretty">
+                      <p className="text-ink-600 mt-1 text-sm leading-relaxed text-pretty">
                         {step.body}
                       </p>
                     </div>
 
-                    <span
-                      className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl sm:h-14 sm:w-14 ${visual.tone}`}
+                    {/* Right Illustration / Icon Box */}
+                    <div
                       aria-hidden="true"
+                      className={`grid h-16 w-20 shrink-0 place-items-center rounded-xl border border-emerald-800/15 sm:h-20 sm:w-24 ${visual.tone}`}
                     >
-                      <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
-                    </span>
+                      <Icon className="h-8 w-8 sm:h-9 sm:w-9" />
+                    </div>
                   </div>
                 </div>
+
+                {/* Connector Arrow Between Cards */}
+                {!isLast && (
+                  <div
+                    aria-hidden="true"
+                    className="flex flex-col items-center py-1 text-emerald-800"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-emerald-800" />
+                    <span className="h-3.5 w-0.5 border-l-2 border-dashed border-emerald-700/70" />
+                    <svg viewBox="0 0 12 8" className="h-2 w-3 fill-current">
+                      <path d="M6 8L0.8 0.5h10.4L6 8z" />
+                    </svg>
+                    <span className="h-3.5 w-0.5 border-l-2 border-dashed border-emerald-700/70" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-800" />
+                  </div>
+                )}
               </li>
             );
           })}

@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import { OFFICIAL } from "../constants";
 import Button from "../../../../components/ui/Button.jsx";
 import FadeIn from "./FadeIn.jsx";
@@ -57,9 +56,11 @@ export default function HeroSection() {
                 (opens official portal in a new tab)
               </span>
             </Button>
-            <Link
+            <Button
               to="/steps"
-              className="group border-ink-300 ring-brand-800 ring-offset-brand-100 text-ink-700 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-800 focus-visible:ring-brand-500 inline-flex items-center justify-center gap-2 rounded-xl border bg-white px-6 py-2.5 text-sm font-semibold shadow-sm ring-1 ring-offset-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-0"
+              variant="outline"
+              size="compact"
+              className="w-full sm:w-auto"
             >
               <span className="bg-brand-100 text-brand-700 group-hover:bg-brand-600 grid h-5 w-5 place-items-center rounded-full transition group-hover:text-white">
                 <svg
@@ -84,7 +85,7 @@ export default function HeroSection() {
               >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-            </Link>
+            </Button>
           </div>
           <p className="text-ink-500 mt-3 text-sm">
             Opens the official portal at epassport.gov.bd — no signup on this

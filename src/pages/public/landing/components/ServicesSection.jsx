@@ -101,7 +101,7 @@ export default function ServicesSection() {
             src="/images/services-apply-bg.jpg"
             alt=""
             aria-hidden="true"
-            className="min-h-[300px] w-full rounded-3xl object-cover object-center transition duration-500 group-hover:scale-105 lg:col-span-5"
+            className="ring-brand-800 ring-offset-brand-100 min-h-[300px] w-full rounded-3xl object-cover object-center ring-2 ring-offset-2 transition duration-500 group-hover:scale-105 lg:col-span-5"
             draggable={false}
           />
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">

@@ -1,28 +1,40 @@
+import { Link } from "react-router";
+
 const sizeClassNames = {
   md: "rounded-xl px-8 py-3 font-bold",
   sm: "rounded-lg px-4 py-2 font-semibold",
+  compact: "rounded-xl px-6 py-2.5 font-semibold",
+};
+
+const variantClassNames = {
+  primary:
+    "bg-brand-800 text-white ring-brand-800 ring-offset-brand-100 duration-300 hover:bg-brand-900 hover:ring-offset-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
+  outline:
+    "border border-ink-300 bg-white text-ink-700 ring-brand-900 ring-offset-brand-50 duration-200 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-800 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none",
 };
 
 const buttonClassName =
-  "group relative z-30 inline-flex cursor-pointer items-center justify-center overflow-hidden bg-brand-800 text-white shadow-sm ring-1 ring-brand-800 ring-offset-2 ring-offset-brand-100 transition-all duration-300 ease hover:-translate-y-0.5 hover:bg-brand-900 hover:ring-offset-brand-900 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:translate-y-0";
+  "group relative z-30 inline-flex cursor-pointer items-center justify-center overflow-hidden shadow-sm ring-1 ring-offset-2 transition-all ease hover:-translate-y-0.5 hover:shadow-md active:translate-y-0";
 
 export default function Button({
   children,
   className = "",
   href,
+  to,
+  variant = "primary",
   size = "md",
   type = "button",
   ...props
 }) {
-  const Component = href ? "a" : "button";
+  const Component = href ? "a" : to ? Link : "button";
+  const destinationProps = href ? { href } : to ? { to } : { type };
   const contentSizeClassName = size === "sm" ? "text-xs" : "text-sm";
 
   return (
     <Component
       {...props}
-      href={href}
-      type={href ? undefined : type}
-      className={`${buttonClassName} ${sizeClassNames[size]} ${className}`}
+      {...destinationProps}
+      className={`${buttonClassName} ${variantClassNames[variant]} ${sizeClassNames[size]} ${className}`}
     >
       <span
         aria-hidden="true"
