@@ -20,15 +20,9 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how"
-      className="bg-ink-50 relative scroll-mt-20 overflow-hidden"
+      className="relative scroll-mt-20 overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-white"
     >
-      {/* Ambient background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="from-brand-100/60 absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] via-transparent to-transparent" />
-        <div className="[background-image:linear-gradient(to_right,theme(colors.ink.200/60)_1px,transparent_1px),linear-gradient(to_bottom,theme(colors.ink.200/60)_1px,transparent_1px)] absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] [background-size:56px_56px] opacity-[0.35]" />
-        <div className="bg-brand-300/30 absolute top-24 -left-32 h-80 w-80 rounded-full blur-3xl" />
-        <div className="bg-ink-300/20 absolute -right-24 bottom-40 h-96 w-96 rounded-full blur-3xl" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.08),_transparent_45%)]" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-24">
         {/* Hero header */}

@@ -209,8 +209,8 @@ export default function Services() {
   });
 
   return (
-    <main className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-sky-50">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.08),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.08),_transparent_45%)]" />
+    <main className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.08),_transparent_45%)]" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-7 sm:py-10">
         <header className="relative isolate overflow-hidden rounded-xl border border-white/80 bg-emerald-50/60">
