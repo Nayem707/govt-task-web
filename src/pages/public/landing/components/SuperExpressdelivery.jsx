@@ -24,6 +24,16 @@ export default function SuperExpressdelivery() {
                 Request Emergency Travel Document
               </h3>
             </div>
+
+            {/* Image: centered on mobile, inline on larger screens */}
+            <img
+              src="/images/passports.png"
+              alt="বাংলাদেশের ই-পাসপোর্ট"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto h-24 w-auto object-contain drop-shadow-lg sm:mx-0 sm:h-28 lg:h-32"
+            />
+
             <a
               href={OFFICIAL}
               target="_blank"
