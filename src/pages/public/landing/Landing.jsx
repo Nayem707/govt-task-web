@@ -20,12 +20,8 @@ export default function Landing() {
       <HeroSection />
       <ServicesSection />
       <HowItWorksSection />
-<<<<<<< HEAD
-      {/* <DocumentsNoticesSection /> */}
-=======
       <SuperExpressdelivery />
       <DocumentsNoticesSection />
->>>>>>> a6752b253ac79bded59e1a652c87255d217c3351
       <FaqSection />
       {/* <HelpSection /> */}
     </main>

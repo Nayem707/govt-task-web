@@ -621,13 +621,6 @@ export default function HowItWorksSection({ showHeader = true }) {
         <div className="bg-ink-300/20 absolute -right-24 bottom-40 h-96 w-96 rounded-full blur-3xl" />
       </div>
 
-<<<<<<< HEAD
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-28">
-        {/* Hero header */}
-        <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-700/15 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 backdrop-blur">
-=======
       <div
         className={`relative mx-auto max-w-7xl px-4 pb-20 sm:pb-20 ${
           showHeader ? "pt-20 sm:pt-20" : "pt-0"
@@ -636,7 +629,6 @@ export default function HowItWorksSection({ showHeader = true }) {
         {showHeader ? (
           <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
             <span className="border-brand-700/15 text-brand-700 inline-flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1 text-xs font-semibold tracking-[0.16em] uppercase backdrop-blur">
->>>>>>> a6752b253ac79bded59e1a652c87255d217c3351
               <span className="relative flex h-1.5 w-1.5">
                 <span className="bg-brand-500 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
                 <span className="bg-brand-600 relative inline-flex h-1.5 w-1.5 rounded-full" />
@@ -692,21 +684,8 @@ export default function HowItWorksSection({ showHeader = true }) {
           </div>
         </div>
 
-<<<<<<< HEAD
-        {/* Timeline */}
-        <ol className="relative mx-auto mt-16 max-w-6xl">
-          {/* Animated connector */}
-          <div
-            aria-hidden="true"
-            className="absolute left-[27px] top-3 bottom-3 hidden w-0.5 rounded-full bg-gradient-to-b from-brand-500 via-brand-300 to-transparent sm:block"
-          >
-            <span className="absolute -left-[3px] top-0 h-2 w-2 rounded-full bg-brand-600 shadow-[0_0_0_4px] shadow-brand-500/20" />
-          </div>
-
-=======
         {/* Vertical Step Cards Flow */}
         <ol className="mx-auto max-w-4xl">
->>>>>>> a6752b253ac79bded59e1a652c87255d217c3351
           {steps.map((step, index) => {
             const isLast = index === steps.length - 1;
             const Illustration =
@@ -764,49 +743,6 @@ export default function HowItWorksSection({ showHeader = true }) {
             );
           })}
         </ol>
-<<<<<<< HEAD
-
-        {/* CTA — split panel */}
-        <div className="mx-auto mt-16 max-w-7xl">
-          <div className="relative overflow-hidden rounded-[2rem] bg-green-100 p-1 shadow-2xl shadow-gray-800/20">
-            {/* Inner gradient frame */}
-            <div className="relative overflow-hidden rounded-[1.85rem] bg-gradient-to-br from-brand-800 via-brand-900 to-ink-900 p-8 sm:p-10">
-              {/* Decorative rings */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
-                <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full border border-white/10" />
-                <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
-              </div>
-
-              <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="max-w-md">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-300">
-                    Ready when you are
-                  </p>
-                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                    Ready to begin?
-                  </h3>
-                  <p className="mt-2 text-pretty leading-relaxed text-brand-100/80">
-                    Continue on the official portal to start your application securely.
-                  </p>
-                </div>
-                <a
-                  href={OFFICIAL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/cta inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-ink-900 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900"
-                >
-                  Start online application
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-ink-900 text-white transition-transform duration-200 group-hover/cta:translate-x-0.5">
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-=======
->>>>>>> a6752b253ac79bded59e1a652c87255d217c3351
       </div>
     </section>
   );
