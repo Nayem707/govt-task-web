@@ -69,7 +69,7 @@ export default function HeroSection() {
 
       <div className="relative z-10 mx-auto grid min-h-[600px] max-w-7xl items-center gap-10 px-4 py-12 sm:py-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:gap-16 lg:py-20">
         <FadeIn className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-emerald-100/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white bg-emerald-100/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800 backdrop-blur-sm">
             <img
               src="/images/logo-left-sm.png"
               alt=""
@@ -111,7 +111,7 @@ export default function HeroSection() {
               >
                 <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 1.5V8h3.5M8 12h8M8 15h8M8 18h5" />
               </svg>
-              আবেদন করুন · Apply Now
+              আবেদন করুন / Apply Now
               <span className="sr-only">
                 (opens official portal in a new tab)
               </span>
@@ -135,7 +135,7 @@ export default function HeroSection() {
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-4-4M8 11h6M11 8v6" />
               </svg>
-              স্ট্যাটাস চেক করুন · Check Status
+              স্ট্যাটাস চেক করুন / Check Status
             </Button>
           </div>
         </FadeIn>
@@ -196,15 +196,6 @@ export default function HeroSection() {
               </li>
             ))}
           </ol>
-          {/* 
-          <div className="px-5 pb-5">
-            <Link
-              to="/steps"
-              className="block rounded-lg border border-emerald-900/20 px-4 py-2.5 text-center text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-            >
-              Start Process / আবেদন প্রক্রিয়া দেখুন
-            </Link>
-          </div> */}
         </FadeIn>
       </div>
     </section>
