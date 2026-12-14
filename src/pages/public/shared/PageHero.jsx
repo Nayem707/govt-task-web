@@ -5,10 +5,10 @@ export default function PageHero({
   meta,
   imageSrc = "/images/passports.png",
   imageAlt = "Bangladesh e-Passport",
-  backgroundImage = "/images/page-hero-background.jpeg",
+  backgroundImage = "/images/home-hero-bangladesh.jpeg",
 }) {
   return (
-    <div className="relative isolate overflow-hidden border-b border-black/20 bg-black">
+    <div className="relative isolate overflow-hidden py-0.5 sm:py-1 md:py-2 lg:py-3">
       {backgroundImage ? (
         <img
           src={backgroundImage}
@@ -23,7 +23,7 @@ export default function PageHero({
       {/* নিচ থেকে উপরে গ্রেডিয়েন্ট: নিচে কালো, মাঝে হালকা কালো এবং উপরে স্বচ্ছ */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/40 to-transparent"
       />
 
       <div className="relative mx-auto max-w-7xl px-4">
@@ -31,17 +31,17 @@ export default function PageHero({
           {/* Left content column */}
           <div className="flex flex-col justify-center">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border-2 border-white/20 bg-emerald-950/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-50 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white bg-emerald-100/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800 backdrop-blur-sm">
                 <img
                   src="/images/logo-left-sm.png"
                   alt=""
                   className="h-5 w-5 object-contain"
                 />
-                বাংলাদেশ সরকার <span className="text-emerald-200">•</span>{" "}
+                বাংলাদেশ সরকার <span className="text-emerald-900">•</span>{" "}
                 Official e-Passport Portal
               </span>
               {eyebrow ? (
-                <span className="inline-flex items-center gap-2 rounded-full border-2 border-white/20 bg-emerald-950/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-50 backdrop-blur-sm">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white bg-emerald-100/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800 backdrop-blur-sm">
                   {eyebrow}
                 </span>
               ) : null}

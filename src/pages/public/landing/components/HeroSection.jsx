@@ -65,7 +65,10 @@ export default function HeroSection() {
           draggable={false}
         />
       </div>
-
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"
+      />
       <div className="relative z-10 mx-auto grid min-h-[600px] max-w-7xl items-center gap-10 px-4 py-12 sm:py-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:gap-16 lg:py-20">
         <FadeIn className="max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white bg-emerald-100/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800 backdrop-blur-sm">
@@ -207,23 +210,6 @@ export default function HeroSection() {
               />
             </div>
           </div>
-          {/* 
-          <div className="mx-5 mb-5 flex items-center justify-between overflow-hidden rounded-xl border border-emerald-900/10 bg-gradient-to-r from-emerald-50 via-white to-amber-50 pl-4">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-emerald-950">
-                Bangladesh e-Passport
-              </p>
-              <p className="text-ink-500 mt-1 text-xs">বাংলাদেশ ই-পাসপোর্ট</p>
-            </div>
-            <img
-              src="/images/passports.png"
-              alt="Bangladesh passport covers"
-              width={1228}
-              height={1024}
-              className="h-20 w-32 shrink-0 object-contain drop-shadow-md"
-              draggable={false}
-            />
-          </div> */}
         </FadeIn>
       </div>
     </section>
