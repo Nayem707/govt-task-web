@@ -124,11 +124,6 @@ export default function DocumentsNoticesSection() {
         aria-hidden="true"
         className="bg-brand-200/30 pointer-events-none absolute -top-24 left-1/4 h-64 w-64 rounded-full blur-3xl"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-72 w-72 rounded-full bg-amber-200/40 blur-3xl"
-      />
-
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">

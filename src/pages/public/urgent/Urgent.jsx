@@ -47,8 +47,8 @@ export default function Urgent() {
         eyebrow="URGENT"
         title="Urgent applications"
         description="Need a passport quickly? Review urgent-service guidance and continue on the official portal."
-        imageSrc="/images/passport-urgent-header.png"
-        imageAlt="Urgent e-Passport processing and delivery"
+        // imageSrc="/images/passport-urgent-header.png"
+        // imageAlt="Urgent e-Passport processing and delivery"
       />
 
       <section className="relative overflow-hidden">

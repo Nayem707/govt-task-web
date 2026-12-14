@@ -676,7 +676,7 @@ export default function HowItWorksSection({ showHeader = true }) {
               <li key={step.title} className="flex flex-col items-center">
                 <div className="relative flex w-full items-center">
                   {/* Left Pill Badge (01 - 05) */}
-                  <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white shadow-sm ring-2 ring-amber-100 sm:-mr-4 sm:h-10 sm:w-10">
+                  <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm ring-2 ring-emerald-800 sm:-mr-4 sm:h-10 sm:w-10">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 

@@ -8,7 +8,7 @@ export default function PageHero({
   backgroundImage = "/images/home-hero-bangladesh.jpeg",
 }) {
   return (
-    <div className="relative isolate overflow-hidden py-0.5 sm:py-1 md:py-2 lg:py-3">
+    <div className="relative isolate overflow-hidden py-0.5 sm:py-1 md:py-6 lg:py-10">
       {backgroundImage ? (
         <img
           src={backgroundImage}
@@ -23,7 +23,7 @@ export default function PageHero({
       {/* নিচ থেকে উপরে গ্রেডিয়েন্ট: নিচে কালো, মাঝে হালকা কালো এবং উপরে স্বচ্ছ */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/40 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-black/10 to-transparent"
       />
 
       <div className="relative mx-auto max-w-7xl px-4">
@@ -46,12 +46,12 @@ export default function PageHero({
                 </span>
               ) : null}
             </div>
-            <h1 className="mt-3 max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h1 className="mt-3 max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-white [text-shadow:-1px_-1px_0_#065f46,1px_-1px_0_#065f46,-1px_1px_0_#065f46,1px_1px_0_#065f46] sm:text-4xl md:text-5xl">
               {title}
             </h1>
 
             {description ? (
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-200">
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-500">
                 {description}
               </p>
             ) : null}
