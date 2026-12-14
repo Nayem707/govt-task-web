@@ -1,80 +1,179 @@
-import { Link } from 'react-router'
-import { OFFICIAL } from '../constants'
+import { OFFICIAL } from "../constants";
+import { Link } from "react-router";
+import Button from "../../../../components/ui/Button.jsx";
+import FadeIn from "./FadeIn.jsx";
 
 export default function HeroSection() {
   return (
+<<<<<<< HEAD
     <section className="relative overflow-hidden bg-gradient-to-l from-green-500 via-green-200 to-transparent text-ink-900">
+=======
+    <section className="relative isolate overflow-hidden bg-emerald-950 text-white">
+>>>>>>> a6752b253ac79bded59e1a652c87255d217c3351
       <img
-        src="/images/hero-bg.png"
+        src="/images/hero-bangladesh-background.jpeg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 h-full w-[92%] max-w-6xl object-contain object-right opacity-[0.45] select-none sm:w-[80%] sm:opacity-[0.55] lg:w-[70%]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top select-none"
         draggable={false}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-white via-white/90 to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald-950/0 via-emerald-950/30 to-emerald-950"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-emerald-950/45 via-emerald-950/15 to-transparent"
+      />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-2 lg:gap-6 lg:py-24">
-        <div className="relative z-10 max-w-xl">
-          <span className="inline-flex rounded-full bg-brand-800 px-4 py-1.5 text-xs font-semibold tracking-wide text-white">
-            E-Passport Portal
+      <div className="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-6 lg:py-16">
+        <FadeIn className="">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-emerald-950/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-50 backdrop-blur-sm">
+            <img
+              src="/images/logo-left-sm.png"
+              alt=""
+              className="h-5 w-5 object-contain"
+            />
+            বাংলাদেশ সরকার <span className="text-emerald-200">•</span> Official
+            e-Passport Portal
           </span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.15] tracking-tight text-ink-800 sm:text-5xl lg:text-[2.75rem]">
-            Apply for your <span className="text-brand-800">e-passport, </span>{" "}
-            <br /> step by step.
+          <h1 className="mt-5 leading-tight font-extrabold tracking-tight">
+            <span className="block text-3xl text-white sm:text-4xl lg:text-[2.7rem]">
+              বাংলাদেশ ই-পাসপোর্ট
+            </span>
+            <span className="mt-1 block text-3xl text-amber-300 sm:text-4xl lg:text-[2.7rem]">
+              Bangladesh e-Passport Portal
+            </span>
           </h1>
-          <p className="mt-5 text-lg text-ink-700">
-            Register online, book your biometric appointment and track your
-            application — clear, simple and mobile friendly.
+          <p className="mt-5 max-w-xl text-left text-base leading-relaxed text-emerald-50 sm:text-lg">
+            অনলাইনে আবেদন, ফি পরিশোধ ও স্ট্যাটাস ট্র্যাক করুন সহজ ও নিরাপদ উপায়ে।
           </p>
-          <p className="mt-2 text-base text-ink-500">
-            অনলাইনে আবেদন করুন, অ্যাপয়েন্টমেন্ট নিন এবং আবেদনের অবস্থা দেখুন।
+          <p className="mt-1 max-w-xl text-left text-sm leading-relaxed text-emerald-100 sm:text-base">
+            Apply online, pay fees, and track your e-Passport application
+            easily.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
+          <div className="mt-7 flex w-full flex-col justify-start gap-3 sm:flex-row sm:items-center">
+            <Button
               href={OFFICIAL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-800 px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-auto"
+              className="w-full sm:w-auto"
             >
-              Start application
               <svg
-                className="h-4 w-4 shrink-0"
-                fill="none"
+                className="h-5 w-5 shrink-0"
+                fill="currentColor"
                 viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.25}
                 aria-hidden="true"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                />
+                <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 1.5V8h3.5M8 12h8M8 15h8M8 18h5" />
               </svg>
-              <span className="sr-only">(opens official portal in a new tab)</span>
-            </a>
+              আবেদন করুন · Apply Now
+              <span className="sr-only">
+                (opens official portal in a new tab)
+              </span>
+            </Button>
+            <Button
+              to="/status"
+              variant="outline"
+              size="compact"
+              className="w-full !border-white/35 !bg-white/5 !text-white hover:!bg-white/10 sm:w-auto"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4M8 11h6M11 8v6" />
+              </svg>
+              স্ট্যাটাস চেক করুন · Check Status
+            </Button>
+          </div>
+          <div className="mt-6 grid w-full max-w-2xl gap-2 sm:grid-cols-3">
             <Link
               to="/steps"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-brand-700/35 bg-white/90 px-6 py-3.5 text-base font-semibold text-brand-800 transition hover:border-brand-700 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-auto"
+              className="flex items-center justify-start gap-3 rounded-xl border border-white/15 bg-white/10 px-3 py-3 backdrop-blur-sm transition hover:bg-white/15"
             >
-              See how it works
+              <span className="text-xs font-bold text-amber-300">01</span>
+              <span className="text-left">
+                <span className="block text-sm font-semibold">
+                  অনলাইনে আবেদন
+                </span>
+                <span className="block text-xs text-emerald-100">
+                  Online Application
+                </span>
+              </span>
+            </Link>
+            <Link
+              to="/fees"
+              className="flex items-center justify-start gap-3 rounded-xl border border-white/15 bg-white/10 px-3 py-3 backdrop-blur-sm transition hover:bg-white/15"
+            >
+              <span className="text-xs font-bold text-amber-300">02</span>
+              <span className="text-left">
+                <span className="block text-sm font-semibold">ফি ও পেমেন্ট</span>
+                <span className="block text-xs text-emerald-100">
+                  Fees &amp; Payment
+                </span>
+              </span>
+            </Link>
+            <Link
+              to="/status"
+              className="flex items-center justify-start gap-3 rounded-xl border border-white/15 bg-white/10 px-3 py-3 backdrop-blur-sm transition hover:bg-white/15"
+            >
+              <span className="text-xs font-bold text-amber-300">03</span>
+              <span className="text-left">
+                <span className="block text-sm font-semibold">
+                  স্ট্যাটাস ট্র্যাক
+                </span>
+                <span className="block text-xs text-emerald-100">
+                  Track Status
+                </span>
+              </span>
             </Link>
           </div>
-          <p className="mt-3 text-sm text-ink-500">
-            Opens the official portal at epassport.gov.bd — no signup on this page.
-          </p>
-        </div>
+        </FadeIn>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center lg:max-w-none lg:justify-end">
-          <img
-            src="/images/passports.png?v=5"
-            alt="Bangladesh diplomatic, official and ordinary e-passports"
-            width={1235}
-            height={800}
-            className="h-auto w-full max-w-md select-none drop-shadow-[0_24px_40px_rgba(11,31,26,0.28)] sm:max-w-lg lg:max-w-[40rem]"
-            draggable={false}
-          />
-        </div>
+        <FadeIn
+          className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center lg:max-w-none"
+          delay={0.12}
+        >
+          <div className="relative flex w-full items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="absolute h-56 w-56 rounded-full bg-emerald-300/20 blur-3xl sm:h-72 sm:w-72"
+            />
+            <img
+              src="/images/passports.png"
+              alt="Bangladesh e-Passport cover"
+              width={768}
+              height={1024}
+              className="relative z-10 h-auto w-full max-w-[250px] -rotate-6 drop-shadow-[0_28px_38px_rgba(0,0,0,0.5)] select-none sm:max-w-[400px] lg:max-w-[640px]"
+              draggable={false}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute top-8 right-[12%] z-20 grid h-14 w-14 place-items-center rounded-2xl border border-white/35 bg-white/15 text-emerald-50 shadow-lg backdrop-blur-sm sm:top-12 sm:right-[0%]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-7 w-7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

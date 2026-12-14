@@ -1,5 +1,5 @@
 import { Route } from 'react-router'
-import { AuthLayout } from '../layouts/auth'
+import { AuthLayout } from '../components/layouts/auth'
 import { Login } from '../pages/auth/login'
 import { Register } from '../pages/auth/register'
 import GuestOnly from './guard/guest.guard'

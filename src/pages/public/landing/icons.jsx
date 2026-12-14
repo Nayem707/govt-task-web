@@ -13,6 +13,15 @@ export function Svg({ className = 'h-6 w-6', strokeWidth = 2, children }) {
   )
 }
 
+export function HomeIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="m3 10 9-7 9 7" />
+      <path d="M5 9v12h14V9M9 21v-7h6v7" />
+    </Svg>
+  )
+}
+
 export function RefreshIcon(props) {
   return (
     <Svg {...props}>
@@ -65,9 +74,9 @@ export function ShieldIcon(props) {
   )
 }
 
-export function CheckIcon() {
+export function CheckIcon({ className = 'h-5 w-5 shrink-0 text-brand-600' }) {
   return (
-    <Svg className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" strokeWidth={2.5}>
+    <Svg className={className} strokeWidth={2.5}>
       <path d="m5 12 5 5L20 7" />
     </Svg>
   )

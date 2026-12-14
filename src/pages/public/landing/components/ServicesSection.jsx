@@ -21,39 +21,39 @@ const primaryService = {
 
 const services = [
   {
-    title: "5 STEPS TO e‑PASSPORT",
-    body: "Information about all application steps",
+    title: "ই-পাসপোর্টের ৫টি ধাপ",
+    body: "আবেদনের সব ধাপ সম্পর্কে বিস্তারিত তথ্য",
     to: "/steps",
     icon: StepsIcon,
+    tone: "bg-amber-100 text-sky-700",
+  },
+  {
+    title: "জরুরি আবেদন",
+    body: "দ্রুত পাসপোর্ট প্রয়োজন?",
+    to: "/urgent",
+    icon: BoltIcon,
+    tone: "bg-amber-100 text-sky-700",
+  },
+  {
+    title: "নির্দেশাবলী",
+    body: "আবেদনের আগে একবার দেখে নিন",
+    to: "/instructions",
+    icon: BookIcon,
     tone: "bg-sky-100 text-sky-700",
   },
   {
-    title: "Urgent applications",
-    body: "Need a passport quickly?",
-    to: "/urgent",
-    icon: BoltIcon,
-    tone: "bg-amber-100 text-amber-700",
-  },
-  {
-    title: "Instructions",
-    body: "Have a look before applying",
-    to: "/instructions",
-    icon: BookIcon,
-    tone: "bg-violet-100 text-violet-700",
-  },
-  {
-    title: "Passport fees",
-    body: "Payment information and options",
+    title: "পাসপোর্ট ফি",
+    body: "পেমেন্ট সংক্রান্ত তথ্য ও মাধ্যমসমূহ",
     to: "/fees",
     icon: CardIcon,
-    tone: "bg-emerald-100 text-emerald-700",
+    tone: "bg-green-100 text-sky-700",
   },
   {
-    title: "Check status",
-    body: "Track progress and delivery",
+    title: "স্ট্যাটাস চেক করুন",
+    body: "আবেদনের অগ্রগতি ও ডেলিভারি ট্র্যাক করুন",
     to: "/status",
     icon: SearchIcon,
-    tone: "bg-rose-100 text-rose-700",
+    tone: "bg-green-100 text-sky-700",
   },
 ];
 
@@ -62,7 +62,7 @@ function ServiceRow({ title, body, to, icon: Icon, tone }) {
     <li>
       <Link
         to={to}
-        className="group flex min-h-[4.75rem] items-center gap-4 rounded-2xl border border-ink-100 bg-white p-4 transition hover:border-brand-300 hover:bg-brand-50/60 hover:shadow-sm sm:p-5"
+        className="group border-ink-100 hover:border-brand-300 hover:bg-brand-50/60 flex min-h-[4.75rem] items-center gap-4 rounded-2xl border bg-white p-4 transition hover:shadow-sm sm:p-5"
       >
         <span
           className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tone}`}
@@ -70,10 +70,10 @@ function ServiceRow({ title, body, to, icon: Icon, tone }) {
           <Icon />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-ink-900">{title}</span>
-          <span className="mt-0.5 block text-sm text-ink-500">{body}</span>
+          <span className="text-ink-900 block font-semibold">{title}</span>
+          <span className="text-ink-500 mt-0.5 block text-sm">{body}</span>
         </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-brand-700" />
+        <ChevronRight className="text-ink-300 group-hover:text-brand-700 h-5 w-5 shrink-0 transition group-hover:translate-x-0.5" />
       </Link>
     </li>
   );
@@ -83,32 +83,33 @@ export default function ServicesSection() {
   const PrimaryIcon = primaryService.icon;
 
   return (
-    <section id="services" className="scroll-mt-20 bg-ink-100/40">
+    <section id="services" className="bg-ink-100/40 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-brand-700">SERVICES</p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
-            Choose what you need
+          <p className="text-brand-700 text-sm font-semibold">সেবাসমূহ</p>
+          <h2 className="text-ink-900 mt-2 text-3xl font-extrabold tracking-tight">
+            আপনার প্রয়োজনীয় সেবা বেছে নিন
           </h2>
-          <p className="mt-3 text-ink-500">
-            Quick links to apply, learn the steps, check fees, and find office
-            guidance.
+          <p className="text-ink-500 mt-3">
+            আবেদন শুরু করতে, ধাপগুলো জানতে, ফি যাচাই করতে এবং অফিস সংক্রান্ত নির্দেশনা
+            পেতে দ্রুত লিংক।
           </p>
         </div>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
-          <img
-            src="/images/services-apply-bg.jpg"
-            alt=""
-            aria-hidden="true"
-            className="min-h-[300px] lg:col-span-5 w-full rounded-3xl object-cover object-center transition duration-500 group-hover:scale-105"
-            draggable={false}
-          />
+          <div className="ring-brand-800 ring-offset-brand-100 relative min-h-[200px] overflow-hidden rounded-3xl ring-2 ring-offset-2 lg:col-span-5">
+            <img
+              src="/images/services-passport-office.jpeg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              draggable={false}
+            />
+          </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
             {services.map((service) => (
               <ServiceRow key={service.title} {...service} />
             ))}
-          
           </ul>
         </div>
       </div>

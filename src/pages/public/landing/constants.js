@@ -1,6 +1,7 @@
 export const OFFICIAL = 'https://www.epassport.gov.bd/landing'
 
 export const nav = [
+  { to: '/', label: 'Home' },
   { to: '/steps', label: '5 STEPS TO e‑PASSPORT' },
   { to: '/urgent', label: 'Urgent applications' },
   { to: '/instructions', label: 'Instructions' },
