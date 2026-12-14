@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import Button from "../../../../components/ui/Button.jsx";
 import { OFFICIAL } from "../constants";
 import FadeIn from "./FadeIn.jsx";
@@ -166,36 +165,65 @@ export default function HeroSection() {
             </h2>
           </div>
 
-          <ol className="px-5 py-2">
-            {processSteps.map(({ title, subtitle, icon }, index) => (
-              <li key={title} className="relative flex gap-3 py-2.5">
-                {index < processSteps.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-11 bottom-0 left-4 w-px bg-emerald-900/15"
-                  />
-                )}
-                <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100/90 text-emerald-800">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    {icon}
-                  </svg>
-                </span>
-                <span className="pt-0.5">
-                  <span className="block text-sm font-semibold">{title}</span>
-                  <span className="text-ink-500 block text-xs">{subtitle}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <div className="grid gap-3 px-5 py-2 sm:grid-cols-[minmax(0,1.15fr)_minmax(120px,0.85fr)] sm:gap-2">
+            <ol className="min-w-0 py-2">
+              {processSteps.map(({ title, subtitle, icon }, index) => (
+                <li key={title} className="relative flex gap-3 py-2.5">
+                  {index < processSteps.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-11 bottom-0 left-4 w-px bg-emerald-900/15"
+                    />
+                  )}
+                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100/90 text-emerald-800">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      {icon}
+                    </svg>
+                  </span>
+                  <span className="pt-0.5">
+                    <span className="block text-sm font-semibold">{title}</span>
+                    <span className="text-ink-500 block text-xs">
+                      {subtitle}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="">
+              <img
+                src="/images/bd-epassport.png"
+                alt="Green Bangladesh e-Passport cover"
+                className=""
+                draggable={false}
+              />
+            </div>
+          </div>
+          {/* 
+          <div className="mx-5 mb-5 flex items-center justify-between overflow-hidden rounded-xl border border-emerald-900/10 bg-gradient-to-r from-emerald-50 via-white to-amber-50 pl-4">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-emerald-950">
+                Bangladesh e-Passport
+              </p>
+              <p className="text-ink-500 mt-1 text-xs">বাংলাদেশ ই-পাসপোর্ট</p>
+            </div>
+            <img
+              src="/images/passports.png"
+              alt="Bangladesh passport covers"
+              width={1228}
+              height={1024}
+              className="h-20 w-32 shrink-0 object-contain drop-shadow-md"
+              draggable={false}
+            />
+          </div> */}
         </FadeIn>
       </div>
     </section>
