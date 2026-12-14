@@ -5,11 +5,7 @@ import FadeIn from "./FadeIn.jsx";
 
 export default function HeroSection() {
   return (
-<<<<<<< HEAD
-    <section className="relative overflow-hidden bg-gradient-to-l from-green-500 via-green-200 to-transparent text-ink-900">
-=======
     <section className="relative isolate overflow-hidden bg-emerald-950 text-white">
->>>>>>> a6752b253ac79bded59e1a652c87255d217c3351
       <img
         src="/images/hero-bangladesh-background.jpeg"
         alt=""
