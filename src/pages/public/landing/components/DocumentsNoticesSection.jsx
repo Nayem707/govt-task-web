@@ -211,11 +211,11 @@ export default function DocumentsNoticesSection() {
           {/* Left Card: Interactive Documents Checklist */}
           <div
             id="documents"
-            className="group border-ink-100 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-lg sm:p-8"
+            className="group relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white bg-sky-50/70 p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
           >
             <div>
               {/* Top Accent Bar */}
-              <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" />
+              {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
 
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
@@ -346,21 +346,17 @@ export default function DocumentsNoticesSection() {
           {/* Right Card: Important Notices */}
           <div
             id="notices"
-            className="bg-ink-900 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-sm sm:p-8"
+            className="text-ink-900 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white bg-sky-50/70 p-7 backdrop-blur-xl sm:p-8"
           >
             <div>
               {/* Decorative Glow & Top Bar */}
               <div
                 aria-hidden="true"
-                className="bg-brand-500/20 pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="from-brand-400 via-brand-500 to-brand-600 pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r"
+                className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-green-300/35 blur-3xl"
               />
 
               <div className="relative flex items-start gap-3.5">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700 ring-1 ring-amber-300/70">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-6 w-6"
@@ -376,16 +372,16 @@ export default function DocumentsNoticesSection() {
                   </svg>
                 </span>
                 <div>
-                  <p className="text-xs font-semibold tracking-wide text-amber-300">
+                  <p className="text-xs font-semibold tracking-wide text-amber-700">
                     গুরুত্বপূর্ণ বিজ্ঞপ্তি ও সতর্কতা
                   </p>
-                  <h3 className="mt-0.5 text-xl font-extrabold text-white">
+                  <h3 className="text-ink-900 mt-0.5 text-xl font-extrabold">
                     সতর্ক ও অবগত থাকুন
                   </h3>
                 </div>
               </div>
 
-              <p className="text-ink-300 relative mt-4 text-sm leading-relaxed">
+              <p className="text-ink-600 relative mt-4 text-sm leading-relaxed">
                 দালাল বা অননুমোদিত মাধ্যম এড়িয়ে চলুন এবং আবেদন জমা দেওয়ার আগে নিচের
                 বিষয়গুলো নিশ্চিত করুন।
               </p>
@@ -394,19 +390,21 @@ export default function DocumentsNoticesSection() {
                 {notices.map(([title, body], i) => (
                   <li
                     key={title}
-                    className="group/notice flex items-start gap-3.5 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10 transition-all hover:bg-white/[0.1] hover:ring-white/20"
+                    className="group/notice flex items-start gap-3.5 rounded-2xl bg-white/55 p-4 ring-1 ring-sky-900/10 transition-all hover:bg-white/75 hover:ring-sky-900/20"
                   >
-                    <span className="bg-brand-500/20 text-brand-300 ring-brand-400/30 mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1">
+                    <span className="bg-brand-500/10 text-brand-700 ring-brand-700/15 mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1">
                       {noticeIcons[i % noticeIcons.length]}
                     </span>
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-white">{title}</p>
-                        <span className="text-ink-400 text-[11px] font-semibold">
+                        <p className="text-ink-900 text-sm font-bold">
+                          {title}
+                        </p>
+                        <span className="text-ink-500 text-[11px] font-semibold">
                           #{i + 1}
                         </span>
                       </div>
-                      <p className="text-ink-300 mt-1 text-sm leading-relaxed">
+                      <p className="text-ink-600 mt-1 text-sm leading-relaxed">
                         {body}
                       </p>
                     </div>
@@ -416,12 +414,12 @@ export default function DocumentsNoticesSection() {
             </div>
 
             {/* Bottom CTA */}
-            <div className="relative mt-6 border-t border-white/10 pt-4">
+            <div className="relative mt-6 border-t border-sky-900/10 pt-4">
               <a
                 href={OFFICIAL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/link text-brand-300 hover:text-brand-200 inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition hover:bg-white/15"
+                className="group/link text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 rounded-xl bg-white/60 px-4 py-2.5 text-sm font-semibold ring-1 ring-sky-900/10 transition hover:bg-white/85"
               >
                 <svg
                   viewBox="0 0 24 24"
