@@ -1,3 +1,13 @@
+import {
+  CheckCircleIcon,
+  CreditCardIcon,
+  CubeIcon,
+  DocumentTextIcon,
+  FingerPrintIcon,
+  MagnifyingGlassPlusIcon,
+  ShieldCheckIcon,
+} from "@heroicons/react/24/outline";
+import { DocumentTextIcon as DocumentTextSolidIcon } from "@heroicons/react/24/solid";
 import Button from "../../../../components/ui/Button.jsx";
 import { OFFICIAL } from "../constants";
 import FadeIn from "./FadeIn.jsx";
@@ -6,51 +16,27 @@ const processSteps = [
   {
     title: "যোগ্যতা ও ফি",
     subtitle: "আবেদনের ধরন ও প্রযোজ্য ফি জেনে নিন",
-    icon: (
-      <>
-        <path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3z" />
-        <path d="m9 12 2 2 4-4" />
-      </>
-    ),
+    icon: ShieldCheckIcon,
   },
   {
     title: "অনলাইনে আবেদন পূরণ",
     subtitle: "তথ্য দিয়ে ফর্ম পূরণ করে জমা দিন",
-    icon: (
-      <>
-        <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
-        <path d="M14 3v5h5M9 13h6M9 17h6" />
-      </>
-    ),
+    icon: DocumentTextIcon,
   },
   {
     title: "ফি পরিশোধ",
     subtitle: "নির্ধারিত পদ্ধতিতে ফি জমা দিন",
-    icon: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M3 10h18M7 15h3" />
-      </>
-    ),
+    icon: CreditCardIcon,
   },
   {
     title: "বায়োমেট্রিক তথ্য প্রদান",
     subtitle: "ছবি ও আঙুলের ছাপ দিন",
-    icon: (
-      <>
-        <path d="M12 11a2 2 0 0 0-2 2v3M12 7a6 6 0 0 0-6 6v2M12 3a10 10 0 0 0-10 10v1M12 11a2 2 0 0 1 2 2v5M12 7a6 6 0 0 1 6 6v3M12 3a10 10 0 0 1 10 10v1" />
-      </>
-    ),
+    icon: FingerPrintIcon,
   },
   {
     title: "আবেদনের অবস্থা ও পাসপোর্ট সংগ্রহ",
     subtitle: "আবেদনের অগ্রগতি দেখুন, প্রস্তুত হলে সংগ্রহ করুন",
-    icon: (
-      <>
-        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-        <path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 21v-8.8M8 5.3l8 4.5" />
-      </>
-    ),
+    icon: CubeIcon,
   },
 ];
 
@@ -98,14 +84,10 @@ export default function HeroSection() {
               rel="noopener noreferrer"
               className="w-full sm:w-auto"
             >
-              <svg
+              <DocumentTextSolidIcon
                 className="h-5 w-5 shrink-0"
-                fill="currentColor"
-                viewBox="0 0 24 24"
                 aria-hidden="true"
-              >
-                <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 1.5V8h3.5M8 12h8M8 15h8M8 18h5" />
-              </svg>
+              />
               আবেদন করুন
               <span className="sr-only">
                 (নতুন ট্যাবে সরকারি পোর্টাল খুলবে)
@@ -117,19 +99,10 @@ export default function HeroSection() {
               size="compact"
               className="w-full sm:w-auto"
             >
-              <svg
-                viewBox="0 0 24 24"
+              <MagnifyingGlassPlusIcon
                 className="h-5 w-5 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
                 aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-4-4M8 11h6M11 8v6" />
-              </svg>
+              />
               আবেদনের অবস্থা দেখুন
             </Button>
           </div>
@@ -141,19 +114,10 @@ export default function HeroSection() {
         >
           <div className="flex items-center gap-3 border-b border-emerald-900/10 px-5 py-4">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-800">
-              <svg
-                viewBox="0 0 24 24"
+              <CheckCircleIcon
                 className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
                 aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="m8 12 2.5 2.5L16 9" />
-              </svg>
+              />
             </span>
             <h2 className="text-sm font-bold sm:text-base">
               পাসপোর্ট আবেদনের প্রক্রিয়া
@@ -162,7 +126,7 @@ export default function HeroSection() {
 
           <div className="grid gap-3 px-5 py-2 sm:grid-cols-[minmax(0,1.15fr)_minmax(120px,0.85fr)] sm:gap-2">
             <ol className="min-w-0 py-2">
-              {processSteps.map(({ title, subtitle, icon }, index) => (
+              {processSteps.map(({ title, subtitle, icon: Icon }, index) => (
                 <li key={title} className="relative flex gap-3 py-2.5">
                   {index < processSteps.length - 1 && (
                     <span
@@ -171,18 +135,10 @@ export default function HeroSection() {
                     />
                   )}
                   <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100/90 text-emerald-800">
-                    <svg
-                      viewBox="0 0 24 24"
+                    <Icon
                       className="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
                       aria-hidden="true"
-                    >
-                      {icon}
-                    </svg>
+                    />
                   </span>
                   <span className="pt-0.5">
                     <span className="block text-sm font-semibold">{title}</span>

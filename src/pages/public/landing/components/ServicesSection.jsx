@@ -1,31 +1,20 @@
 import { Link } from "react-router";
-import { OFFICIAL } from "../constants";
-import FadeIn from "./FadeIn.jsx";
 import {
   BoltIcon,
-  BookIcon,
-  BuildingIcon,
-  CardIcon,
-  ChevronRight,
-  DocumentIcon,
-  SearchIcon,
-  StepsIcon,
-} from "../icons";
-
-const primaryService = {
-  title: "অনলাইনে ই-পাসপোর্টের আবেদন / পুনঃইস্যু",
-  body: "অনলাইন আবেদনপত্রে সরাসরি যান",
-  href: OFFICIAL,
-  icon: DocumentIcon,
-  external: true,
-};
+  BookOpenIcon,
+  ChevronRightIcon,
+  CreditCardIcon,
+  MagnifyingGlassIcon,
+  QueueListIcon,
+} from "@heroicons/react/24/outline";
+import FadeIn from "./FadeIn.jsx";
 
 const services = [
   {
     title: "ই-পাসপোর্টের ৫টি ধাপ",
     body: "আবেদনের সব ধাপ সম্পর্কে বিস্তারিত তথ্য",
     to: "/steps",
-    icon: StepsIcon,
+    icon: QueueListIcon,
     tone: "bg-amber-100 text-sky-700",
   },
   {
@@ -39,21 +28,21 @@ const services = [
     title: "নির্দেশাবলী",
     body: "আবেদনের আগে একবার দেখে নিন",
     to: "/instructions",
-    icon: BookIcon,
+    icon: BookOpenIcon,
     tone: "bg-sky-100 text-sky-700",
   },
   {
     title: "পাসপোর্ট ফি",
     body: "পেমেন্ট সংক্রান্ত তথ্য ও মাধ্যমসমূহ",
     to: "/fees",
-    icon: CardIcon,
+    icon: CreditCardIcon,
     tone: "bg-green-100 text-sky-700",
   },
   {
     title: "স্ট্যাটাস চেক করুন",
     body: "আবেদনের অগ্রগতি ও ডেলিভারি ট্র্যাক করুন",
     to: "/status",
-    icon: SearchIcon,
+    icon: MagnifyingGlassIcon,
     tone: "bg-green-100 text-sky-700",
   },
 ];
@@ -75,7 +64,10 @@ function ServiceRow({ title, body, to, icon: Icon, tone, delay }) {
             <span className="text-ink-900 block font-semibold">{title}</span>
             <span className="text-ink-500 mt-0.5 block text-sm">{body}</span>
           </span>
-          <ChevronRight className="text-ink-300 group-hover:text-brand-700 h-5 w-5 shrink-0 transition group-hover:translate-x-0.5" />
+          <ChevronRightIcon
+            className="text-ink-300 group-hover:text-brand-700 h-5 w-5 shrink-0 transition group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </Link>
       </FadeIn>
     </li>
@@ -83,8 +75,6 @@ function ServiceRow({ title, body, to, icon: Icon, tone, delay }) {
 }
 
 export default function ServicesSection() {
-  const PrimaryIcon = primaryService.icon;
-
   return (
     <section id="services" className="bg-ink-100/40 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">

@@ -1,5 +1,5 @@
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { OFFICIAL } from "../constants";
-import { ChevronRight } from "../icons";
 
 export default function SuperExpressdelivery() {
   return (
@@ -42,7 +42,10 @@ export default function SuperExpressdelivery() {
             >
               সুপার এক্সপ্রেসের জন্য আবেদন করুন
               <span className="bg-ink-900 grid h-6 w-6 place-items-center rounded-full text-white transition-transform duration-200 group-hover/cta:translate-x-0.5">
-                <ChevronRight className="h-3.5 w-3.5" />
+                <ChevronRightIcon
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                />
               </span>
             </a>
           </div>

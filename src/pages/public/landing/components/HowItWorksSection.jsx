@@ -1,3 +1,4 @@
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { steps } from "../constants";
 import HowItWorksCta from "./SuperExpressdelivery.jsx";
 import FadeIn from "./FadeIn.jsx";
@@ -721,9 +722,10 @@ export default function HowItWorksSection({ showHeader = true }) {
                     >
                       <span className="h-2 w-2 rounded-full bg-emerald-800" />
                       <span className="h-3.5 w-0.5 border-l-2 border-dashed border-emerald-700/70" />
-                      <svg viewBox="0 0 12 8" className="h-2 w-3 fill-current">
-                        <path d="M6 8L0.8 0.5h10.4L6 8z" />
-                      </svg>
+                      <ChevronDownIcon
+                        className="h-2 w-3"
+                        aria-hidden="true"
+                      />
                       <span className="h-3.5 w-0.5 border-l-2 border-dashed border-emerald-700/70" />
                       <span className="h-2 w-2 rounded-full bg-emerald-800" />
                     </div>

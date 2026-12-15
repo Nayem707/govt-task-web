@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { faqs } from "../constants";
-import { ChevronDown } from "../icons";
 import FadeIn from "./FadeIn.jsx";
 
 export default function FaqSection() {
@@ -48,7 +48,10 @@ export default function FaqSection() {
                         duration: shouldReduceMotion ? 0 : 0.2,
                       }}
                     >
-                      <ChevronDown />
+                      <ChevronDownIcon
+                        className="chev h-5 w-5 shrink-0 transition"
+                        aria-hidden="true"
+                      />
                     </motion.span>
                   </button>
                   <AnimatePresence initial={false}>
