@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { OFFICIAL } from "../constants";
+import FadeIn from "./FadeIn.jsx";
 import {
   BoltIcon,
   BookIcon,
@@ -57,24 +58,26 @@ const services = [
   },
 ];
 
-function ServiceRow({ title, body, to, icon: Icon, tone }) {
+function ServiceRow({ title, body, to, icon: Icon, tone, delay }) {
   return (
     <li>
-      <Link
-        to={to}
-        className="group border-ink-100 hover:border-brand-300 hover:bg-brand-50/60 flex min-h-[4.75rem] items-center gap-4 rounded-2xl border bg-white p-4 transition hover:shadow-sm sm:p-5"
-      >
-        <span
-          className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tone}`}
+      <FadeIn delay={delay}>
+        <Link
+          to={to}
+          className="group border-ink-100 hover:border-brand-300 hover:bg-brand-50/60 flex min-h-[4.75rem] items-center gap-4 rounded-2xl border bg-white p-4 transition hover:shadow-sm sm:p-5"
         >
-          <Icon />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="text-ink-900 block font-semibold">{title}</span>
-          <span className="text-ink-500 mt-0.5 block text-sm">{body}</span>
-        </span>
-        <ChevronRight className="text-ink-300 group-hover:text-brand-700 h-5 w-5 shrink-0 transition group-hover:translate-x-0.5" />
-      </Link>
+          <span
+            className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tone}`}
+          >
+            <Icon />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="text-ink-900 block font-semibold">{title}</span>
+            <span className="text-ink-500 mt-0.5 block text-sm">{body}</span>
+          </span>
+          <ChevronRight className="text-ink-300 group-hover:text-brand-700 h-5 w-5 shrink-0 transition group-hover:translate-x-0.5" />
+        </Link>
+      </FadeIn>
     </li>
   );
 }
@@ -85,7 +88,7 @@ export default function ServicesSection() {
   return (
     <section id="services" className="bg-ink-100/40 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
-        <div className="max-w-2xl">
+        <FadeIn className="max-w-2xl">
           <p className="text-brand-700 text-sm font-semibold">সেবাসমূহ</p>
           <h2 className="text-ink-900 mt-2 text-3xl font-extrabold tracking-tight">
             আপনার প্রয়োজনীয় সেবা বেছে নিন
@@ -94,22 +97,28 @@ export default function ServicesSection() {
             আবেদন শুরু করতে, ধাপগুলো জানতে, ফি যাচাই করতে এবং অফিস সংক্রান্ত নির্দেশনা
             পেতে দ্রুত লিংক।
           </p>
-        </div>
+        </FadeIn>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
-          <div className="ring-brand-800 ring-offset-brand-100 relative min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50 ring-2 ring-offset-2 sm:min-h-[340px] lg:col-span-5 lg:min-h-[420px]">
-            <img
-              src="/images/passports.png"
-              alt="বাংলাদেশের পাসপোর্টের প্রচ্ছদ"
-              width={1228}
-              height={1024}
-              className="absolute inset-0 h-full w-full object-contain p-6 drop-shadow-[0_20px_20px_rgba(15,23,42,0.2)] sm:p-10"
-              draggable={false}
-            />
-          </div>
+          <FadeIn className="lg:col-span-5" delay={0.08}>
+            <div className="ring-brand-800 ring-offset-brand-100 relative min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50 ring-2 ring-offset-2 sm:min-h-[340px] lg:min-h-[420px]">
+              <img
+                src="/images/passports.png"
+                alt="বাংলাদেশের পাসপোর্টের প্রচ্ছদ"
+                width={1228}
+                height={1024}
+                className="absolute inset-0 h-full w-full object-contain p-6 drop-shadow-[0_20px_20px_rgba(15,23,42,0.2)] sm:p-10"
+                draggable={false}
+              />
+            </div>
+          </FadeIn>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
-            {services.map((service) => (
-              <ServiceRow key={service.title} {...service} />
+            {services.map((service, index) => (
+              <ServiceRow
+                key={service.title}
+                delay={0.12 + index * 0.06}
+                {...service}
+              />
             ))}
           </ul>
         </div>
