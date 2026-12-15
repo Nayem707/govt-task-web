@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { OFFICIAL, documents } from "../constants";
 import { CheckIcon } from "../icons";
+import FadeIn from "./FadeIn.jsx";
 
 // প্রতিটি ডকুমেন্ট আইটেমের জন্য প্রাসঙ্গিক আইকন (ইনডেক্স বা কীওয়ার্ড অনুযায়ী)
 const getDocumentIcon = (text, index) => {
@@ -126,7 +127,7 @@ export default function DocumentsNoticesSection() {
       />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
         {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
+        <FadeIn className="mx-auto max-w-2xl text-center">
           <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
             <svg
               viewBox="0 0 24 24"
@@ -151,14 +152,15 @@ export default function DocumentsNoticesSection() {
             সঠিক কাগজপত্র গুছিয়ে রাখুন এবং গুরুত্বপূর্ণ নোটিশগুলো পড়ে নিন — যাতে
             প্রথমবারেই আপনার আবেদন নির্ভুলভাবে সম্পন্ন হয়।
           </p>
-        </div>
+        </FadeIn>
 
         <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
           {/* Left Card: Interactive Documents Checklist */}
-          <div
-            id="documents"
-            className="group relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white bg-sky-50/70 p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
-          >
+          <FadeIn delay={0.08}>
+            <div
+              id="documents"
+              className="group relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white bg-sky-50/70 p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
+            >
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
@@ -284,18 +286,21 @@ export default function DocumentsNoticesSection() {
                 </svg>
               </a>
             </div>
-          </div>
+            </div>
+          </FadeIn>
 
           {/* Right Side Frameless Image */}
-          <figure id="notices" className="flex items-center justify-center">
-            <img
-              src="/images/passport-documents-overview.png"
-              alt="পাসপোর্ট, জাতীয় পরিচয়পত্র ও আবেদনসংক্রান্ত কাগজপত্র"
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-full max-w-xl object-contain"
-            />
-          </figure>
+          <FadeIn className="flex items-center justify-center" delay={0.16}>
+            <figure id="notices" className="flex items-center justify-center">
+              <img
+                src="/images/passport-documents-overview.png"
+                alt="পাসপোর্ট, জাতীয় পরিচয়পত্র ও আবেদনসংক্রান্ত কাগজপত্র"
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full max-w-xl object-contain"
+              />
+            </figure>
+          </FadeIn>
         </div>
       </div>
     </section>

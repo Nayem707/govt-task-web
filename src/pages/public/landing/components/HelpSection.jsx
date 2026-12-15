@@ -1,4 +1,5 @@
 import { OFFICIAL } from "../constants";
+import FadeIn from "./FadeIn.jsx";
 
 export default function HelpSection() {
   return (
@@ -6,7 +7,7 @@ export default function HelpSection() {
       id="help"
       className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:py-20"
     >
-      <div className="from-brand-700 to-brand-600 grid items-center gap-6 rounded-3xl bg-gradient-to-r p-8 text-white sm:p-12 md:grid-cols-[1fr_auto]">
+      <FadeIn className="from-brand-700 to-brand-600 grid items-center gap-6 rounded-3xl bg-gradient-to-r p-8 text-white sm:p-12 md:grid-cols-[1fr_auto]">
         <div>
           <h2 className="text-2xl font-extrabold sm:text-3xl">
             আবেদন করতে সহায়তা প্রয়োজন?
@@ -32,7 +33,7 @@ export default function HelpSection() {
             সাধারণ জিজ্ঞাসা পড়ুন
           </a>
         </div>
-      </div>
+      </FadeIn>
     </section>
   );
 }
