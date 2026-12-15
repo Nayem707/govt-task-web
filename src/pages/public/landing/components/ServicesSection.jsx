@@ -56,7 +56,7 @@ function ServiceRow({ title, body, to, icon: Icon, tone, delay }) {
           className="group border-ink-100 hover:border-brand-300 hover:bg-brand-50/60 flex min-h-[4.75rem] items-center gap-4 rounded-2xl border bg-white p-4 transition hover:shadow-sm sm:p-5"
         >
           <span
-            className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tone}`}
+            className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl p-2 ${tone}`}
           >
             <Icon />
           </span>
@@ -79,9 +79,15 @@ export default function ServicesSection() {
     <section id="services" className="bg-ink-100/40 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
         <FadeIn className="max-w-2xl">
-          <p className="text-brand-700 text-sm font-semibold">সেবাসমূহ</p>
+          <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
+            <CreditCardIcon
+              className="text-brand-600 h-3.5 w-3.5"
+              aria-hidden="true"
+            />
+            সেবাসমূহ
+          </span>
           <h2 className="text-ink-900 mt-2 text-3xl font-extrabold tracking-tight">
-            আপনার প্রয়োজনীয় সেবা বেছে নিন
+            আপনার প্রয়োজনীয় সেবা বেছে নিন
           </h2>
           <p className="text-ink-500 mt-3">
             আবেদন শুরু করতে, ধাপগুলো জানতে, ফি যাচাই করতে এবং অফিস সংক্রান্ত নির্দেশনা
