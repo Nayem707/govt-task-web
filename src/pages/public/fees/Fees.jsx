@@ -126,9 +126,26 @@ export default function Fees() {
                 <strong>A-Challan</strong>, <strong>DGePay</strong> এবং{" "}
                 <strong>ShurjoPay</strong>-এর মাধ্যমে পরিশোধ করুন।
               </p>
-              <p className="text-ink-500 mt-2 text-sm">
-                পরিশোধের মাধ্যম: {paymentMethods}
-              </p>
+              <div className="mt-4">
+                <h4 className="text-ink-700 text-sm font-semibold">
+                  পরিশোধের মাধ্যম ও ব্যাংক
+                </h4>
+                <ul
+                  aria-label="পরিশোধের মাধ্যম ও ব্যাংক"
+                  className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4"
+                >
+                  {paymentMethods.map(({ name, style }) => (
+                    <li
+                      key={name}
+                      className="border-ink-100 flex min-h-14 items-center justify-center rounded-xl border bg-white px-2 py-2 text-center shadow-sm"
+                    >
+                      <span className={`text-sm sm:text-base ${style}`}>
+                        {name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <ul className="mt-4 space-y-2">
                 {receiptLinks.map(({ label }) => (
                   <li key={label}>

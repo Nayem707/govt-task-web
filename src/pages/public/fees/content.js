@@ -1,5 +1,23 @@
-export const paymentMethods =
-  'VISA, Master Card, American Express, bKash, Nagad, Rocket, Upay, Dmoney, OK Wallet, Bank Asia, BRAC Bank, EBL, City Bank, UCB, AB Bank, DBBL, Midland Bank, MBL Rainbow'
+export const paymentMethods = [
+  { name: 'VISA', style: 'font-black italic tracking-wide text-[#1a1f71]' },
+  { name: 'Master Card', style: 'font-extrabold text-[#eb001b]' },
+  { name: 'American Express', style: 'font-black text-[#2e77bc]' },
+  { name: 'bKash', style: 'font-extrabold text-[#d12053]' },
+  { name: 'Nagad', style: 'font-extrabold text-[#f15a24]' },
+  { name: 'Rocket', style: 'font-extrabold text-[#8c3494]' },
+  { name: 'Upay', style: 'font-extrabold text-[#00a859]' },
+  { name: 'Dmoney', style: 'font-extrabold text-[#1d4ed8]' },
+  { name: 'OK Wallet', style: 'font-extrabold text-[#1473e6]' },
+  { name: 'Bank Asia', style: 'font-bold text-[#e31e24]' },
+  { name: 'BRAC Bank', style: 'font-extrabold text-[#0072bc]' },
+  { name: 'EBL', style: 'font-black tracking-widest text-[#00529b]' },
+  { name: 'City Bank', style: 'font-extrabold text-[#ed1c24]' },
+  { name: 'UCB', style: 'font-black tracking-widest text-[#e31e24]' },
+  { name: 'AB Bank', style: 'font-extrabold text-[#17479e]' },
+  { name: 'DBBL', style: 'font-black tracking-widest text-[#f58220]' },
+  { name: 'Midland Bank', style: 'font-bold text-[#008b75]' },
+  { name: 'MBL Rainbow', style: 'font-extrabold text-[#643c8f]' },
+]
 
 export const receiptLinks = [
   { label: 'A-Challan', href: 'https://www.epassport.gov.bd/landing' },
