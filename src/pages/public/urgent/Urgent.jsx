@@ -1,6 +1,12 @@
 import { useState } from "react";
+import {
+  ArrowRightIcon,
+  BoltIcon,
+  DocumentTextIcon,
+  ExclamationTriangleIcon,
+} from "@heroicons/react/24/outline";
+import { CheckIcon } from "@heroicons/react/20/solid";
 import { OFFICIAL } from "../landing/constants";
-import { CheckIcon, ChevronRight } from "../landing/icons";
 import PageHero from "../shared/PageHero.jsx";
 
 const checklistItems = [
@@ -64,18 +70,10 @@ export default function Urgent() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="mx-auto max-w-2xl text-center">
             <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
-              <svg
-                viewBox="0 0 24 24"
+              <BoltIcon
                 className="h-3.5 w-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
                 aria-hidden="true"
-              >
-                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
-              </svg>
+              />
               জরুরি সেবা নির্দেশনা
             </span>
             <h2 className="text-ink-900 mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -93,18 +91,10 @@ export default function Urgent() {
               <div>
                 <div className="flex items-start gap-3.5">
                   <span className="bg-brand-50 text-brand-700 ring-brand-100 grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1">
-                    <svg
-                      viewBox="0 0 24 24"
+                    <BoltIcon
                       className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
                       aria-hidden="true"
-                    >
-                      <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
-                    </svg>
+                    />
                   </span>
                   <div>
                     <p className="text-brand-700 text-xs font-semibold tracking-wide">
@@ -156,7 +146,10 @@ export default function Urgent() {
                               : "border-ink-300 border bg-white text-transparent"
                           }`}
                         >
-                          <CheckIcon className="h-3.5 w-3.5" />
+                          <CheckIcon
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
                         </span>
                         <span
                           className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
@@ -165,19 +158,10 @@ export default function Urgent() {
                               : "text-ink-500 ring-ink-200/70 bg-white ring-1"
                           }`}
                         >
-                          <svg
-                            viewBox="0 0 24 24"
+                          <DocumentTextIcon
                             className="h-4 w-4"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
                             aria-hidden="true"
-                          >
-                            <path d="M7 3h7l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h1z" />
-                            <path d="M14 3v5h5M8 13h8M8 17h8" />
-                          </svg>
+                          />
                         </span>
                         <span className="flex-1 leading-snug font-medium">
                           {item}
@@ -196,7 +180,10 @@ export default function Urgent() {
                   className="group/link text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
                 >
                   <span>অফিশিয়াল পোর্টালে জরুরি সেবার তথ্য দেখুন</span>
-                  <ChevronRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" />
+                  <ArrowRightIcon
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>
@@ -211,19 +198,10 @@ export default function Urgent() {
               <div className="relative">
                 <div className="flex items-start gap-3.5">
                   <span className="text-brand-300 grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
-                    <svg
-                      viewBox="0 0 24 24"
+                    <ExclamationTriangleIcon
                       className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
                       aria-hidden="true"
-                    >
-                      <path d="M12 9v4M12 17h.01" />
-                      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                    </svg>
+                    />
                   </span>
                   <div>
                     <p className="text-xs font-semibold tracking-wide text-amber-300">
@@ -263,7 +241,10 @@ export default function Urgent() {
                   className="group/link text-brand-300 hover:text-brand-200 focus-visible:ring-brand-300 mt-6 inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none"
                 >
                   অফিসিয়াল পোর্টালে আবেদন করুন
-                  <ChevronRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" />
+                  <ArrowRightIcon
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>
