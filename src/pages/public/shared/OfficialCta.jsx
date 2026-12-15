@@ -5,6 +5,7 @@ export default function OfficialCta({
   title = 'Continue on the official portal',
   body = 'This is an unofficial design concept. All applications and status checks happen on epassport.gov.bd.',
   button = 'Open official portal',
+  icon: Icon = ChevronRight,
 }) {
   return (
     <div className="rounded-3xl bg-brand-800 p-6 text-white sm:p-8">
@@ -17,7 +18,7 @@ export default function OfficialCta({
         className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-800 transition hover:bg-brand-50"
       >
         {button}
-        <ChevronRight className="h-4 w-4" />
+        <Icon className="h-4 w-4" aria-hidden="true" />
       </a>
     </div>
   )

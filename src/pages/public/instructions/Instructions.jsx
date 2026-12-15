@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import OfficialCta from "../shared/OfficialCta.jsx";
 import PageHero from "../shared/PageHero.jsx";
 import {
@@ -114,6 +115,7 @@ export default function Instructions() {
             title="অফিসিয়াল পোর্টালে আবেদন চালিয়ে যান"
             body="এই পেজটি একটি অনানুষ্ঠানিক নকশার নমুনা। সর্বশেষ নির্দেশনা ও আবেদন প্রক্রিয়া epassport.gov.bd-এ যাচাই করুন।"
             button="সরকারি পোর্টাল খুলুন"
+            icon={ArrowRightIcon}
           />
         </div>
       </div>

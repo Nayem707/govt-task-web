@@ -1,17 +1,17 @@
 import { Link } from "react-router";
-import { OFFICIAL } from "../landing/constants";
 import {
-  BankIcon,
-  BoltFastIcon,
-  BuildingIcon,
-  CardIcon,
-  ChevronRight,
+  ArrowRightIcon,
+  BoltIcon,
+  BuildingLibraryIcon,
+  BuildingOffice2Icon,
   ClockIcon,
-  GlobeIcon,
-  ShieldIcon,
-  UsersIcon,
+  CreditCardIcon,
+  GlobeAltIcon,
+  ShieldCheckIcon,
+  UserGroupIcon,
   WalletIcon,
-} from "../landing/icons";
+} from "@heroicons/react/24/outline";
+import { OFFICIAL } from "../landing/constants";
 import OfficialCta from "../shared/OfficialCta.jsx";
 import PageHero from "../shared/PageHero.jsx";
 import {
@@ -26,8 +26,8 @@ import {
 
 const deliveryIcons = [
   { icon: ClockIcon, tone: "bg-sky-100 text-sky-700" },
-  { icon: BoltFastIcon, tone: "bg-amber-100 text-amber-700" },
-  { icon: BoltFastIcon, tone: "bg-rose-100 text-rose-700" },
+  { icon: BoltIcon, tone: "bg-amber-100 text-amber-700" },
+  { icon: BoltIcon, tone: "bg-rose-100 text-rose-700" },
 ];
 
 function FeeTable({ title, groups, icon: Icon, tone }) {
@@ -37,7 +37,7 @@ function FeeTable({ title, groups, icon: Icon, tone }) {
         <span
           className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tone}`}
         >
-          <Icon className="h-5 w-5" />
+          <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <h2 className="text-ink-900 text-xl font-extrabold tracking-tight sm:text-2xl">
           {title}
@@ -51,7 +51,7 @@ function FeeTable({ title, groups, icon: Icon, tone }) {
           >
             <div className="border-ink-100 bg-ink-100/50 flex items-center gap-3 border-b px-5 py-4">
               <span className="text-brand-700 ring-ink-100 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white ring-1">
-                <CardIcon className="h-4 w-4" />
+                <CreditCardIcon className="h-4 w-4" aria-hidden="true" />
               </span>
               <h3 className="text-ink-900 font-bold">{group.title}</h3>
             </div>
@@ -62,7 +62,10 @@ function FeeTable({ title, groups, icon: Icon, tone }) {
                   className="flex items-center justify-between gap-4 px-5 py-3.5"
                 >
                   <span className="text-ink-600 inline-flex items-center gap-2 text-sm">
-                    <ClockIcon className="text-ink-300 h-4 w-4" />
+                    <ClockIcon
+                      className="text-ink-300 h-4 w-4"
+                      aria-hidden="true"
+                    />
                     {label}
                   </span>
                   <span className="text-brand-800 shrink-0 text-sm font-bold">
@@ -102,7 +105,7 @@ export default function Fees() {
         <section className="border-ink-100 rounded-3xl border bg-white p-6 sm:p-8">
           <div className="flex items-start gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700">
-              <WalletIcon className="h-5 w-5" />
+              <WalletIcon className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <h2 className="text-ink-900 text-xl font-extrabold">
@@ -118,7 +121,7 @@ export default function Fees() {
             <div className="bg-ink-100/60 rounded-2xl p-5">
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-100 text-sky-700">
-                  <GlobeIcon className="h-5 w-5" />
+                  <GlobeAltIcon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="text-ink-900 font-bold">১. অনলাইনে</h3>
               </div>
@@ -155,9 +158,12 @@ export default function Fees() {
                       rel="noopener noreferrer"
                       className="text-brand-800 hover:text-brand-900 inline-flex items-center gap-1.5 text-sm font-semibold"
                     >
-                      <CardIcon className="h-4 w-4" />
+                      <CreditCardIcon
+                        className="h-4 w-4"
+                        aria-hidden="true"
+                      />
                       অনলাইন পেমেন্টের রসিদ দেখতে বা ডাউনলোড করতে {label} খুলুন
-                      <ChevronRight className="h-4 w-4" />
+                      <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </li>
                 ))}
@@ -167,7 +173,7 @@ export default function Fees() {
             <div className="bg-ink-100/60 rounded-2xl p-5">
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-violet-100 text-violet-700">
-                  <BankIcon className="h-5 w-5" />
+                  <BuildingLibraryIcon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="text-ink-900 font-bold">২. ব্যাংকের মাধ্যমে</h3>
               </div>
@@ -182,9 +188,12 @@ export default function Fees() {
                   rel="noopener noreferrer"
                   className="text-brand-800 hover:text-brand-900 inline-flex items-center gap-1.5 text-sm font-semibold"
                 >
-                  <BuildingIcon className="h-4 w-4" />
+                  <BuildingOffice2Icon
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
                   নিজের আবেদনের ফি পরিশোধ করুন
-                  <ChevronRight className="h-4 w-4" />
+                  <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href={OFFICIAL}
@@ -192,9 +201,9 @@ export default function Fees() {
                   rel="noopener noreferrer"
                   className="text-brand-800 hover:text-brand-900 inline-flex items-center gap-1.5 text-sm font-semibold"
                 >
-                  <CardIcon className="h-4 w-4" />
+                  <CreditCardIcon className="h-4 w-4" aria-hidden="true" />
                   অফলাইনে জমা দেওয়া এ-চালানের রসিদ দেখুন বা ডাউনলোড করুন
-                  <ChevronRight className="h-4 w-4" />
+                  <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -204,7 +213,7 @@ export default function Fees() {
         <section className="border-ink-100 mt-10 rounded-3xl border bg-white p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-amber-700">
-              <ClockIcon className="h-5 w-5" />
+              <ClockIcon className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 className="text-ink-900 text-xl font-extrabold">গুরুত্বপূর্ণ তথ্য</h2>
           </div>
@@ -220,7 +229,7 @@ export default function Fees() {
                   <span
                     className={`grid h-10 w-10 place-items-center rounded-xl ${visual.tone}`}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="text-brand-800 mt-3 font-bold">{title}</h3>
                   <p className="text-ink-600 mt-2 text-sm leading-relaxed">
@@ -234,7 +243,7 @@ export default function Fees() {
           <div className="bg-brand-50 ring-brand-700/10 mt-6 rounded-2xl p-5 ring-1">
             <div className="flex items-start gap-3">
               <span className="bg-brand-100 text-brand-700 grid h-10 w-10 shrink-0 place-items-center rounded-xl">
-                <ShieldIcon className="h-5 w-5" />
+                <ShieldCheckIcon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
                 <h3 className="text-ink-900 font-bold">
@@ -259,19 +268,19 @@ export default function Fees() {
         <FeeTable
           title="বাংলাদেশে ই-পাসপোর্টের ফি (১৫% ভ্যাটসহ)"
           groups={bangladeshFees}
-          icon={BuildingIcon}
+          icon={BuildingOffice2Icon}
           tone="bg-emerald-100 text-emerald-700"
         />
         <FeeTable
           title="বাংলাদেশ মিশনের সাধারণ আবেদনকারীদের জন্য ই-পাসপোর্ট ফি"
           groups={missionGeneralFees}
-          icon={GlobeIcon}
+          icon={GlobeAltIcon}
           tone="bg-sky-100 text-sky-700"
         />
         <FeeTable
           title="বাংলাদেশ মিশনের শ্রমজীবী ও শিক্ষার্থীদের জন্য ই-পাসপোর্ট ফি"
           groups={missionLaborStudentFees}
-          icon={UsersIcon}
+          icon={UserGroupIcon}
           tone="bg-violet-100 text-violet-700"
         />
 
@@ -280,6 +289,7 @@ export default function Fees() {
             title="সরকারি পোর্টালে ফি নিশ্চিত করুন"
             body="ফি ও পরিশোধের মাধ্যম পরিবর্তিত হতে পারে। টাকা জমা দেওয়ার আগে হালনাগাদ তালিকা যাচাই করুন।"
             button="সরকারি ফি-সংক্রান্ত তথ্য দেখুন"
+            icon={ArrowRightIcon}
           />
         </div>
       </div>

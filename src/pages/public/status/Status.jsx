@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { ArrowRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { OFFICIAL } from "../landing/constants";
-import { SearchIcon } from "../landing/icons";
 import OfficialCta from "../shared/OfficialCta.jsx";
 import PageHero from "../shared/PageHero.jsx";
 
@@ -37,7 +37,7 @@ export default function Status() {
         <section className="border-ink-100 rounded-3xl border bg-white p-6 shadow-sm sm:p-8">
           <div className="flex items-start gap-3">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700">
-              <SearchIcon />
+              <MagnifyingGlassIcon className="h-6 w-6" aria-hidden="true" />
             </span>
             <div>
               <h2 className="text-ink-900 text-2xl font-extrabold tracking-tight">
@@ -113,7 +113,10 @@ export default function Status() {
               type="submit"
               className="bg-brand-800 hover:bg-brand-900 focus-visible:outline-brand-600 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
             >
-              <SearchIcon className="h-5 w-5" />
+              <MagnifyingGlassIcon
+                className="h-5 w-5"
+                aria-hidden="true"
+              />
               অবস্থা যাচাই করুন
             </button>
           </form>
@@ -129,6 +132,7 @@ export default function Status() {
             title="সরকারি পোর্টালে অবস্থা যাচাই করতে চান?"
             body="এই পেজটি একটি অনানুষ্ঠানিক নকশার নমুনা। আবেদনের তথ্য শুধু সরকারি পোর্টালেই পাওয়া যাবে।"
             button="সরকারি পোর্টালে অবস্থা যাচাই করুন"
+            icon={ArrowRightIcon}
           />
         </div>
       </div>

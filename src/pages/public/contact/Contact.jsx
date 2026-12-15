@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { OFFICIAL } from "../landing/constants";
 import OfficialCta from "../shared/OfficialCta.jsx";
 import PageHero from "../shared/PageHero.jsx";
@@ -150,6 +151,7 @@ export default function Contact() {
             title="সরকারি যোগাযোগ ও সহায়তা প্রয়োজন?"
             body="হেল্পলাইন নম্বর ও সহায়তার তথ্য epassport.gov.bd-এ পাওয়া যাবে।"
             button="সরকারি সহায়তার তথ্য দেখুন"
+            icon={ArrowRightIcon}
           />
         </div>
       </div>
