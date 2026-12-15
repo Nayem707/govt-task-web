@@ -5,7 +5,7 @@ import FadeIn from "./FadeIn.jsx";
 const processSteps = [
   {
     title: "যোগ্যতা ও ফি",
-    subtitle: "যোগ্যতা যাচাই ও ফি",
+    subtitle: "আবেদনের ধরন ও প্রযোজ্য ফি জেনে নিন",
     icon: (
       <>
         <path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3z" />
@@ -15,7 +15,7 @@ const processSteps = [
   },
   {
     title: "অনলাইনে আবেদন পূরণ",
-    subtitle: "অনলাইনে আবেদন পূরণ",
+    subtitle: "তথ্য দিয়ে ফর্ম পূরণ করে জমা দিন",
     icon: (
       <>
         <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
@@ -25,7 +25,7 @@ const processSteps = [
   },
   {
     title: "ফি পরিশোধ",
-    subtitle: "পাসপোর্ট ফি প্রদান",
+    subtitle: "নির্ধারিত পদ্ধতিতে ফি জমা দিন",
     icon: (
       <>
         <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -35,7 +35,7 @@ const processSteps = [
   },
   {
     title: "বায়োমেট্রিক তথ্য প্রদান",
-    subtitle: "বায়োমেট্রিক তথ্য প্রদান",
+    subtitle: "ছবি ও আঙুলের ছাপ দিন",
     icon: (
       <>
         <path d="M12 11a2 2 0 0 0-2 2v3M12 7a6 6 0 0 0-6 6v2M12 3a10 10 0 0 0-10 10v1M12 11a2 2 0 0 1 2 2v5M12 7a6 6 0 0 1 6 6v3M12 3a10 10 0 0 1 10 10v1" />
@@ -44,7 +44,7 @@ const processSteps = [
   },
   {
     title: "আবেদনের অবস্থা ও পাসপোর্ট সংগ্রহ",
-    subtitle: "স্ট্যাটাস ও পাসপোর্ট সংগ্রহ",
+    subtitle: "আবেদনের অগ্রগতি দেখুন, প্রস্তুত হলে সংগ্রহ করুন",
     icon: (
       <>
         <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z" />
@@ -69,7 +69,7 @@ export default function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"
       />
-      <div className="relative z-10 mx-auto grid min-h-[600px] max-w-7xl items-center gap-10 px-4 py-12 sm:py-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:gap-16 lg:py-20">
+      <div className="relative z-10 mx-auto grid min-h-[600px] max-w-7xl items-center gap-10 px-4 py-12 sm:py-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.1fr)_minmax(400px,0.9fr)] lg:gap-16 lg:py-20">
         <FadeIn className="max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white bg-emerald-100/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800 backdrop-blur-sm">
             <img
@@ -82,20 +82,13 @@ export default function HeroSection() {
           </span>
           <h1 className="mt-5 leading-tight font-extrabold tracking-tight">
             <span className="block text-3xl text-emerald-900 sm:text-4xl lg:text-[2.7rem]">
-              বাংলাদেশ ই-পাসপোর্ট
-            </span>
-            <span className="mt-1 block text-3xl text-emerald-900 sm:text-4xl lg:text-[2.7rem]">
               বাংলাদেশ ই-পাসপোর্ট পোর্টাল
             </span>
           </h1>
 
           <p className="text-ink-700 mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
-            মেশিন-রিডেবল পাসপোর্ট ও ই-পাসপোর্টের জন্য অনলাইনে আবেদন করুন। দেশে ও
-            বিদেশে থাকা নাগরিকদের জন্য দ্রুত, নিরাপদ ও ঝামেলামুক্ত সেবা।
-          </p>
-          <p className="text-ink-700 mt-2 max-w-xl text-sm leading-relaxed sm:text-base">
-            সহজ ও নিরাপদ উপায়ে অনলাইনে পাসপোর্টের আবেদন, নবায়ন এবং স্ট্যাটাস ট্র্যাক
-            করুন।
+            নতুন ই-পাসপোর্টের আবেদন, পুনঃইস্যু এবং আবেদনের অবস্থা জানুন—সবকিছু
+            অনলাইনে সহজে ও নিরাপদে করুন।
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -143,7 +136,7 @@ export default function HeroSection() {
         </FadeIn>
 
         <FadeIn
-          className="w-full max-w-md justify-self-end rounded-2xl border border-white/80 bg-white/70 shadow-xl shadow-emerald-950/10 backdrop-blur-xl"
+          className="w-full max-w-lg justify-self-end rounded-2xl border border-white/80 bg-white/70 shadow-xl shadow-emerald-950/10 backdrop-blur-xl"
           delay={0.12}
         >
           <div className="flex items-center gap-3 border-b border-emerald-900/10 px-5 py-4">
