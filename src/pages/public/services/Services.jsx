@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { OFFICIAL } from "../landing/constants";
 import {
-  BoltFastIcon,
-  BuildingIcon,
-  CardIcon,
-  DocumentIcon,
-  PassportCollectIcon,
-  SearchIcon,
-} from "../landing/icons";
+  ArrowRightIcon,
+  BoltIcon,
+  BuildingOffice2Icon,
+  CreditCardIcon,
+  DocumentTextIcon,
+  ExclamationTriangleIcon,
+  IdentificationIcon,
+  MagnifyingGlassIcon,
+} from "@heroicons/react/24/outline";
+import { OFFICIAL } from "../landing/constants";
 
 const filters = [
   { id: "all", label: "সব সেবা" },
@@ -28,7 +30,7 @@ const services = [
       "৫ বা ১০ বছর মেয়াদি বায়োমেট্রিক ই-পাসপোর্টের জন্য নতুন আবেদন বা নবায়ন করুন।",
     action: "আবেদন করুন",
     href: OFFICIAL,
-    icon: PassportCollectIcon,
+    icon: IdentificationIcon,
   },
   {
     id: "mrp",
@@ -39,7 +41,7 @@ const services = [
       "এমআরপি পাসপোর্টধারীদের জন্য পুনঃইস্যু, তথ্য সংশোধন ও নবায়ন সেবা।",
     action: "বিস্তারিত জানুন",
     to: "/instructions",
-    icon: DocumentIcon,
+    icon: DocumentTextIcon,
   },
   {
     id: "urgent",
@@ -50,7 +52,7 @@ const services = [
       "চিকিৎসা, শিক্ষা বা সরকারি কাজে জরুরি ভ্রমণের জন্য দ্রুত পাসপোর্ট প্রক্রিয়াকরণ ও ডেলিভারির তথ্য।",
     action: "যোগ্যতা যাচাই করুন",
     to: "/urgent",
-    icon: BoltFastIcon,
+    icon: BoltIcon,
   },
   {
     id: "tracking",
@@ -61,7 +63,7 @@ const services = [
       "এনরোলমেন্ট আইডি ব্যবহার করে পাসপোর্ট আবেদনের বর্তমান অবস্থা দেখুন।",
     action: "অবস্থা দেখুন",
     to: "/status",
-    icon: SearchIcon,
+    icon: MagnifyingGlassIcon,
   },
   {
     id: "fees",
@@ -72,7 +74,7 @@ const services = [
       "পাসপোর্টের পৃষ্ঠা, মেয়াদ ও জরুরি সেবা অনুযায়ী ফি হিসাব করে নিরাপদে অনলাইনে পরিশোধ করুন।",
     action: "ফি হিসাব করুন",
     to: "/fees",
-    icon: CardIcon,
+    icon: CreditCardIcon,
   },
   {
     id: "official",
@@ -83,7 +85,7 @@ const services = [
       "সরকারি কর্মকর্তা, কূটনীতিক ও প্রতিনিধিদলের সদস্যদের জন্য বিশেষ আবেদন নির্দেশনা।",
     action: "নির্দেশিকা দেখুন",
     to: "/instructions",
-    icon: BuildingIcon,
+    icon: BuildingOffice2Icon,
   },
 ];
 
@@ -108,23 +110,6 @@ function ServiceDestination({ href, to, children, className }) {
   );
 }
 
-function ArrowIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 function ServiceCard({ service }) {
   const Icon = service.icon;
   const actionClassName =
@@ -134,7 +119,7 @@ function ServiceCard({ service }) {
     <article className="flex min-h-[210px] flex-col rounded-xl border border-slate-300/80 bg-white/95 p-4 shadow-md shadow-slate-900/10 transition hover:-translate-y-0.5 hover:shadow-lg sm:p-5">
       <div className="flex items-start gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-emerald-900/15 bg-emerald-50 text-emerald-900">
-          <Icon className="h-7 w-7" />
+          <Icon className="h-7 w-7" aria-hidden="true" />
         </span>
         <div className="min-w-0">
           <h2 className="text-base leading-snug font-bold text-slate-900">
@@ -157,7 +142,7 @@ function ServiceCard({ service }) {
           className={actionClassName}
         >
           {service.action}
-          <ArrowIcon />
+          <ArrowRightIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
         </ServiceDestination>
       </div>
     </article>
@@ -214,7 +199,10 @@ export default function Services() {
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
             <label className="relative block min-w-0 flex-1">
               <span className="sr-only">সেবা খুঁজুন</span>
-              <SearchIcon className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              <MagnifyingGlassIcon
+                className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+                aria-hidden="true"
+              />
               <input
                 type="search"
                 value={query}
@@ -269,19 +257,10 @@ export default function Services() {
 
         <aside className="mt-5 flex flex-col gap-2 rounded-xl border border-amber-300/70 bg-amber-50/90 p-4 shadow-sm sm:flex-row sm:items-center">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-700">
-            <svg
-              viewBox="0 0 24 24"
+            <ExclamationTriangleIcon
               className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
               aria-hidden="true"
-            >
-              <path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z" />
-              <path d="M12 9v4M12 17h.01" />
-            </svg>
+            />
           </span>
           <div className="text-sm text-slate-800">
             <p className="font-semibold">
