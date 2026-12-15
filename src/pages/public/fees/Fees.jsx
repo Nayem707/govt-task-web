@@ -137,14 +137,24 @@ export default function Fees() {
                   aria-label="পরিশোধের মাধ্যম ও ব্যাংক"
                   className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4"
                 >
-                  {paymentMethods.map(({ name, style }) => (
+                  {paymentMethods.map(({ name, logo, style }) => (
                     <li
                       key={name}
                       className="border-ink-100 flex min-h-14 items-center justify-center rounded-xl border bg-white px-2 py-2 text-center shadow-sm"
                     >
-                      <span className={`text-sm sm:text-base ${style}`}>
-                        {name}
-                      </span>
+                      {logo ? (
+                        <img
+                          src={logo}
+                          alt={name}
+                          className="max-h-8 max-w-full object-contain"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <span className={`text-sm sm:text-base ${style}`}>
+                          {name}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
