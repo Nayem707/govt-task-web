@@ -56,16 +56,6 @@ const processSteps = [
 
 export default function HeroSection() {
   return (
-<<<<<<< HEAD
-    <section className="relative isolate overflow-hidden bg-emerald-950 text-white">
-      <img
-        src="/images/hero-bangladesh-background.jpeg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top select-none"
-        draggable={false}
-      />
-=======
     <section className="text-ink-900 relative isolate overflow-hidden bg-[#f7f8f1]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
@@ -75,7 +65,6 @@ export default function HeroSection() {
           draggable={false}
         />
       </div>
->>>>>>> 5e7ff79431b4722e2c701ab59a18fe75f0353db8
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"
