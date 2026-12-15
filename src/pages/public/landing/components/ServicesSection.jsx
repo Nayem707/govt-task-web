@@ -12,8 +12,8 @@ import {
 } from "../icons";
 
 const primaryService = {
-  title: "Apply Online for e‑Passport / Re‑Issue",
-  body: "Directly to online application",
+  title: "অনলাইনে ই-পাসপোর্টের আবেদন / পুনঃইস্যু",
+  body: "অনলাইন আবেদনপত্রে সরাসরি যান",
   href: OFFICIAL,
   icon: DocumentIcon,
   external: true,
@@ -100,7 +100,7 @@ export default function ServicesSection() {
           <div className="ring-brand-800 ring-offset-brand-100 relative min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50 ring-2 ring-offset-2 sm:min-h-[340px] lg:col-span-5 lg:min-h-[420px]">
             <img
               src="/images/passports.png"
-              alt="Bangladesh passport covers"
+              alt="বাংলাদেশের পাসপোর্টের প্রচ্ছদ"
               width={1228}
               height={1024}
               className="absolute inset-0 h-full w-full object-contain p-6 drop-shadow-[0_20px_20px_rgba(15,23,42,0.2)] sm:p-10"

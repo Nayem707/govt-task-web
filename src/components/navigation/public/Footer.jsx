@@ -58,7 +58,7 @@ export default function Footer() {
         <div className="flex flex-col items-center text-center">
           <span className="border-brand-500/30 text-brand-300 inline-flex items-center gap-1.5 rounded-full border bg-white/5 px-3 py-1 text-xs font-semibold tracking-wider uppercase backdrop-blur">
             <span className="bg-brand-400 h-1.5 w-1.5 rounded-full" />
-            Connect
+            যুক্ত থাকুন
           </span>
           <h3 className="mt-3 text-lg font-bold tracking-tight text-white sm:text-xl">
             সোশ্যাল কমিউনিটি
@@ -94,12 +94,12 @@ export default function Footer() {
             <div className="flex shrink-0 items-center gap-1 rounded-xl border border-white/10 bg-white/5 p-1.5">
               <img
                 src="/images/logo-left-sm.png"
-                alt="Bangladesh national emblem"
+                alt="বাংলাদেশের জাতীয় প্রতীক"
                 className="h-9 w-9 object-contain"
               />
               <img
                 src="/images/logo-right-sm.png"
-                alt="Department of Immigration and Passports emblem"
+                alt="ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তরের প্রতীক"
                 className="h-9 w-9 object-contain"
               />
             </div>
@@ -109,7 +109,7 @@ export default function Footer() {
                 গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
               </p>
               <p className="text-ink-300 mt-0.5">
-                © Bangladesh e-Passport Online Registration Portal, v5.10.0
+                © বাংলাদেশ ই-পাসপোর্ট অনলাইন নিবন্ধন পোর্টাল, সংস্করণ ৫.১০.০
               </p>
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function Footer() {
             </span>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              {["a2i", "Cabinet Division", "ICT Division", "UNDP"].map(
+              {["a2i", "মন্ত্রিপরিষদ বিভাগ", "তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ", "UNDP"].map(
                 (partner) => (
                   <div
                     key={partner}
@@ -139,7 +139,7 @@ export default function Footer() {
       {/* Floating Support / Help Trigger Slot (Bottom Right) */}
       <a
         href="#contact"
-        aria-label="Help and support"
+        aria-label="সহায়তা ও যোগাযোগ"
         className="from-brand-500 to-brand-700 shadow-brand-900/40 hover:from-brand-400 hover:to-brand-600 hover:shadow-brand-500/30 focus-visible:ring-brand-300 focus-visible:ring-offset-ink-900 fixed right-4 bottom-4 z-30 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:right-6 sm:bottom-6"
       >
         <svg

@@ -1,14 +1,14 @@
 export const OFFICIAL = "https://www.epassport.gov.bd/landing";
 
 export const nav = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/steps", label: "5 STEPS TO e‑PASSPORT" },
-  { to: "/urgent", label: "Urgent applications" },
-  { to: "/instructions", label: "Instructions" },
-  { to: "/fees", label: "Passport fees" },
-  { to: "/status", label: "Check status" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "হোম" },
+  { to: "/services", label: "সেবাসমূহ" },
+  { to: "/steps", label: "ই-পাসপোর্টের ৫টি ধাপ" },
+  { to: "/urgent", label: "জরুরি আবেদন" },
+  { to: "/instructions", label: "নির্দেশাবলী" },
+  { to: "/fees", label: "পাসপোর্ট ফি" },
+  { to: "/status", label: "আবেদনের অবস্থা" },
+  { to: "/contact", label: "যোগাযোগ" },
 ];
 
 export const steps = [
@@ -35,47 +35,47 @@ export const steps = [
 ];
 
 export const documents = [
-  "National ID card or birth registration certificate",
-  "Previous passport (for renewal or re-issue)",
-  "Supporting documents if you apply under a special category",
-  "A working mobile number and email address",
-  "Payment method for the application fee",
+  "জাতীয় পরিচয়পত্র অথবা জন্মনিবন্ধন সনদ",
+  "পূর্ববর্তী পাসপোর্ট (নবায়ন বা পুনঃইস্যুর ক্ষেত্রে)",
+  "বিশেষ ক্যাটাগরিতে আবেদন করলে প্রয়োজনীয় সহায়ক নথি",
+  "সচল মোবাইল নম্বর ও ইমেইল ঠিকানা",
+  "আবেদন ফি পরিশোধের ব্যবস্থা",
 ];
 
 export const notices = [
   [
-    "Beware of fake websites and agents",
-    "Only apply through the official government portal. Never share your OTP or payment details with anyone.",
+    "ভুয়া ওয়েবসাইট ও দালাল থেকে সতর্ক থাকুন",
+    "শুধু সরকারি পোর্টালের মাধ্যমে আবেদন করুন। কারও সঙ্গে ওটিপি বা পেমেন্টের তথ্য শেয়ার করবেন না।",
   ],
   [
-    "Check details before submitting",
-    "Name, date of birth and ID numbers must match your documents exactly.",
+    "জমা দেওয়ার আগে তথ্য যাচাই করুন",
+    "নাম, জন্মতারিখ ও পরিচয়পত্রের নম্বর নথির সঙ্গে হুবহু মিলিয়ে নিন।",
   ],
   [
-    "Latest announcements",
-    "Fees, offices and rules can change. See current notices on the official site.",
+    "সর্বশেষ ঘোষণা",
+    "ফি, অফিস ও নিয়ম পরিবর্তিত হতে পারে। হালনাগাদ বিজ্ঞপ্তি সরকারি ওয়েবসাইটে দেখুন।",
   ],
 ];
 
 export const faqs = [
   [
-    "How do I start a new application?",
-    "Open the official portal, choose “New application”, complete the form, pay the fee and book your biometric appointment.",
+    "নতুন আবেদন কীভাবে শুরু করব?",
+    "সরকারি পোর্টালে গিয়ে “নতুন আবেদন” নির্বাচন করুন, ফর্ম পূরণ করুন, ফি পরিশোধ করুন এবং বায়োমেট্রিক তথ্য দেওয়ার সময় নির্ধারণ করুন।",
   ],
   [
-    "How can I check my application status?",
-    "Use the status check option on the official portal with the details you received when you applied.",
+    "আবেদনের অবস্থা কীভাবে জানব?",
+    "আবেদনের সময় পাওয়া তথ্য ব্যবহার করে সরকারি পোর্টালের আবেদন-অবস্থা যাচাইয়ের অপশনটি ব্যবহার করুন।",
   ],
   [
-    "What if my passport is lost or damaged?",
-    "Choose the re-issue option and follow the instructions. Additional documents may be required, so check the official guidance.",
+    "পাসপোর্ট হারিয়ে গেলে বা নষ্ট হলে কী করব?",
+    "পুনঃইস্যুর অপশন নির্বাচন করে নির্দেশনা অনুসরণ করুন। অতিরিক্ত নথি লাগতে পারে, তাই সরকারি নির্দেশিকা দেখে নিন।",
   ],
   [
-    "Where can I find current fees and delivery times?",
-    "Fees and delivery options are shown during the application on the official portal and may be updated by the authorities.",
+    "হালনাগাদ ফি ও পাসপোর্ট পাওয়ার সময় কোথায় পাব?",
+    "সরকারি পোর্টালে আবেদন করার সময় ফি ও পাসপোর্ট পাওয়ার সম্ভাব্য সময় দেখানো হয়। কর্তৃপক্ষ এগুলো হালনাগাদ করতে পারে।",
   ],
   [
-    "Is this page the official website?",
-    "No. This is an unofficial design concept. Every button leads to the official portal at epassport.gov.bd.",
+    "এটি কি সরকারি ওয়েবসাইট?",
+    "না। এটি একটি অনানুষ্ঠানিক নকশার নমুনা। প্রতিটি বোতাম epassport.gov.bd-এর সরকারি পোর্টালে নিয়ে যায়।",
   ],
 ];

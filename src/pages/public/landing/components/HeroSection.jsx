@@ -4,7 +4,7 @@ import FadeIn from "./FadeIn.jsx";
 
 const processSteps = [
   {
-    title: "Eligibility & Fees",
+    title: "যোগ্যতা ও ফি",
     subtitle: "যোগ্যতা যাচাই ও ফি",
     icon: (
       <>
@@ -14,7 +14,7 @@ const processSteps = [
     ),
   },
   {
-    title: "Fill Online Application",
+    title: "অনলাইনে আবেদন পূরণ",
     subtitle: "অনলাইনে আবেদন পূরণ",
     icon: (
       <>
@@ -24,7 +24,7 @@ const processSteps = [
     ),
   },
   {
-    title: "Make Payment",
+    title: "ফি পরিশোধ",
     subtitle: "পাসপোর্ট ফি প্রদান",
     icon: (
       <>
@@ -34,7 +34,7 @@ const processSteps = [
     ),
   },
   {
-    title: "Biometric Enrollment",
+    title: "বায়োমেট্রিক তথ্য প্রদান",
     subtitle: "বায়োমেট্রিক তথ্য প্রদান",
     icon: (
       <>
@@ -43,7 +43,7 @@ const processSteps = [
     ),
   },
   {
-    title: "Status & Delivery",
+    title: "আবেদনের অবস্থা ও পাসপোর্ট সংগ্রহ",
     subtitle: "স্ট্যাটাস ও পাসপোর্ট সংগ্রহ",
     icon: (
       <>
@@ -77,21 +77,21 @@ export default function HeroSection() {
               alt=""
               className="h-5 w-5 object-contain"
             />
-            বাংলাদেশ সরকার <span className="text-emerald-900">•</span> Official
-            e-Passport Portal
+            বাংলাদেশ সরকার <span className="text-emerald-900">•</span> সরকারি
+            ই-পাসপোর্ট পোর্টাল
           </span>
           <h1 className="mt-5 leading-tight font-extrabold tracking-tight">
             <span className="block text-3xl text-emerald-900 sm:text-4xl lg:text-[2.7rem]">
               বাংলাদেশ ই-পাসপোর্ট
             </span>
             <span className="mt-1 block text-3xl text-emerald-900 sm:text-4xl lg:text-[2.7rem]">
-              Bangladesh e-Passport Portal
+              বাংলাদেশ ই-পাসপোর্ট পোর্টাল
             </span>
           </h1>
 
           <p className="text-ink-700 mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
-            Apply for Machine Readable and e-Passport online. Fast, secure, and
-            hassle-free processing for citizens at home and abroad.
+            মেশিন-রিডেবল পাসপোর্ট ও ই-পাসপোর্টের জন্য অনলাইনে আবেদন করুন। দেশে ও
+            বিদেশে থাকা নাগরিকদের জন্য দ্রুত, নিরাপদ ও ঝামেলামুক্ত সেবা।
           </p>
           <p className="text-ink-700 mt-2 max-w-xl text-sm leading-relaxed sm:text-base">
             সহজ ও নিরাপদ উপায়ে অনলাইনে পাসপোর্টের আবেদন, নবায়ন এবং স্ট্যাটাস ট্র্যাক
@@ -113,9 +113,9 @@ export default function HeroSection() {
               >
                 <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 1.5V8h3.5M8 12h8M8 15h8M8 18h5" />
               </svg>
-              আবেদন করুন / Apply Now
+              আবেদন করুন
               <span className="sr-only">
-                (opens official portal in a new tab)
+                (নতুন ট্যাবে সরকারি পোর্টাল খুলবে)
               </span>
             </Button>
             <Button
@@ -137,7 +137,7 @@ export default function HeroSection() {
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-4-4M8 11h6M11 8v6" />
               </svg>
-              স্ট্যাটাস চেক করুন / Check Status
+              আবেদনের অবস্থা দেখুন
             </Button>
           </div>
         </FadeIn>
@@ -163,8 +163,7 @@ export default function HeroSection() {
               </svg>
             </span>
             <h2 className="text-sm font-bold sm:text-base">
-              Passport Application Process{" "}
-              <span className="text-ink-500 font-normal">/ আবেদন প্রক্রিয়া</span>
+              পাসপোর্ট আবেদনের প্রক্রিয়া
             </h2>
           </div>
 
@@ -204,7 +203,7 @@ export default function HeroSection() {
             <div className="">
               <img
                 src="/images/bd-epassport.png"
-                alt="Green Bangladesh e-Passport cover"
+                alt="সবুজ রঙের বাংলাদেশ ই-পাসপোর্টের প্রচ্ছদ"
                 className=""
                 draggable={false}
               />

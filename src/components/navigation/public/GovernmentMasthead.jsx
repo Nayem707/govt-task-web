@@ -5,24 +5,24 @@ export default function GovernmentMasthead() {
         <div className="flex items-center">
           <img
             src="/images/logo-left-sm.png"
-            alt="Bangladesh national emblem"
+            alt="বাংলাদেশের জাতীয় প্রতীক"
             className="h-10 w-10 shrink-0 object-contain p-2 sm:h-16 sm:w-16"
           />
           <p className="text-[11px] leading-tight font-bold sm:text-sm">
-            Government of the
+            গণপ্রজাতন্ত্রী
             <br />
-            People&apos;s Republic of Bangladesh
+            বাংলাদেশ সরকার
           </p>
         </div>
         <div className="flex items-center">
           <p className="text-right text-[11px] leading-tight font-bold sm:text-sm">
-            Department of
+            ইমিগ্রেশন ও
             <br />
-            Immigration &amp; Passports
+            পাসপোর্ট অধিদপ্তর
           </p>
           <img
             src="/images/logo-right-sm.png"
-            alt="Department of Immigration and Passports emblem"
+            alt="ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তরের প্রতীক"
             className="h-10 w-10 shrink-0 object-contain p-1 sm:h-14 sm:w-14"
           />
         </div>

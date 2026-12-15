@@ -74,7 +74,7 @@ export default function PortalNavigation() {
         {/* Desktop nav */}
         <nav
           className="hidden items-center gap-0.5 text-[13px] font-medium xl:flex"
-          aria-label="Main"
+          aria-label="প্রধান নেভিগেশন"
         >
           {nav.map(({ to, label }) => {
             const Icon = navIcons[to];
@@ -104,7 +104,7 @@ export default function PortalNavigation() {
             size="sm"
             className="hidden sm:inline-flex"
           >
-            Apply now
+            আবেদন করুন
             <Svg className="h-4 w-4">
               <path d="M7 17 17 7M9 7h8v8" />
             </Svg>
@@ -114,7 +114,7 @@ export default function PortalNavigation() {
             id="menuBtn"
             type="button"
             className="border-ink-300 text-ink-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 grid h-10 w-10 place-items-center rounded-lg border transition xl:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
             aria-expanded={menuOpen}
             aria-controls="mobileNav"
             onClick={() => setMenuOpen((open) => !open)}
@@ -173,7 +173,7 @@ export default function PortalNavigation() {
               className="w-full justify-center"
               onClick={closeMenu}
             >
-              Apply now
+              আবেদন করুন
               <Svg className="h-4 w-4">
                 <path d="M7 17 17 7M9 7h8v8" />
               </Svg>
