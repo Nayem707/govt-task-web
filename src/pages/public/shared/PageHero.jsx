@@ -8,7 +8,7 @@ export default function PageHero({
   backgroundImage = "/images/page-hero-bangladesh.jpeg",
 }) {
   return (
-    <div className="relative isolate overflow-hidden py-2 sm:py-3 md:py-5 lg:py-8">
+    <div className="relative isolate overflow-hidden py-4 sm:py-6 md:py-5 lg:py-8">
       {backgroundImage ? (
         <img
           src={backgroundImage}

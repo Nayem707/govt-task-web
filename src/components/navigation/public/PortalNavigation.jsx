@@ -1,28 +1,30 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
+import {
+  ArrowTopRightOnSquareIcon,
+  Bars3Icon,
+  BookOpenIcon,
+  BoltIcon,
+  BuildingLibraryIcon,
+  BuildingOffice2Icon,
+  HomeIcon,
+  MagnifyingGlassIcon,
+  QueueListIcon,
+  UserGroupIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 import Button from "../../ui/Button.jsx";
 import { OFFICIAL, nav } from "../../../pages/public/landing/constants";
-import {
-  BankIcon,
-  BookIcon,
-  BoltFastIcon,
-  BuildingIcon,
-  HomeIcon,
-  SearchIcon,
-  StepsIcon,
-  Svg,
-  UsersIcon,
-} from "../../../pages/public/landing/icons";
 
 const navIcons = {
   "/": HomeIcon,
-  "/services": BuildingIcon,
-  "/steps": StepsIcon,
-  "/urgent": BoltFastIcon,
-  "/instructions": BookIcon,
-  "/fees": BankIcon,
-  "/status": SearchIcon,
-  "/contact": UsersIcon,
+  "/services": BuildingOffice2Icon,
+  "/steps": QueueListIcon,
+  "/urgent": BoltIcon,
+  "/instructions": BookOpenIcon,
+  "/fees": BuildingLibraryIcon,
+  "/status": MagnifyingGlassIcon,
+  "/contact": UserGroupIcon,
 };
 
 function navClass({ isActive }) {
@@ -83,7 +85,7 @@ export default function PortalNavigation() {
               <NavLink key={to} to={to} end={to === "/"} className={navClass}>
                 {({ isActive }) => (
                   <span className="flex items-center gap-1.5">
-                    <Icon className="h-4 w-4 shrink-0" />
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {label}
                     {isActive && (
                       <span className="bg-brand-600 h-1 w-1 rounded-full" />
@@ -105,9 +107,10 @@ export default function PortalNavigation() {
             className="hidden sm:inline-flex"
           >
             আবেদন করুন
-            <Svg className="h-4 w-4">
-              <path d="M7 17 17 7M9 7h8v8" />
-            </Svg>
+            <ArrowTopRightOnSquareIcon
+              className="h-4 w-4"
+              aria-hidden="true"
+            />
           </Button>
 
           <button
@@ -119,13 +122,11 @@ export default function PortalNavigation() {
             aria-controls="mobileNav"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <Svg className="h-5 w-5">
-              {menuOpen ? (
-                <path d="M6 6l12 12M18 6 6 18" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </Svg>
+            {menuOpen ? (
+              <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Bars3Icon className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -152,7 +153,10 @@ export default function PortalNavigation() {
                 {({ isActive }) => (
                   <>
                     <span className="flex items-center gap-2">
-                      <Icon className="h-4 w-4 shrink-0" />
+                      <Icon
+                        className="h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
                       {label}
                     </span>
                     {isActive && (
@@ -174,9 +178,10 @@ export default function PortalNavigation() {
               onClick={closeMenu}
             >
               আবেদন করুন
-              <Svg className="h-4 w-4">
-                <path d="M7 17 17 7M9 7h8v8" />
-              </Svg>
+              <ArrowTopRightOnSquareIcon
+                className="h-4 w-4"
+                aria-hidden="true"
+              />
             </Button>
           </div>
         </div>
