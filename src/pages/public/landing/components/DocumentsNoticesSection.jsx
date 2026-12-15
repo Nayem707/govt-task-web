@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { OFFICIAL, documents, notices } from "../constants";
+import { OFFICIAL, documents } from "../constants";
 import { CheckIcon } from "../icons";
 
-// প্রতিটি ডকুমেন্ট আইটেমের জন্য প্রাসঙ্গিক আইকন (ইনডেক্স বা কীওয়ার্ড অনুযায়ী)
+// প্রতিটি ডকুমেন্ট আইটেমের জন্য প্রাসঙ্গিক আইকন (ইনডেক্স বা কীওয়ার্ড অনুযায়ী)
 const getDocumentIcon = (text, index) => {
   const lower = text.toLowerCase();
 
@@ -102,55 +102,6 @@ const getDocumentIcon = (text, index) => {
   );
 };
 
-// প্রতিটি নোটিশের জন্য আলাদা সতর্কতা/তথ্য আইকন
-const noticeIcons = [
-  // Shield / Official Portal Only
-  <svg
-    key="shield"
-    viewBox="0 0 24 24"
-    className="h-4 w-4"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <path d="m9 12 2 2 4-4" />
-  </svg>,
-  // Accuracy / Information Verification
-  <svg
-    key="verify"
-    viewBox="0 0 24 24"
-    className="h-4 w-4"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 16v-4M12 8h.01" />
-  </svg>,
-  // Clock / Appointment & Biometrics
-  <svg
-    key="clock"
-    viewBox="0 0 24 24"
-    className="h-4 w-4"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 6v6l4 2" />
-  </svg>,
-];
-
 export default function DocumentsNoticesSection() {
   const [checkedItems, setCheckedItems] = useState({});
 
@@ -173,11 +124,6 @@ export default function DocumentsNoticesSection() {
         aria-hidden="true"
         className="bg-brand-200/30 pointer-events-none absolute -top-24 left-1/4 h-64 w-64 rounded-full blur-3xl"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-72 w-72 rounded-full bg-amber-200/40 blur-3xl"
-      />
-
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
@@ -199,24 +145,21 @@ export default function DocumentsNoticesSection() {
           </span>
 
           <h2 className="text-ink-900 mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            আবেদনের আগে যা যা প্রয়োজন
+            আবেদনের আগে যা যা প্রয়োজন
           </h2>
           <p className="text-ink-600 mt-3 text-base leading-relaxed">
-            সঠিক কাগজপত্র গুছিয়ে রাখুন এবং গুরুত্বপূর্ণ নোটিশগুলো পড়ে নিন — যাতে
-            প্রথমবারেই আপনার আবেদন নির্ভুলভাবে সম্পন্ন হয়।
+            সঠিক কাগজপত্র গুছিয়ে রাখুন এবং গুরুত্বপূর্ণ নোটিশগুলো পড়ে নিন — যাতে
+            প্রথমবারেই আপনার আবেদন নির্ভুলভাবে সম্পন্ন হয়।
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
           {/* Left Card: Interactive Documents Checklist */}
           <div
             id="documents"
-            className="group border-ink-100 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-lg sm:p-8"
+            className="group relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white bg-sky-50/70 p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
           >
             <div>
-              {/* Top Accent Bar */}
-              <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" />
-
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
                   <span className="bg-brand-50 text-brand-700 ring-brand-100 grid h-12 w-12 shrink-0 place-items-center rounded-2xl ring-1">
@@ -240,7 +183,7 @@ export default function DocumentsNoticesSection() {
                       আবেদনের পূর্বপ্রস্তুতি
                     </p>
                     <h3 className="text-ink-900 mt-0.5 text-xl font-extrabold">
-                      প্রয়োজনীয় কাগজপত্র সংগ্রহে রাখুন
+                      প্রয়োজনীয় কাগজপত্র সংগ্রহে রাখুন
                     </h3>
                   </div>
                 </div>
@@ -261,7 +204,7 @@ export default function DocumentsNoticesSection() {
                 </div>
                 <p className="text-ink-500 mt-2 text-xs">
                   নিচের তালিকা থেকে যেসব কাগজপত্র আপনার কাছে আছে সেগুলোতে টিক দিন
-                  (আবেদনের ধরন অনুযায়ী বিস্তারিত তালিকা পোর্টালে দেখে নিন)।
+                  (আবেদনের ধরন অনুযায়ী বিস্তারিত তালিকা পোর্টালে দেখে নিন)।
                 </p>
               </div>
 
@@ -275,7 +218,7 @@ export default function DocumentsNoticesSection() {
                         type="button"
                         onClick={() => toggleDocument(item)}
                         aria-pressed={isChecked}
-                        className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm transition-all ${
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm transition-all ${
                           isChecked
                             ? "border-brand-200 bg-brand-50/70 text-ink-900"
                             : "border-ink-100 bg-ink-50/40 text-ink-700 hover:border-brand-200 hover:bg-brand-50/40"
@@ -326,7 +269,7 @@ export default function DocumentsNoticesSection() {
                 rel="noopener noreferrer"
                 className="group/link text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
               >
-                <span>অফিশিয়াল পোর্টালে পূর্ণাঙ্গ ডকুমেন্ট তালিকা দেখুন</span>
+                <span>অফিশিয়াল পোর্টালে পূর্ণাঙ্গ ডকুমেন্ট তালিকা দেখুন</span>
                 <svg
                   viewBox="0 0 24 24"
                   className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
@@ -343,115 +286,16 @@ export default function DocumentsNoticesSection() {
             </div>
           </div>
 
-          {/* Right Card: Important Notices */}
-          <div
-            id="notices"
-            className="bg-ink-900 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-sm sm:p-8"
-          >
-            <div>
-              {/* Decorative Glow & Top Bar */}
-              <div
-                aria-hidden="true"
-                className="bg-brand-500/20 pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="from-brand-400 via-brand-500 to-brand-600 pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r"
-              />
-
-              <div className="relative flex items-start gap-3.5">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-6 w-6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                    <path d="M12 9v4M12 17h.01" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-xs font-semibold tracking-wide text-amber-300">
-                    গুরুত্বপূর্ণ বিজ্ঞপ্তি ও সতর্কতা
-                  </p>
-                  <h3 className="mt-0.5 text-xl font-extrabold text-white">
-                    সতর্ক ও অবগত থাকুন
-                  </h3>
-                </div>
-              </div>
-
-              <p className="text-ink-300 relative mt-4 text-sm leading-relaxed">
-                দালাল বা অননুমোদিত মাধ্যম এড়িয়ে চলুন এবং আবেদন জমা দেওয়ার আগে নিচের
-                বিষয়গুলো নিশ্চিত করুন।
-              </p>
-
-              <ul className="relative mt-5 space-y-3">
-                {notices.map(([title, body], i) => (
-                  <li
-                    key={title}
-                    className="group/notice flex items-start gap-3.5 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10 transition-all hover:bg-white/[0.1] hover:ring-white/20"
-                  >
-                    <span className="bg-brand-500/20 text-brand-300 ring-brand-400/30 mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1">
-                      {noticeIcons[i % noticeIcons.length]}
-                    </span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-white">{title}</p>
-                        <span className="text-ink-400 text-[11px] font-semibold">
-                          #{i + 1}
-                        </span>
-                      </div>
-                      <p className="text-ink-300 mt-1 text-sm leading-relaxed">
-                        {body}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Bottom CTA */}
-            <div className="relative mt-6 border-t border-white/10 pt-4">
-              <a
-                href={OFFICIAL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/link text-brand-300 hover:text-brand-200 inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition hover:bg-white/15"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-                <span>অফিশিয়াল পোর্টালে সব নোটিশ দেখুন</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-            </div>
-          </div>
+          {/* Right Side Frameless Image */}
+          <figure id="notices" className="flex items-center justify-center">
+            <img
+              src="/images/passport-documents-overview.png"
+              alt="পাসপোর্ট, জাতীয় পরিচয়পত্র ও আবেদনসংক্রান্ত কাগজপত্র"
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full max-w-xl object-contain"
+            />
+          </figure>
         </div>
       </div>
     </section>

@@ -6,6 +6,7 @@ import {
   BankIcon,
   BookIcon,
   BoltFastIcon,
+  BuildingIcon,
   HomeIcon,
   SearchIcon,
   StepsIcon,
@@ -15,6 +16,7 @@ import {
 
 const navIcons = {
   "/": HomeIcon,
+  "/services": BuildingIcon,
   "/steps": StepsIcon,
   "/urgent": BoltFastIcon,
   "/instructions": BookIcon,

@@ -611,15 +611,9 @@ export default function HowItWorksSection({ showHeader = true }) {
   return (
     <section
       id="how"
-      className="bg-ink-50 relative scroll-mt-20 overflow-hidden"
+      className="relative scroll-mt-20 overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-white"
     >
-      {/* Ambient background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="from-brand-100/60 absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] via-transparent to-transparent" />
-        <div className="[background-image:linear-gradient(to_right,theme(colors.ink.200/60)_1px,transparent_1px),linear-gradient(to_bottom,theme(colors.ink.200/60)_1px,transparent_1px)] absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] [background-size:56px_56px] opacity-[0.35]" />
-        <div className="bg-brand-300/30 absolute top-24 -left-32 h-80 w-80 rounded-full blur-3xl" />
-        <div className="bg-ink-300/20 absolute -right-24 bottom-40 h-96 w-96 rounded-full blur-3xl" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.08),_transparent_45%)]" />
 
       <div
         className={`relative mx-auto max-w-7xl px-4 pb-20 sm:pb-20 ${
@@ -633,35 +627,22 @@ export default function HowItWorksSection({ showHeader = true }) {
                 <span className="bg-brand-500 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
                 <span className="bg-brand-600 relative inline-flex h-1.5 w-1.5 rounded-full" />
               </span>
-              How it works
+              কার্যপ্রণালী
             </span>
 
-            <h2 className="text-ink-900 mt-5 w-full text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              Five steps to your{" "}
-              <span className="relative whitespace-nowrap">
-                <span className="from-brand-700 via-brand-600 to-brand-800 relative z-10 bg-gradient-to-r bg-clip-text text-transparent">
-                  e-Passport
+            <h2 className="text-ink-900 mt-5 w-full text-4xl leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+              আপনার{" "}
+              <span className="whitespace-nowrap">
+                <span className="from-brand-700 via-brand-600 to-brand-800 bg-gradient-to-r bg-clip-text text-transparent">
+                  ই-পাসপোর্ট
                 </span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 300 12"
-                  className="text-brand-700/70 absolute -bottom-1.5 left-0 h-3 w-full"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M2 9C60 3 120 3 180 6s90 3 118 1"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              </span>{" "}
+              পাওয়ার পাঁচটি ধাপ
             </h2>
 
             <p className="text-ink-600 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-              Everything from registration to collection — clear, quick, and
-              secure. Follow the path below and you'll be done in no time.
+              আবেদন থেকে শুরু করে পাসপোর্ট সংগ্রহ পর্যন্ত সবকিছু—সহজ, দ্রুত ও নিরাপদ।
+              নিচের ধাপগুলো অনুসরণ করুন এবং খুব সহজেই কাজটি সম্পন্ন করুন।
             </p>
           </div>
         ) : null}
@@ -670,7 +651,7 @@ export default function HowItWorksSection({ showHeader = true }) {
         <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center">
           <img
             src="/images/bd-epassport.png"
-            alt="Bangladesh e-Passport cover"
+            alt="বাংলাদেশ ই-পাসপোর্টের কভার"
             loading="lazy"
             decoding="async"
             className="h-44 w-auto object-contain drop-shadow-sm sm:h-52"
@@ -685,7 +666,11 @@ export default function HowItWorksSection({ showHeader = true }) {
         </div>
 
         {/* Vertical Step Cards Flow */}
+<<<<<<< HEAD
         <ol className="mx-auto max-w-4xl">
+=======
+        <ol className="mx-auto max-w-2xl">
+>>>>>>> 5e7ff79431b4722e2c701ab59a18fe75f0353db8
           {steps.map((step, index) => {
             const isLast = index === steps.length - 1;
             const Illustration =
@@ -695,7 +680,7 @@ export default function HowItWorksSection({ showHeader = true }) {
               <li key={step.title} className="flex flex-col items-center">
                 <div className="relative flex w-full items-center">
                   {/* Left Pill Badge (01 - 05) */}
-                  <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white shadow-sm ring-2 ring-amber-100 sm:-mr-4 sm:h-10 sm:w-10">
+                  <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm ring-2 ring-emerald-800 sm:-mr-4 sm:h-10 sm:w-10">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
@@ -708,7 +693,7 @@ export default function HowItWorksSection({ showHeader = true }) {
                         </h3>
                         {isLast && (
                           <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
-                            Final
+                            চূড়ান্ত ধাপ
                           </span>
                         )}
                       </div>

@@ -83,11 +83,11 @@ export default function Fees() {
     <main>
       <PageHero
         eyebrow="FEES"
-        title="e-Passport Fees and Payment Options"
+        title="Fees and Payment Options"
         description="Passport fees — payment methods, delivery times and current fee schedules."
         meta="Last updated: 12 July 2026"
-        imageSrc="/images/passport-fees-header.png"
-        imageAlt="e-Passport fees, payment methods, delivery times, and passport page options"
+        // imageSrc="/images/passport-fees-header.png"
+        // imageAlt="e-Passport fees, payment methods, delivery times, and passport page options"
       />
 
       <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">

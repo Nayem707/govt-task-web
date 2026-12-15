@@ -5,74 +5,74 @@ export default function PageHero({
   meta,
   imageSrc = "/images/passports.png",
   imageAlt = "Bangladesh e-Passport",
-  backgroundImage = "/images/page-hero-background.jpeg",
+  backgroundImage = "/images/page-hero-bangladesh.jpeg",
 }) {
   return (
-    <div className="relative isolate overflow-hidden border-b border-black/20 bg-black">
+    <div className="relative isolate overflow-hidden py-2 sm:py-3 md:py-5 lg:py-8">
       {backgroundImage ? (
         <img
           src={backgroundImage}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25 sm:opacity-35 md:opacity-45 lg:opacity-60"
           loading="eager"
           decoding="async"
         />
       ) : null}
 
-      {/* নিচ থেকে উপরে গ্রেডিয়েন্ট: নিচে কালো, মাঝে হালকা কালো এবং উপরে স্বচ্ছ */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"
-      />
+      {/* নিচ থেকে উপরে গ্রেডিয়েন্ট */}
+      <div aria-hidden="true" className="pointer-events-none absolute" />
 
-      <div className="relative mx-auto max-w-7xl px-4">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+      <div className="relative mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="grid items-center gap-4 sm:gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
           {/* Left content column */}
-          <div className="flex flex-col justify-center">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border-2 border-white/20 bg-emerald-950/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-50 backdrop-blur-sm">
+          <div className="flex min-w-0 flex-col justify-center">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white bg-emerald-100/35 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-emerald-800 backdrop-blur-sm sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
                 <img
                   src="/images/logo-left-sm.png"
                   alt=""
-                  className="h-5 w-5 object-contain"
+                  className="h-4 w-4 shrink-0 object-contain sm:h-5 sm:w-5"
                 />
-                বাংলাদেশ সরকার <span className="text-emerald-200">•</span>{" "}
-                Official e-Passport Portal
+                <span className="truncate">
+                  বাংলাদেশ সরকার <span className="text-emerald-900">•</span>{" "}
+                  Official e-Passport Portal
+                </span>
               </span>
               {eyebrow ? (
-                <span className="inline-flex items-center gap-2 rounded-full border-2 border-white/20 bg-emerald-950/35 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-50 backdrop-blur-sm">
+                <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-full border border-white bg-emerald-100/35 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-emerald-800 backdrop-blur-sm sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
                   {eyebrow}
                 </span>
               ) : null}
             </div>
-            <h1 className="mt-3 max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+
+            <h1 className="mt-2 max-w-3xl text-2xl leading-tight font-extrabold tracking-tight text-emerald-800 sm:mt-3 sm:text-3xl md:text-4xl lg:text-5xl">
               {title}
             </h1>
 
             {description ? (
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-200">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-500 sm:mt-4 sm:text-base lg:text-lg">
                 {description}
               </p>
             ) : null}
 
             {meta ? (
-              <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-sm font-medium text-gray-200 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                {meta}
+              <p className="mt-3 inline-flex w-fit max-w-full items-center gap-2 truncate rounded-full border border-white bg-emerald-200/10 px-2.5 py-1 text-xs font-medium text-emerald-700 backdrop-blur-sm sm:mt-4 sm:px-3 sm:py-1.5 sm:text-sm">
+                <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400" />
+                <span className="truncate">{meta}</span>
               </p>
             ) : null}
           </div>
 
           {/* Right illustration column */}
-          <div className="relative flex justify-center lg:justify-end">
+          <div className="relative flex items-center justify-center lg:justify-end">
             {/* Subtle background glow */}
             <div className="pointer-events-none absolute inset-0 scale-75 rounded-full bg-green-500/10 blur-3xl" />
 
             <img
               src={imageSrc}
               alt={imageAlt}
-              className="relative z-10 h-auto w-full max-w-[340px] object-contain drop-shadow-md sm:max-w-[380px] lg:max-w-[420px]"
+              className="relative z-10 block h-auto w-full max-w-[200px] object-contain object-center drop-shadow-md sm:max-w-[260px] md:max-w-[320px] lg:max-w-[400px]"
               loading="eager"
               decoding="async"
             />

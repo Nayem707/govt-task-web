@@ -97,12 +97,13 @@ export default function ServicesSection() {
         </div>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
-          <div className="ring-brand-800 ring-offset-brand-100 relative min-h-[200px] overflow-hidden rounded-3xl ring-2 ring-offset-2 lg:col-span-5">
+          <div className="ring-brand-800 ring-offset-brand-100 relative min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50 ring-2 ring-offset-2 sm:min-h-[340px] lg:col-span-5 lg:min-h-[420px]">
             <img
-              src="/images/services-passport-office.jpeg"
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              src="/images/passports.png"
+              alt="Bangladesh passport covers"
+              width={1228}
+              height={1024}
+              className="absolute inset-0 h-full w-full object-contain p-6 drop-shadow-[0_20px_20px_rgba(15,23,42,0.2)] sm:p-10"
               draggable={false}
             />
           </div>
