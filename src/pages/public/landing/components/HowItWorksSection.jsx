@@ -666,11 +666,7 @@ export default function HowItWorksSection({ showHeader = true }) {
         </div>
 
         {/* Vertical Step Cards Flow */}
-<<<<<<< HEAD
-        <ol className="mx-auto max-w-4xl">
-=======
         <ol className="mx-auto max-w-2xl">
->>>>>>> 5e7ff79431b4722e2c701ab59a18fe75f0353db8
           {steps.map((step, index) => {
             const isLast = index === steps.length - 1;
             const Illustration =
