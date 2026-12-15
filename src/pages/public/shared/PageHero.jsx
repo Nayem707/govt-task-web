@@ -4,7 +4,7 @@ export default function PageHero({
   description,
   meta,
   imageSrc = "/images/passports.png",
-  imageAlt = "Bangladesh e-Passport",
+  imageAlt = "বাংলাদেশ ই-পাসপোর্ট",
   backgroundImage = "/images/page-hero-bangladesh.jpeg",
 }) {
   return (
@@ -36,7 +36,7 @@ export default function PageHero({
                 />
                 <span className="truncate">
                   বাংলাদেশ সরকার <span className="text-emerald-900">•</span>{" "}
-                  Official e-Passport Portal
+                  সরকারি ই-পাসপোর্ট পোর্টাল
                 </span>
               </span>
               {eyebrow ? (

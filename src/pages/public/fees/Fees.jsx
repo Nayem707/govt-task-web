@@ -82,10 +82,10 @@ export default function Fees() {
   return (
     <main>
       <PageHero
-        eyebrow="FEES"
-        title="Fees and Payment Options"
-        description="Passport fees — payment methods, delivery times and current fee schedules."
-        meta="Last updated: 12 July 2026"
+        eyebrow="পাসপোর্ট ফি"
+        title="পাসপোর্ট ফি ও পরিশোধের পদ্ধতি"
+        description="ফি, পরিশোধের মাধ্যম, পাসপোর্ট পাওয়ার সময়সীমা এবং হালনাগাদ ফি তালিকা।"
+        meta="সর্বশেষ হালনাগাদ: ১২ জুলাই ২০২৬"
         // imageSrc="/images/passport-fees-header.png"
         // imageAlt="e-Passport fees, payment methods, delivery times, and passport page options"
       />
@@ -93,10 +93,10 @@ export default function Fees() {
       <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
         <nav className="text-ink-500 mb-8 text-sm">
           <Link to="/" className="hover:text-brand-800">
-            Home
+            হোম
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-ink-800 font-medium">Passport fees</span>
+          <span className="text-ink-800 font-medium">পাসপোর্ট ফি</span>
         </nav>
 
         <section className="border-ink-100 rounded-3xl border bg-white p-6 sm:p-8">
@@ -106,10 +106,10 @@ export default function Fees() {
             </span>
             <div>
               <h2 className="text-ink-900 text-xl font-extrabold">
-                e-Passport Payment
+                ই-পাসপোর্টের ফি পরিশোধ
               </h2>
               <p className="text-ink-600 mt-1">
-                e-Passport fees can be paid in the following ways:
+                ই-পাসপোর্টের ফি নিচের পদ্ধতিগুলোতে পরিশোধ করা যায়:
               </p>
             </div>
           </div>
@@ -120,14 +120,14 @@ export default function Fees() {
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-100 text-sky-700">
                   <GlobeIcon className="h-5 w-5" />
                 </span>
-                <h3 className="text-ink-900 font-bold">1. Online</h3>
+                <h3 className="text-ink-900 font-bold">১. অনলাইনে</h3>
               </div>
               <p className="text-ink-600 mt-3 text-sm leading-relaxed">
-                Through <strong>A-Challan</strong>, <strong>DGePay</strong> and{" "}
-                <strong>ShurjoPay</strong>.
+                <strong>A-Challan</strong>, <strong>DGePay</strong> এবং{" "}
+                <strong>ShurjoPay</strong>-এর মাধ্যমে পরিশোধ করুন।
               </p>
               <p className="text-ink-500 mt-2 text-sm">
-                Payment option: {paymentMethods}
+                পরিশোধের মাধ্যম: {paymentMethods}
               </p>
               <ul className="mt-4 space-y-2">
                 {receiptLinks.map(({ label }) => (
@@ -139,8 +139,7 @@ export default function Fees() {
                       className="text-brand-800 hover:text-brand-900 inline-flex items-center gap-1.5 text-sm font-semibold"
                     >
                       <CardIcon className="h-4 w-4" />
-                      To check and download online payment slip for {label}{" "}
-                      Click here
+                      অনলাইন পেমেন্টের রসিদ দেখতে বা ডাউনলোড করতে {label} খুলুন
                       <ChevronRight className="h-4 w-4" />
                     </a>
                   </li>
@@ -153,11 +152,11 @@ export default function Fees() {
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-violet-100 text-violet-700">
                   <BankIcon className="h-5 w-5" />
                 </span>
-                <h3 className="text-ink-900 font-bold">2. Offline</h3>
+                <h3 className="text-ink-900 font-bold">২. ব্যাংকের মাধ্যমে</h3>
               </div>
               <p className="text-ink-600 mt-3 text-sm leading-relaxed">
-                Can be paid at any government or private banks through
-                A-Challan.
+                সরকারি বা বেসরকারি যেকোনো ব্যাংকে এ-চালানের মাধ্যমে ফি পরিশোধ করা
+                যায়।
               </p>
               <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <a
@@ -167,7 +166,7 @@ export default function Fees() {
                   className="text-brand-800 hover:text-brand-900 inline-flex items-center gap-1.5 text-sm font-semibold"
                 >
                   <BuildingIcon className="h-4 w-4" />
-                  For Self payment Click Here
+                  নিজের আবেদনের ফি পরিশোধ করুন
                   <ChevronRight className="h-4 w-4" />
                 </a>
                 <a
@@ -177,8 +176,7 @@ export default function Fees() {
                   className="text-brand-800 hover:text-brand-900 inline-flex items-center gap-1.5 text-sm font-semibold"
                 >
                   <CardIcon className="h-4 w-4" />
-                  To check and download offline payment slip (aChallan) Click
-                  Here
+                  অফলাইনে জমা দেওয়া এ-চালানের রসিদ দেখুন বা ডাউনলোড করুন
                   <ChevronRight className="h-4 w-4" />
                 </a>
               </div>
@@ -191,7 +189,7 @@ export default function Fees() {
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-amber-700">
               <ClockIcon className="h-5 w-5" />
             </span>
-            <h2 className="text-ink-900 text-xl font-extrabold">Note</h2>
+            <h2 className="text-ink-900 text-xl font-extrabold">গুরুত্বপূর্ণ তথ্য</h2>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {deliveryNotes.map(({ title, body }, index) => {
@@ -223,14 +221,14 @@ export default function Fees() {
               </span>
               <div>
                 <h3 className="text-ink-900 font-bold">
-                  Govt employees who have No Objection Certificate (NOC) /
-                  Retirement document (PRL)
+                  অনাপত্তি সনদ (এনওসি) অথবা অবসর-উত্তর ছুটির (পিআরএল) কাগজপত্রসহ
+                  সরকারি কর্মচারীদের জন্য
                 </h3>
                 <ul className="mt-3 space-y-2">
                   {govEmployeeNotes.map((item, index) => (
                     <li key={item} className="text-ink-700 flex gap-2 text-sm">
                       <span className="text-brand-800 font-semibold">
-                        {String.fromCharCode(97 + index)}.
+                        {["ক", "খ"][index]}.
                       </span>
                       <span>{item}</span>
                     </li>
@@ -242,19 +240,19 @@ export default function Fees() {
         </section>
 
         <FeeTable
-          title="e-Passport fees for inside Bangladesh (Including 15% VAT)"
+          title="বাংলাদেশে ই-পাসপোর্টের ফি (১৫% ভ্যাটসহ)"
           groups={bangladeshFees}
           icon={BuildingIcon}
           tone="bg-emerald-100 text-emerald-700"
         />
         <FeeTable
-          title="e-Passport fees for Bangladesh Mission's General Applicants"
+          title="বাংলাদেশ মিশনের সাধারণ আবেদনকারীদের জন্য ই-পাসপোর্ট ফি"
           groups={missionGeneralFees}
           icon={GlobeIcon}
           tone="bg-sky-100 text-sky-700"
         />
         <FeeTable
-          title="e-Passport fees for Bangladesh Mission's Labors and Students"
+          title="বাংলাদেশ মিশনের শ্রমজীবী ও শিক্ষার্থীদের জন্য ই-পাসপোর্ট ফি"
           groups={missionLaborStudentFees}
           icon={UsersIcon}
           tone="bg-violet-100 text-violet-700"
@@ -262,9 +260,9 @@ export default function Fees() {
 
         <div className="mt-12">
           <OfficialCta
-            title="Confirm fees on the official portal"
-            body="Amounts and payment channels can change. Always verify the live schedule before paying."
-            button="Open official fee information"
+            title="সরকারি পোর্টালে ফি নিশ্চিত করুন"
+            body="ফি ও পরিশোধের মাধ্যম পরিবর্তিত হতে পারে। টাকা জমা দেওয়ার আগে হালনাগাদ তালিকা যাচাই করুন।"
+            button="সরকারি ফি-সংক্রান্ত তথ্য দেখুন"
           />
         </div>
       </div>
