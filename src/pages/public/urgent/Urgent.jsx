@@ -12,16 +12,16 @@ const checklistItems = [
 
 const notices = [
   [
-    "Check current fees and timelines",
-    "Urgent fees, availability, and delivery estimates can change. Confirm the latest details on the official portal.",
+    "হালনাগাদ ফি ও সময় জেনে নিন",
+    "জরুরি সেবার ফি, প্রাপ্যতা ও সম্ভাব্য ডেলিভারির সময় বদলাতে পারে। সরকারি পোর্টালে সর্বশেষ তথ্য যাচাই করুন।",
   ],
   [
-    "Prepare for your appointment",
-    "Bring your required documents and any receipts to your biometric appointment.",
+    "অ্যাপয়েন্টমেন্টের জন্য প্রস্তুত হন",
+    "বায়োমেট্রিক অ্যাপয়েন্টমেন্টে প্রয়োজনীয় কাগজপত্র ও রসিদ সঙ্গে আনুন।",
   ],
   [
-    "Use official channels only",
-    "Apply through epassport.gov.bd and avoid agents or unofficial websites.",
+    "শুধু সরকারি মাধ্যম ব্যবহার করুন",
+    "epassport.gov.bd-এর মাধ্যমে আবেদন করুন; দালাল ও অনানুষ্ঠানিক ওয়েবসাইট এড়িয়ে চলুন।",
   ],
 ];
 
@@ -44,11 +44,11 @@ export default function Urgent() {
   return (
     <main>
       <PageHero
-        eyebrow="URGENT"
-        title="Urgent applications"
-        description="Need a passport quickly? Review urgent-service guidance and continue on the official portal."
+        eyebrow="জরুরি সেবা"
+        title="জরুরি পাসপোর্টের আবেদন"
+        description="দ্রুত পাসপোর্ট প্রয়োজন? জরুরি সেবার নির্দেশনা দেখে সরকারি পোর্টালে আবেদন করুন।"
         // imageSrc="/images/passport-urgent-header.png"
-        // imageAlt="Urgent e-Passport processing and delivery"
+        // imageAlt="জরুরি ই-পাসপোর্ট প্রক্রিয়াকরণ ও ডেলিভারি"
       />
 
       <section className="relative overflow-hidden">
