@@ -1,7 +1,7 @@
 export default function GovernmentMasthead() {
   return (
     <div className="bg-brand-800 text-white">
-      <div className="mx-auto flex h-16 min-h-20 max-w-7xl items-center justify-between gap-3 px-2 sm:min-h-[50px]">
+      <div className="mx-auto flex h-16 min-h-16 max-w-7xl items-center justify-between gap-3 px-2 sm:min-h-[50px]">
         <div className="flex items-center">
           <img
             src="/images/logo-left-sm.png"

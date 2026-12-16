@@ -10,14 +10,20 @@ export default function PageHero({
   return (
     <div className="relative isolate overflow-hidden py-4 sm:py-6 md:py-5 lg:py-8">
       {backgroundImage ? (
-        <img
-          src={backgroundImage}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25 sm:opacity-35 md:opacity-45 lg:opacity-60"
-          loading="eager"
-          decoding="async"
-        />
+        <picture className="pointer-events-none absolute inset-0">
+          <source
+            media="(max-width: 1023px)"
+            srcSet="/images/hero-bangladesh-background.jpeg"
+          />
+          <img
+            src={backgroundImage}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center opacity-25 sm:opacity-35 md:opacity-45 lg:opacity-60"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
       ) : null}
 
       {/* নিচ থেকে উপরে গ্রেডিয়েন্ট */}
@@ -26,8 +32,8 @@ export default function PageHero({
       <div className="relative mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
         <div className="grid items-center gap-4 sm:gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
           {/* Left content column */}
-          <div className="flex min-w-0 flex-col justify-center">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex min-w-0 flex-col justify-center text-center lg:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 lg:justify-start">
               <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white bg-emerald-100/35 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-emerald-800 backdrop-blur-sm sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
                 <img
                   src="/images/logo-left-sm.png"
@@ -46,18 +52,18 @@ export default function PageHero({
               ) : null}
             </div>
 
-            <h1 className="mt-2 max-w-3xl text-2xl leading-tight font-extrabold tracking-tight text-emerald-800 sm:mt-3 sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="mx-auto mt-2 max-w-3xl text-2xl leading-tight font-extrabold tracking-tight text-emerald-800 sm:mt-3 sm:text-3xl md:text-4xl lg:mx-0 lg:text-5xl">
               {title}
             </h1>
 
             {description ? (
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-500 sm:mt-4 sm:text-base lg:text-lg">
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-gray-500 sm:mt-4 sm:text-base lg:mx-0 lg:text-lg">
                 {description}
               </p>
             ) : null}
 
             {meta ? (
-              <p className="mt-3 inline-flex w-fit max-w-full items-center gap-2 truncate rounded-full border border-white bg-emerald-200/10 px-2.5 py-1 text-xs font-medium text-emerald-700 backdrop-blur-sm sm:mt-4 sm:px-3 sm:py-1.5 sm:text-sm">
+              <p className="mx-auto mt-3 inline-flex w-fit max-w-full items-center gap-2 truncate rounded-full border border-white bg-emerald-200/10 px-2.5 py-1 text-xs font-medium text-emerald-700 backdrop-blur-sm sm:mt-4 sm:px-3 sm:py-1.5 sm:text-sm lg:mx-0">
                 <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400" />
                 <span className="truncate">{meta}</span>
               </p>
