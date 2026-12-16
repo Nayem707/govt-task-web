@@ -53,8 +53,7 @@ export default function Login() {
             বাংলাদেশ ই-পাসপোর্ট সেবা
           </span>
           <h1 className="text-ink-900 mt-5 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            <span className="block">ই-পাসপোর্ট সেবায়</span>
-            <span className="text-brand-800 block">স্বাগতম</span>
+            ই-পাসপোর্ট সেবায় <span className="text-brand-800">স্বাগতম</span>
           </h1>
           <p className="text-ink-600 mx-auto mt-4 max-w-lg text-base leading-relaxed lg:mx-0">
             আবেদন-সংক্রান্ত ড্যাশবোর্ডে প্রবেশ করতে আপনার ইমেইল ও পাসওয়ার্ড ব্যবহার
