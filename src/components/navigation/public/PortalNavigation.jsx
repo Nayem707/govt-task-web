@@ -74,8 +74,8 @@ export default function PortalNavigation() {
   }
 
   return (
-    <header className="border-ink-100 sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md supports-[backdrop-filter]:bg-white/70">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
+    <header className="border-ink-100 sticky top-0 z-50 border-b bg-white/20 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16">
         {/* Desktop nav */}
         <nav
           className="hidden items-center gap-0.5 text-[13px] font-medium xl:flex"
