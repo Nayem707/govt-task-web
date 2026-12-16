@@ -70,10 +70,7 @@ export default function Urgent() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="mx-auto max-w-2xl text-center">
             <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
-              <BoltIcon
-                className="h-3.5 w-3.5"
-                aria-hidden="true"
-              />
+              <BoltIcon className="h-3.5 w-3.5" aria-hidden="true" />
               জরুরি সেবা নির্দেশনা
             </span>
             <h2 className="text-ink-900 mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -87,14 +84,11 @@ export default function Urgent() {
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
             <div className="border-ink-100 relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-white p-7 shadow-sm sm:p-8">
-              <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" />
+              {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
               <div>
                 <div className="flex items-start gap-3.5">
                   <span className="bg-brand-50 text-brand-700 ring-brand-100 grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1">
-                    <BoltIcon
-                      className="h-5 w-5"
-                      aria-hidden="true"
-                    />
+                    <BoltIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-brand-700 text-xs font-semibold tracking-wide">
@@ -186,12 +180,12 @@ export default function Urgent() {
               </div>
             </div>
 
-            <div className="bg-ink-900 relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-sm sm:p-8">
+            <div className="bg-ink-900/60 relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-sm sm:p-8">
               <div
                 aria-hidden="true"
                 className="bg-brand-500/20 pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl"
               />
-              <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" />
+              {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
 
               <div className="relative">
                 <div className="flex items-start gap-3.5">
