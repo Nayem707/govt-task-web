@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -6,7 +7,6 @@ import {
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
 import { CheckIcon } from "@heroicons/react/20/solid";
-import { OFFICIAL } from "../landing/constants";
 import PageHero from "../shared/PageHero.jsx";
 
 const checklistItems = [
@@ -173,18 +173,16 @@ export default function Urgent() {
               </ul>
 
               <div className="border-ink-100 mt-6 border-t pt-4">
-                <a
-                  href={OFFICIAL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/login"
                   className="group/link text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
                 >
-                  <span>অফিশিয়াল পোর্টালে জরুরি সেবার তথ্য দেখুন</span>
+                  <span>জরুরি পাসপোর্টের জন্য আবেদন করুন</span>
                   <ArrowRightIcon
                     className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -234,18 +232,16 @@ export default function Urgent() {
               </div>
 
               <div className="relative mt-6 border-t border-white/10 pt-4">
-                <a
-                  href={OFFICIAL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/login"
                   className="group/link text-brand-300 hover:text-brand-200 focus-visible:ring-brand-300 mt-6 inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none"
                 >
-                  অফিসিয়াল পোর্টালে আবেদন করুন
+                  Apply করুন
                   <ArrowRightIcon
                     className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </div>

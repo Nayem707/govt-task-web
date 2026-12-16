@@ -97,7 +97,7 @@ export default function ServicesSection() {
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
           <FadeIn className="lg:col-span-5" delay={0.08}>
-            <div className="ring-brand-800 ring-offset-brand-100 relative h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50 ring-2 ring-offset-2 sm:min-h-[340px] lg:min-h-[420px]">
+            <div className="ring-offset-brand-50 relative h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50 ring-4 ring-white ring-offset-2 sm:min-h-[340px] lg:min-h-[420px]">
               <img
                 src="/images/passports.png"
                 alt="বাংলাদেশের পাসপোর্টের প্রচ্ছদ"

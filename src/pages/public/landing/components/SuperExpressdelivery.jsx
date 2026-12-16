@@ -3,9 +3,9 @@ import { OFFICIAL } from "../constants";
 
 export default function SuperExpressdelivery() {
   return (
-    <div className="mx-auto mb-20 max-w-5xl px-2 sm:px-4 lg:px-6">
-      <div className="relative overflow-hidden rounded-[2rem] bg-green-100 shadow shadow-gray-800/20">
-        <div className="from-brand-800 via-brand-900 to-ink-900 relative overflow-hidden rounded-[1.85rem] bg-gradient-to-br p-8 sm:p-10">
+    <div className="m-2 mx-auto mb-20 max-w-5xl rounded-2xl border-2 border-amber-50 p-2 shadow-sm shadow-emerald-800/10 ring-emerald-700/20">
+      <div className="relative overflow-hidden rounded-2xl bg-green-100 shadow shadow-gray-800/20">
+        <div className="from-brand-800 via-brand-900 to-ink-900 relative overflow-hidden rounded-2xl bg-gradient-to-br p-8 sm:p-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -42,10 +42,7 @@ export default function SuperExpressdelivery() {
             >
               সুপার এক্সপ্রেসের জন্য আবেদন করুন
               <span className="bg-ink-900 grid h-6 w-6 place-items-center rounded-full text-white transition-transform duration-200 group-hover/cta:translate-x-0.5">
-                <ChevronRightIcon
-                  className="h-3.5 w-3.5"
-                  aria-hidden="true"
-                />
+                <ChevronRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </a>
           </div>

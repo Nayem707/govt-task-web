@@ -685,12 +685,12 @@ export default function HowItWorksSection({ showHeader = true }) {
                 >
                   <div className="relative flex w-full items-center">
                     {/* Left Pill Badge (01 - 05) */}
-                    <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm ring-2 ring-emerald-800 sm:-mr-4 sm:h-10 sm:w-10">
+                    <span className="z-10 -mr-3.5 flex h-9 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm ring-4 ring-white sm:-mr-4 sm:h-10 sm:w-10">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
                     {/* Card Body */}
-                    <div className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-emerald-800/35 bg-white/95 py-4 pr-4 pl-7 shadow-xs transition-colors hover:border-emerald-700/60 sm:gap-6 sm:py-5 sm:pr-6 sm:pl-9">
+                    <div className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-emerald-800/20 bg-white/95 py-4 pr-4 pl-7 shadow-xs transition-colors hover:border-emerald-700/60 sm:gap-6 sm:py-5 sm:pr-6 sm:pl-9">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-ink-900 text-base font-bold tracking-tight sm:text-lg">
@@ -722,10 +722,7 @@ export default function HowItWorksSection({ showHeader = true }) {
                     >
                       <span className="h-2 w-2 rounded-full bg-emerald-800" />
                       <span className="h-3.5 w-0.5 border-l-2 border-dashed border-emerald-700/70" />
-                      <ChevronDownIcon
-                        className="h-2 w-3"
-                        aria-hidden="true"
-                      />
+                      <ChevronDownIcon className="h-2 w-3" aria-hidden="true" />
                       <span className="h-3.5 w-0.5 border-l-2 border-dashed border-emerald-700/70" />
                       <span className="h-2 w-2 rounded-full bg-emerald-800" />
                     </div>
