@@ -47,7 +47,7 @@ function mobileNavClass({ isActive }) {
   ].join(" ");
 }
 
-export default function PortalNavigation() {
+export default function PortalNavigation({ compact = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
@@ -74,8 +74,18 @@ export default function PortalNavigation() {
   }
 
   return (
-    <header className="border-ink-100 sticky top-0 z-50 border-b bg-white/20 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16">
+    <header
+      className={
+        compact
+          ? "border-ink-100 h-full border-b bg-white/90"
+          : "border-ink-100 sticky top-0 z-50 border-b bg-white/20 backdrop-blur"
+      }
+    >
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 ${
+          compact ? "h-full" : "h-14 sm:h-16"
+        }`}
+      >
         {/* Desktop nav */}
         <nav
           className="hidden items-center gap-0.5 text-[13px] font-medium xl:flex"
