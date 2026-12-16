@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { NavLink } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  ArrowTopRightOnSquareIcon,
+  ArrowRightIcon,
   Bars3Icon,
   BookOpenIcon,
   BoltIcon,
@@ -103,14 +103,12 @@ export default function PortalNavigation() {
         {/* Actions */}
         <div className="flex w-full items-center justify-between gap-2 xl:ml-auto xl:w-auto xl:justify-end">
           <Button
-            href={OFFICIAL}
-            target="_blank"
-            rel="noopener noreferrer"
+            to="/login"
             size="sm"
             className="hidden sm:inline-flex"
           >
             আবেদন করুন
-            <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
+            <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
           </Button>
 
           <button
@@ -214,15 +212,13 @@ export default function PortalNavigation() {
 
                 <div className="border-ink-100 grid shrink-0 gap-2 border-t p-4">
                   <Button
-                    href={OFFICIAL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    to="/login"
                     size="sm"
                     className="w-full justify-center"
                     onClick={closeMenu}
                   >
                     আবেদন করুন
-                    <ArrowTopRightOnSquareIcon
+                    <ArrowRightIcon
                       className="h-4 w-4"
                       aria-hidden="true"
                     />

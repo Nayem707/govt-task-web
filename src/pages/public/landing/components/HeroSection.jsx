@@ -9,7 +9,6 @@ import {
 } from "@heroicons/react/24/outline";
 import { DocumentTextIcon as DocumentTextSolidIcon } from "@heroicons/react/24/solid";
 import Button from "../../../../components/ui/Button.jsx";
-import { OFFICIAL } from "../constants";
 import FadeIn from "./FadeIn.jsx";
 
 const processSteps = [
@@ -79,9 +78,7 @@ export default function HeroSection() {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button
-              href={OFFICIAL}
-              target="_blank"
-              rel="noopener noreferrer"
+              to="/login"
               className="w-full sm:w-auto"
             >
               <DocumentTextSolidIcon
@@ -90,7 +87,7 @@ export default function HeroSection() {
               />
               আবেদন করুন
               <span className="sr-only">
-                (নতুন ট্যাবে সরকারি পোর্টাল খুলবে)
+                (লগ ইন পেজ খুলবে)
               </span>
             </Button>
             <Button

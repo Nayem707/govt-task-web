@@ -40,18 +40,25 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="from-brand-900 via-ink-900 to-ink-900 text-ink-100 relative overflow-hidden bg-gradient-to-b">
+    <footer className="text-ink-100 bg-brand-900 relative overflow-hidden">
       {/* Decorative glows */}
-      <div
-        aria-hidden="true"
-        className="bg-brand-500/20 pointer-events-none absolute -top-32 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="bg-brand-400/10 pointer-events-none absolute right-0 bottom-0 h-64 w-64 rounded-full blur-3xl"
-      />
-      {/* Top accent bar */}
-      <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" />
+
+      {/* Top accent — dot matrix strip */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0">
+        <div className="from-brand-800 to-brand-800 h-2 bg-gradient-to-r via-emerald-800" />
+        <div
+          className="from-brand-400/60 h-3 via-emerald-300/60 to-amber-400/60"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, currentColor 1px, transparent 1px)",
+            backgroundSize: "8px 8px",
+            backgroundPosition: "0 2px",
+            backgroundRepeat: "repeat-x",
+            maskImage: "linear-gradient(to bottom, #000, transparent)",
+            WebkitMaskImage: "linear-gradient(to bottom, #000, transparent)",
+          }}
+        />
+      </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         {/* Top Centered Social Community */}
@@ -61,7 +68,7 @@ export default function Footer() {
             যুক্ত থাকুন
           </span>
           <h3 className="mt-3 text-lg font-bold tracking-tight text-white sm:text-xl">
-            সোশ্যাল কমিউনিটি
+            গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
           </h3>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -121,16 +128,19 @@ export default function Footer() {
             </span>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              {["a2i", "মন্ত্রিপরিষদ বিভাগ", "তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ", "UNDP"].map(
-                (partner) => (
-                  <div
-                    key={partner}
-                    className="text-ink-100 hover:border-brand-400/40 flex h-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 px-3 text-[11px] font-semibold tracking-tight transition hover:bg-white/10"
-                  >
-                    {partner}
-                  </div>
-                ),
-              )}
+              {[
+                "a2i",
+                "মন্ত্রিপরিষদ বিভাগ",
+                "তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ",
+                "UNDP",
+              ].map((partner) => (
+                <div
+                  key={partner}
+                  className="text-ink-100 hover:border-brand-400/40 flex h-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 px-3 text-[11px] font-semibold tracking-tight transition hover:bg-white/10"
+                >
+                  {partner}
+                </div>
+              ))}
             </div>
           </div>
         </div>

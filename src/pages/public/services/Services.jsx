@@ -10,7 +10,6 @@ import {
   IdentificationIcon,
   MagnifyingGlassIcon,
 } from "@heroicons/react/24/outline";
-import { OFFICIAL } from "../landing/constants";
 
 const filters = [
   { id: "all", label: "সব সেবা" },
@@ -29,7 +28,7 @@ const services = [
     description:
       "৫ বা ১০ বছর মেয়াদি বায়োমেট্রিক ই-পাসপোর্টের জন্য নতুন আবেদন বা নবায়ন করুন।",
     action: "আবেদন করুন",
-    href: OFFICIAL,
+    to: "/login",
     icon: IdentificationIcon,
   },
   {

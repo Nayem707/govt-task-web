@@ -112,9 +112,10 @@ export default function Instructions() {
 
         <div className="mt-12">
           <OfficialCta
-            title="অফিসিয়াল পোর্টালে আবেদন চালিয়ে যান"
-            body="এই পেজটি একটি অনানুষ্ঠানিক নকশার নমুনা। সর্বশেষ নির্দেশনা ও আবেদন প্রক্রিয়া epassport.gov.bd-এ যাচাই করুন।"
-            button="সরকারি পোর্টাল খুলুন"
+            title="আবেদন করতে লগ ইন করুন"
+            body="এটি একটি আনঅফিশিয়াল ডিজাইন ডেমো। আবেদন প্রক্রিয়া চালিয়ে যেতে লগ ইন করুন।"
+            button="লগ ইন করুন"
+            to="/login"
             icon={ArrowRightIcon}
           />
         </div>
