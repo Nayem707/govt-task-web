@@ -1,6 +1,12 @@
 import { useState } from "react";
-import { OFFICIAL } from "../landing/constants";
-import { CheckIcon, ChevronRight } from "../landing/icons";
+import { Link } from "react-router";
+import {
+  ArrowRightIcon,
+  BoltIcon,
+  DocumentTextIcon,
+  ExclamationTriangleIcon,
+} from "@heroicons/react/24/outline";
+import { CheckIcon } from "@heroicons/react/20/solid";
 import PageHero from "../shared/PageHero.jsx";
 
 const checklistItems = [
@@ -12,16 +18,16 @@ const checklistItems = [
 
 const notices = [
   [
-    "Check current fees and timelines",
-    "Urgent fees, availability, and delivery estimates can change. Confirm the latest details on the official portal.",
+    "হালনাগাদ ফি ও সময় জেনে নিন",
+    "জরুরি সেবার ফি, প্রাপ্যতা ও সম্ভাব্য ডেলিভারির সময় বদলাতে পারে। সরকারি পোর্টালে সর্বশেষ তথ্য যাচাই করুন।",
   ],
   [
-    "Prepare for your appointment",
-    "Bring your required documents and any receipts to your biometric appointment.",
+    "অ্যাপয়েন্টমেন্টের জন্য প্রস্তুত হন",
+    "বায়োমেট্রিক অ্যাপয়েন্টমেন্টে প্রয়োজনীয় কাগজপত্র ও রসিদ সঙ্গে আনুন।",
   ],
   [
-    "Use official channels only",
-    "Apply through epassport.gov.bd and avoid agents or unofficial websites.",
+    "শুধু সরকারি মাধ্যম ব্যবহার করুন",
+    "epassport.gov.bd-এর মাধ্যমে আবেদন করুন; দালাল ও অনানুষ্ঠানিক ওয়েবসাইট এড়িয়ে চলুন।",
   ],
 ];
 
@@ -44,11 +50,11 @@ export default function Urgent() {
   return (
     <main>
       <PageHero
-        eyebrow="URGENT"
-        title="Urgent applications"
-        description="Need a passport quickly? Review urgent-service guidance and continue on the official portal."
+        eyebrow="জরুরি সেবা"
+        title="জরুরি পাসপোর্টের আবেদন"
+        description="দ্রুত পাসপোর্ট প্রয়োজন? জরুরি সেবার নির্দেশনা দেখে সরকারি পোর্টালে আবেদন করুন।"
         // imageSrc="/images/passport-urgent-header.png"
-        // imageAlt="Urgent e-Passport processing and delivery"
+        // imageAlt="জরুরি ই-পাসপোর্ট প্রক্রিয়াকরণ ও ডেলিভারি"
       />
 
       <section className="relative overflow-hidden">
@@ -64,18 +70,7 @@ export default function Urgent() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="mx-auto max-w-2xl text-center">
             <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
-              <svg
-                viewBox="0 0 24 24"
-                className="h-3.5 w-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
-              </svg>
+              <BoltIcon className="h-3.5 w-3.5" aria-hidden="true" />
               জরুরি সেবা নির্দেশনা
             </span>
             <h2 className="text-ink-900 mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -89,22 +84,11 @@ export default function Urgent() {
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
             <div className="border-ink-100 relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-white p-7 shadow-sm sm:p-8">
-              <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" />
+              {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
               <div>
                 <div className="flex items-start gap-3.5">
                   <span className="bg-brand-50 text-brand-700 ring-brand-100 grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1">
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
-                    </svg>
+                    <BoltIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-brand-700 text-xs font-semibold tracking-wide">
@@ -156,7 +140,10 @@ export default function Urgent() {
                               : "border-ink-300 border bg-white text-transparent"
                           }`}
                         >
-                          <CheckIcon className="h-3.5 w-3.5" />
+                          <CheckIcon
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
                         </span>
                         <span
                           className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
@@ -165,19 +152,10 @@ export default function Urgent() {
                               : "text-ink-500 ring-ink-200/70 bg-white ring-1"
                           }`}
                         >
-                          <svg
-                            viewBox="0 0 24 24"
+                          <DocumentTextIcon
                             className="h-4 w-4"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
                             aria-hidden="true"
-                          >
-                            <path d="M7 3h7l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h1z" />
-                            <path d="M14 3v5h5M8 13h8M8 17h8" />
-                          </svg>
+                          />
                         </span>
                         <span className="flex-1 leading-snug font-medium">
                           {item}
@@ -189,41 +167,33 @@ export default function Urgent() {
               </ul>
 
               <div className="border-ink-100 mt-6 border-t pt-4">
-                <a
-                  href={OFFICIAL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/login"
                   className="group/link text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
                 >
-                  <span>অফিশিয়াল পোর্টালে জরুরি সেবার তথ্য দেখুন</span>
-                  <ChevronRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" />
-                </a>
+                  <span>জরুরি পাসপোর্টের জন্য আবেদন করুন</span>
+                  <ArrowRightIcon
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
               </div>
             </div>
 
-            <div className="bg-ink-900 relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-sm sm:p-8">
+            <div className="bg-ink-900/60 relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-sm sm:p-8">
               <div
                 aria-hidden="true"
                 className="bg-brand-500/20 pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl"
               />
-              <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" />
+              {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
 
               <div className="relative">
                 <div className="flex items-start gap-3.5">
                   <span className="text-brand-300 grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
-                    <svg
-                      viewBox="0 0 24 24"
+                    <ExclamationTriangleIcon
                       className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
                       aria-hidden="true"
-                    >
-                      <path d="M12 9v4M12 17h.01" />
-                      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                    </svg>
+                    />
                   </span>
                   <div>
                     <p className="text-xs font-semibold tracking-wide text-amber-300">
@@ -256,15 +226,16 @@ export default function Urgent() {
               </div>
 
               <div className="relative mt-6 border-t border-white/10 pt-4">
-                <a
-                  href={OFFICIAL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/login"
                   className="group/link text-brand-300 hover:text-brand-200 focus-visible:ring-brand-300 mt-6 inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none"
                 >
-                  অফিসিয়াল পোর্টালে আবেদন করুন
-                  <ChevronRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" />
-                </a>
+                  Apply করুন
+                  <ArrowRightIcon
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
               </div>
             </div>
           </div>

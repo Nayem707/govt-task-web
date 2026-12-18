@@ -1,125 +1,143 @@
-export const paymentMethods =
-  'VISA, Master Card, American Express, bKash, Nagad, Rocket, Upay, Dmoney, OK Wallet, Bank Asia, BRAC Bank, EBL, City Bank, UCB, AB Bank, DBBL, Midland Bank, MBL Rainbow'
+export const paymentMethods = [
+  { name: 'VISA', logo: '/images/payment-logos/visa.png', style: 'font-black italic tracking-wide text-[#1a1f71]' },
+  { name: 'Master Card', logo: '/images/payment-logos/mastercard.png', style: 'font-extrabold text-[#eb001b]' },
+  { name: 'American Express', logo: '/images/payment-logos/american-express.png', style: 'font-black text-[#2e77bc]' },
+  { name: 'bKash', logo: '/images/payment-logos/bkash.png', style: 'font-extrabold text-[#d12053]' },
+  { name: 'Nagad', logo: '/images/payment-logos/nagad.png', style: 'font-extrabold text-[#f15a24]' },
+  { name: 'Rocket', style: 'font-extrabold text-[#8c3494]' },
+  { name: 'Upay', logo: '/images/payment-logos/upay.png', style: 'font-extrabold text-[#00a859]' },
+  { name: 'Dmoney', style: 'font-extrabold text-[#1d4ed8]' },
+  { name: 'OK Wallet', style: 'font-extrabold text-[#1473e6]' },
+  { name: 'Bank Asia', logo: '/images/payment-logos/bank-asia.png', style: 'font-bold text-[#e31e24]' },
+  { name: 'BRAC Bank', logo: '/images/payment-logos/brac-bank.png', style: 'font-extrabold text-[#0072bc]' },
+  { name: 'EBL', logo: '/images/payment-logos/ebl.png', style: 'font-black tracking-widest text-[#00529b]' },
+  { name: 'City Bank', logo: '/images/payment-logos/city-bank.png', style: 'font-extrabold text-[#ed1c24]' },
+  { name: 'UCB', style: 'font-black tracking-widest text-[#e31e24]' },
+  { name: 'AB Bank', style: 'font-extrabold text-[#17479e]' },
+  { name: 'DBBL', style: 'font-black tracking-widest text-[#f58220]' },
+  { name: 'Midland Bank', style: 'font-bold text-[#008b75]' },
+  { name: 'MBL Rainbow', style: 'font-extrabold text-[#643c8f]' },
+]
 
 export const receiptLinks = [
-  { label: 'A-Challan (receipt)', href: 'https://www.epassport.gov.bd/landing' },
-  { label: 'DGePay (receipt)', href: 'https://www.epassport.gov.bd/landing' },
-  { label: 'ShurjoPay (receipt)', href: 'https://www.epassport.gov.bd/landing' },
+  { label: 'A-Challan', href: 'https://www.epassport.gov.bd/landing' },
+  { label: 'DGePay', href: 'https://www.epassport.gov.bd/landing' },
+  { label: 'ShurjoPay', href: 'https://www.epassport.gov.bd/landing' },
 ]
 
 export const deliveryNotes = [
   {
-    title: 'Regular Delivery',
-    body: 'Within 15 Working days / 21 days from the biometric enrolment date.',
+    title: 'নিয়মিত ডেলিভারি',
+    body: 'বায়োমেট্রিক তথ্য দেওয়ার তারিখ থেকে ১৫ কর্মদিবস / ২১ দিনের মধ্যে।',
   },
   {
-    title: 'Express Delivery',
-    body: 'Within 7 Working days / 10 days from the biometric enrolment date.',
+    title: 'এক্সপ্রেস ডেলিভারি',
+    body: 'বায়োমেট্রিক তথ্য দেওয়ার তারিখ থেকে ৭ কর্মদিবস / ১০ দিনের মধ্যে।',
   },
   {
-    title: 'Super Express Delivery',
-    body: 'Within 2 Working days from the biometric enrolment date.',
+    title: 'সুপার এক্সপ্রেস ডেলিভারি',
+    body: 'বায়োমেট্রিক তথ্য দেওয়ার তারিখ থেকে ২ কর্মদিবসের মধ্যে।',
   },
 ]
 
 export const govEmployeeNotes = [
-  'Express facilities with Regular fees.',
-  'Super-Express facilities with Express fees.',
+  'নিয়মিত ফি দিয়ে এক্সপ্রেস সুবিধা পাওয়া যাবে।',
+  'এক্সপ্রেস ফি দিয়ে সুপার এক্সপ্রেস সুবিধা পাওয়া যাবে।',
 ]
 
 export const bangladeshFees = [
   {
-    title: 'e-Passport with 48 pages and 5 years validity',
+    title: '৪৮ পৃষ্ঠা, ৫ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'TK 4,025'],
-      ['Express delivery', 'TK 6,325'],
-      ['Super Express delivery', 'TK 8,625'],
+      ['নিয়মিত ডেলিভারি', '৪,০২৫ টাকা'],
+      ['এক্সপ্রেস ডেলিভারি', '৬,৩২৫ টাকা'],
+      ['সুপার এক্সপ্রেস ডেলিভারি', '৮,৬২৫ টাকা'],
     ],
   },
   {
-    title: 'e-Passport with 48 pages and 10 years validity',
+    title: '৪৮ পৃষ্ঠা, ১০ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'TK 5,750'],
-      ['Express delivery', 'TK 8,050'],
-      ['Super Express delivery', 'TK 10,350'],
+      ['নিয়মিত ডেলিভারি', '৫,৭৫০ টাকা'],
+      ['এক্সপ্রেস ডেলিভারি', '৮,০৫০ টাকা'],
+      ['সুপার এক্সপ্রেস ডেলিভারি', '১০,৩৫০ টাকা'],
     ],
   },
   {
-    title: 'e-Passport with 64 pages and 5 years validity',
+    title: '৬৪ পৃষ্ঠা, ৫ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'TK 6,325'],
-      ['Express delivery', 'TK 8,625'],
-      ['Super Express delivery', 'TK 12,075'],
+      ['নিয়মিত ডেলিভারি', '৬,৩২৫ টাকা'],
+      ['এক্সপ্রেস ডেলিভারি', '৮,৬২৫ টাকা'],
+      ['সুপার এক্সপ্রেস ডেলিভারি', '১২,০৭৫ টাকা'],
     ],
   },
   {
-    title: 'e-Passport with 64 pages and 10 years validity',
+    title: '৬৪ পৃষ্ঠা, ১০ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'TK 8,050'],
-      ['Express delivery', 'TK 10,350'],
-      ['Super Express delivery', 'TK 13,800'],
+      ['নিয়মিত ডেলিভারি', '৮,০৫০ টাকা'],
+      ['এক্সপ্রেস ডেলিভারি', '১০,৩৫০ টাকা'],
+      ['সুপার এক্সপ্রেস ডেলিভারি', '১৩,৮০০ টাকা'],
     ],
   },
 ]
 
 export const missionGeneralFees = [
   {
-    title: 'e-Passport with 48 pages and 5 years validity',
+    title: '৪৮ পৃষ্ঠা, ৫ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 100'],
-      ['Express delivery', 'USD 150'],
+      ['নিয়মিত ডেলিভারি', '১০০ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '১৫০ মার্কিন ডলার'],
     ],
   },
   {
-    title: 'e-Passport with 48 pages and 10 years validity',
+    title: '৪৮ পৃষ্ঠা, ১০ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 125'],
-      ['Express delivery', 'USD 175'],
+      ['নিয়মিত ডেলিভারি', '১২৫ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '১৭৫ মার্কিন ডলার'],
     ],
   },
   {
-    title: 'e-Passport with 64 pages and 5 years validity',
+    title: '৬৪ পৃষ্ঠা, ৫ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 150'],
-      ['Express delivery', 'USD 200'],
+      ['নিয়মিত ডেলিভারি', '১৫০ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '২০০ মার্কিন ডলার'],
     ],
   },
   {
-    title: 'e-Passport with 64 pages and 10 years validity',
+    title: '৬৪ পৃষ্ঠা, ১০ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 175'],
-      ['Express delivery', 'USD 225'],
+      ['নিয়মিত ডেলিভারি', '১৭৫ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '২২৫ মার্কিন ডলার'],
     ],
   },
 ]
 
 export const missionLaborStudentFees = [
   {
-    title: 'e-Passport with 48 pages and 5 years validity',
+    title: '৪৮ পৃষ্ঠা, ৫ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 30'],
-      ['Express delivery', 'USD 45'],
+      ['নিয়মিত ডেলিভারি', '৩০ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '৪৫ মার্কিন ডলার'],
     ],
   },
   {
-    title: 'e-Passport with 48 pages and 10 years validity',
+    title: '৪৮ পৃষ্ঠা, ১০ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 50'],
-      ['Express delivery', 'USD 75'],
+      ['নিয়মিত ডেলিভারি', '৫০ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '৭৫ মার্কিন ডলার'],
     ],
   },
   {
-    title: 'e-Passport with 64 pages and 5 years validity',
+    title: '৬৪ পৃষ্ঠা, ৫ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 150'],
-      ['Express delivery', 'USD 200'],
+      ['নিয়মিত ডেলিভারি', '১৫০ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '২০০ মার্কিন ডলার'],
     ],
   },
   {
-    title: 'e-Passport with 64 pages and 10 years validity',
+    title: '৬৪ পৃষ্ঠা, ১০ বছর মেয়াদি ই-পাসপোর্ট',
     rows: [
-      ['Regular delivery', 'USD 175'],
-      ['Express delivery', 'USD 225'],
+      ['নিয়মিত ডেলিভারি', '১৭৫ মার্কিন ডলার'],
+      ['এক্সপ্রেস ডেলিভারি', '২২৫ মার্কিন ডলার'],
     ],
   },
 ]

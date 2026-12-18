@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import OfficialCta from "../shared/OfficialCta.jsx";
 import PageHero from "../shared/PageHero.jsx";
 import {
@@ -54,21 +55,21 @@ export default function Instructions() {
   return (
     <main>
       <PageHero
-        eyebrow="INSTRUCTIONS"
+        eyebrow="নির্দেশাবলী"
         title="ই-পাসপোর্ট ফরম পূরণের নির্দেশাবলী"
-        description="Instructions — আবেদনের আগে এই নির্দেশাবলী ভালোভাবে পড়ে নিন।"
-        meta="Last updated: 10 December 2026"
+        description="আবেদনের আগে নির্দেশাবলীগুলো মনোযোগ দিয়ে পড়ে নিন।"
+        meta="সর্বশেষ হালনাগাদ: ১০ ডিসেম্বর ২০২৬"
         // imageSrc="/images/passport-instructions-header.png"
-        // imageAlt="Bangladesh e-Passport application instructions and required documents"
+        // imageAlt="বাংলাদেশ ই-পাসপোর্ট আবেদনের নির্দেশনা ও প্রয়োজনীয় কাগজপত্র"
       />
 
       <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
         <nav className="text-ink-500 mb-8 text-sm">
           <Link to="/" className="hover:text-brand-800">
-            Home
+            হোম
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-ink-800 font-medium">Instructions</span>
+          <span className="text-ink-800 font-medium">নির্দেশাবলী</span>
         </nav>
 
         <section>
@@ -77,7 +78,7 @@ export default function Instructions() {
               ই-পাসপোর্ট ফরম পূরণের নির্দেশাবলী
             </h2>
             <p className="text-ink-500 text-sm">
-              Last updated: 10 December 2026
+              সর্বশেষ হালনাগাদ: ১০ ডিসেম্বর ২০২৬
             </p>
           </div>
 
@@ -92,7 +93,8 @@ export default function Instructions() {
 
         <section className="mt-16">
           <h2 className="text-ink-900 text-2xl font-extrabold tracking-tight">
-            জিও এবং এনওসি এর ভিত্তিতে অফিশিয়াল/সাধারণ পাসপোর্ট ইস্যু প্রসঙ্গে
+            সরকারি আদেশ (GO) ও অনাপত্তি সনদের (NOC) ভিত্তিতে অফিসিয়াল/সাধারণ
+            পাসপোর্ট ইস্যু
           </h2>
           <p className="text-ink-600 mt-2">
             সরকারি আদেশ (GO) ও অনাপত্তি সনদ (NOC) অনুযায়ী অফিসিয়াল/সাধারণ পাসপোর্ট
@@ -110,9 +112,11 @@ export default function Instructions() {
 
         <div className="mt-12">
           <OfficialCta
-            title="অফিসিয়াল পোর্টালে আবেদন চালিয়ে যান"
-            body="এই পেজটি একটি আনঅফিশিয়াল ডিজাইন কনসেপ্ট। সর্বশেষ নির্দেশনা ও আবেদন প্রক্রিয়া epassport.gov.bd এ যাচাই করুন।"
-            button="Open official portal"
+            title="আবেদন করতে লগ ইন করুন"
+            body="এটি একটি আনঅফিশিয়াল ডিজাইন ডেমো। আবেদন প্রক্রিয়া চালিয়ে যেতে লগ ইন করুন।"
+            button="লগ ইন করুন"
+            to="/login"
+            icon={ArrowRightIcon}
           />
         </div>
       </div>

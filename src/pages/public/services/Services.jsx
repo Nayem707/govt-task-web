@@ -1,101 +1,90 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { OFFICIAL } from "../landing/constants";
 import {
-  BoltFastIcon,
-  BuildingIcon,
-  CardIcon,
-  DocumentIcon,
-  PassportCollectIcon,
-  SearchIcon,
-} from "../landing/icons";
+  ArrowRightIcon,
+  BoltIcon,
+  BuildingOffice2Icon,
+  CreditCardIcon,
+  DocumentTextIcon,
+  ExclamationTriangleIcon,
+  IdentificationIcon,
+  MagnifyingGlassIcon,
+} from "@heroicons/react/24/outline";
 
 const filters = [
-  { id: "all", label: "All / সকল" },
-  { id: "epassport", label: "E-Passport / ই-পাসপোর্ট" },
-  { id: "mrp", label: "MRP / এমআরপি" },
-  { id: "fees", label: "Fees & Payment / ফি ও পেমেন্ট" },
-  { id: "tracking", label: "Tracking / ট্র্যাকিং" },
+  { id: "all", label: "সব সেবা" },
+  { id: "epassport", label: "ই-পাসপোর্ট" },
+  { id: "mrp", label: "এমআরপি" },
+  { id: "fees", label: "ফি ও পেমেন্ট" },
+  { id: "tracking", label: "আবেদনের অগ্রগতি" },
 ];
 
 const services = [
   {
     id: "epassport",
     category: "epassport",
-    title: "E-Passport Application",
-    subtitle: "ই-পাসপোর্ট আবেদন",
+    title: "ই-পাসপোর্ট সেবা",
+    subtitle: "নতুন আবেদন ও নবায়ন",
     description:
-      "Apply for a new or renewal biometric e-Passport with 5 or 10 years validity.",
-    descriptionBn: "৫ বা ১০ বছর মেয়াদি নতুন ই-পাসপোর্ট বা নবায়নের আবেদন।",
-    action: "Apply Now",
-    actionBn: "আবেদন করুন",
-    href: OFFICIAL,
-    icon: PassportCollectIcon,
+      "৫ বা ১০ বছর মেয়াদি বায়োমেট্রিক ই-পাসপোর্টের জন্য নতুন আবেদন বা নবায়ন করুন।",
+    action: "আবেদন করুন",
+    to: "/login",
+    icon: IdentificationIcon,
   },
   {
     id: "mrp",
     category: "mrp",
-    title: "Machine Readable Passport (MRP)",
-    subtitle: "এমআরপি (MRP) সেবা",
-    description: "Reissue, correction, and renewal services for MRP holders.",
-    descriptionBn: "এমআরপি পাসপোর্ট রি-ইস্যু, সংশোধন ও নবায়ন সংক্রান্ত সেবা।",
-    action: "Reissue / Details",
-    actionBn: "বিস্তারিত জানুন",
+    title: "মেশিন-রিডেবল পাসপোর্ট (এমআরপি)",
+    subtitle: "পুনঃইস্যু, সংশোধন ও নবায়ন",
+    description:
+      "এমআরপি পাসপোর্টধারীদের জন্য পুনঃইস্যু, তথ্য সংশোধন ও নবায়ন সেবা।",
+    action: "বিস্তারিত জানুন",
     to: "/instructions",
-    icon: DocumentIcon,
+    icon: DocumentTextIcon,
   },
   {
     id: "urgent",
     category: "epassport",
-    title: "Urgent & Express Delivery",
+    title: "জরুরি ও এক্সপ্রেস ডেলিভারি",
     subtitle: "জরুরি ও অতি জরুরি পাসপোর্ট সেবা",
     description:
-      "Super-express processing for emergency medical, educational, or official travel.",
-    descriptionBn: "জরুরি প্রয়োজনে দ্রুত সময়ে পাসপোর্ট প্রক্রিয়া ও ডেলিভারি সেবা।",
-    action: "Check Eligibility",
-    actionBn: "যাচাই করুন",
+      "চিকিৎসা, শিক্ষা বা সরকারি কাজে জরুরি ভ্রমণের জন্য দ্রুত পাসপোর্ট প্রক্রিয়াকরণ ও ডেলিভারির তথ্য।",
+    action: "যোগ্যতা যাচাই করুন",
     to: "/urgent",
-    icon: BoltFastIcon,
+    icon: BoltIcon,
   },
   {
     id: "tracking",
     category: "tracking",
-    title: "Application Tracking",
-    subtitle: "আবেদন ট্র্যাক করুন",
+    title: "আবেদনের অগ্রগতি",
+    subtitle: "আবেদনের অবস্থা জানুন",
     description:
-      "Check the live status of your passport application using your Enrolment ID.",
-    descriptionBn: "এনরোলমেন্ট আইডি দিয়ে আপনার পাসপোর্টের বর্তমান অবস্থা জানুন।",
-    action: "Track Status",
-    actionBn: "ট্র্যাকিং করুন",
+      "এনরোলমেন্ট আইডি ব্যবহার করে পাসপোর্ট আবেদনের বর্তমান অবস্থা দেখুন।",
+    action: "অবস্থা দেখুন",
     to: "/status",
-    icon: SearchIcon,
+    icon: MagnifyingGlassIcon,
   },
   {
     id: "fees",
     category: "fees",
-    title: "Fee Calculator & Payment",
-    subtitle: "পাসপোর্ট ফি ও পেমেন্ট",
+    title: "পাসপোর্ট ফি হিসাব ও পরিশোধ",
+    subtitle: "পাতা, মেয়াদ ও সেবার ধরন অনুযায়ী",
     description:
-      "Calculate passport fees based on pages, validity, urgency, and pay online securely.",
-    descriptionBn:
-      "পাতা ও মেয়াদ অনুযায়ী ফি হিসাব করুন এবং নিরাপদে অনলাইনে পরিশোধ করুন।",
-    action: "Calculate Fees",
-    actionBn: "ফি হিসাব করুন",
+      "পাসপোর্টের পৃষ্ঠা, মেয়াদ ও জরুরি সেবা অনুযায়ী ফি হিসাব করে নিরাপদে অনলাইনে পরিশোধ করুন।",
+    action: "ফি হিসাব করুন",
     to: "/fees",
-    icon: CardIcon,
+    icon: CreditCardIcon,
   },
   {
     id: "official",
     category: "mrp",
-    title: "Diplomatic & Official Passports",
-    subtitle: "কূটনৈতিক ও সরকারি পাসপোর্ট",
+    title: "কূটনৈতিক ও সরকারি পাসপোর্ট",
+    subtitle: "বিশেষ আবেদন পদ্ধতি",
     description:
-      "Special application procedures for government officials, diplomats, and delegation members.",
-    descriptionBn: "সরকারি কর্মকর্তা ও কূটনীতিকদের বিশেষ পাসপোর্ট আবেদন পদ্ধতি।",
-    action: "Guidelines",
-    actionBn: "নির্দেশিকা দেখুন",
+      "সরকারি কর্মকর্তা, কূটনীতিক ও প্রতিনিধিদলের সদস্যদের জন্য বিশেষ আবেদন নির্দেশনা।",
+    action: "নির্দেশিকা দেখুন",
     to: "/instructions",
-    icon: BuildingIcon,
+    icon: BuildingOffice2Icon,
   },
 ];
 
@@ -120,23 +109,6 @@ function ServiceDestination({ href, to, children, className }) {
   );
 }
 
-function ArrowIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 function ServiceCard({ service }) {
   const Icon = service.icon;
   const actionClassName =
@@ -146,7 +118,7 @@ function ServiceCard({ service }) {
     <article className="flex min-h-[210px] flex-col rounded-xl border border-slate-300/80 bg-white/95 p-4 shadow-md shadow-slate-900/10 transition hover:-translate-y-0.5 hover:shadow-lg sm:p-5">
       <div className="flex items-start gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-emerald-900/15 bg-emerald-50 text-emerald-900">
-          <Icon className="h-7 w-7" />
+          <Icon className="h-7 w-7" aria-hidden="true" />
         </span>
         <div className="min-w-0">
           <h2 className="text-base leading-snug font-bold text-slate-900">
@@ -161,26 +133,15 @@ function ServiceCard({ service }) {
       <p className="mt-4 text-sm leading-relaxed text-slate-800">
         {service.description}
       </p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-600">
-        {service.descriptionBn}
-      </p>
 
-      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+      <div className="mt-auto flex items-center justify-end gap-3 pt-4">
         <ServiceDestination
           href={service.href}
           to={service.to}
           className={actionClassName}
         >
           {service.action}
-          <ArrowIcon />
-        </ServiceDestination>
-        <ServiceDestination
-          href={service.href}
-          to={service.to}
-          className={`${actionClassName} text-right`}
-        >
-          {service.actionBn}
-          <ArrowIcon />
+          <ArrowRightIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
         </ServiceDestination>
       </div>
     </article>
@@ -198,9 +159,7 @@ export default function Services() {
       service.title,
       service.subtitle,
       service.description,
-      service.descriptionBn,
       service.action,
-      service.actionBn,
     ]
       .join(" ")
       .toLocaleLowerCase();
@@ -224,32 +183,35 @@ export default function Services() {
           <div className="absolute inset-0 bg-gradient-to-r from-white/45 via-white/90 to-white/45" />
           <div className="relative px-5 py-7 text-center sm:px-8 sm:py-8">
             <span className="inline-flex rounded-full border border-emerald-900/10 bg-emerald-100/80 px-3 py-1 text-xs font-bold tracking-wide text-emerald-900">
-              SERVICES / সেবাসমূহ
+              সেবাসমূহ
             </span>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Available Passport &amp; Immigration Services
+              পাসপোর্ট ও ইমিগ্রেশন সেবাসমূহ
             </h1>
             <p className="mt-1 text-sm font-medium text-slate-700 sm:text-base">
-              আপনার সুবিধার্থে আমাদের অনলাইন ও অফলাইন সেবাসমূহ
+              আপনার সুবিধার্থে অনলাইন ও সরাসরি সেবাগুলো এক জায়গায়।
             </p>
           </div>
         </header>
 
-        <section aria-label="Find a service" className="mt-4">
+        <section aria-label="সেবা খুঁজুন" className="mt-4">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
             <label className="relative block min-w-0 flex-1">
-              <span className="sr-only">Search services</span>
-              <SearchIcon className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              <span className="sr-only">সেবা খুঁজুন</span>
+              <MagnifyingGlassIcon
+                className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+                aria-hidden="true"
+              />
               <input
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search services..."
+                placeholder="সেবা খুঁজুন..."
                 className="h-10 w-full rounded-lg border border-slate-300 bg-white/90 py-2 pr-3 pl-10 text-sm text-slate-900 shadow-sm transition outline-none placeholder:text-slate-500 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
               />
             </label>
 
-            <div className="flex flex-wrap gap-2" aria-label="Service filters">
+            <div className="flex flex-wrap gap-2" aria-label="সেবার ধরন">
               {filters.map((filter) => {
                 const isActive = activeFilter === filter.id;
 
@@ -259,7 +221,7 @@ export default function Services() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveFilter(filter.id)}
-                    className={`rounded-full border px-3 py-2 text-xs font-medium whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:text-sm ${
+                    className={`cursor-pointer rounded-full border px-3 py-2 text-xs font-medium whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:text-sm ${
                       isActive
                         ? "border-emerald-800 bg-emerald-800 text-white"
                         : "border-slate-300 bg-white/80 text-slate-800 hover:border-emerald-700 hover:bg-emerald-50"
@@ -273,7 +235,7 @@ export default function Services() {
           </div>
         </section>
 
-        <section aria-label="Available services" className="mt-4">
+        <section aria-label="উপলভ্য সেবাসমূহ" className="mt-4">
           {filteredServices.length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {filteredServices.map((service) => (
@@ -283,10 +245,10 @@ export default function Services() {
           ) : (
             <div className="rounded-xl border border-slate-200 bg-white/90 px-5 py-12 text-center">
               <p className="font-semibold text-slate-800">
-                No services found / কোনো সেবা পাওয়া যায়নি
+                কোনো সেবা পাওয়া যায়নি
               </p>
               <p className="mt-1 text-sm text-slate-500">
-                Try another search or category.
+                অন্য কিছু লিখে বা সেবার ধরন বদলে আবার খুঁজুন।
               </p>
             </div>
           )}
@@ -294,33 +256,21 @@ export default function Services() {
 
         <aside className="mt-5 flex flex-col gap-2 rounded-xl border border-amber-300/70 bg-amber-50/90 p-4 shadow-sm sm:flex-row sm:items-center">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-700">
-            <svg
-              viewBox="0 0 24 24"
+            <ExclamationTriangleIcon
               className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
               aria-hidden="true"
-            >
-              <path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z" />
-              <path d="M12 9v4M12 17h.01" />
-            </svg>
+            />
           </span>
           <div className="text-sm text-slate-800">
             <p className="font-semibold">
-              Need Assistance? Call our 24/7 Helpline{" "}
+              সহায়তা পেতে ২৪/৭ হেল্পলাইন{" "}
               <a
                 href="tel:16445"
                 className="font-extrabold underline decoration-amber-500 underline-offset-2"
               >
-                16445
+                ১৬৪৪৫
               </a>{" "}
-              or visit nearest Regional Passport Office.
-            </p>
-            <p className="mt-0.5 text-slate-600">
-              সহায়তা প্রয়োজন? ২৪/৭ হেল্পলাইন ১৬৪৪৫ নম্বরে কল করুন।
+              নম্বরে কল করুন অথবা নিকটস্থ আঞ্চলিক পাসপোর্ট অফিসে যোগাযোগ করুন।
             </p>
           </div>
         </aside>

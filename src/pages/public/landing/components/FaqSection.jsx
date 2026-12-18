@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { faqs } from "../constants";
-import { ChevronDown } from "../icons";
 import FadeIn from "./FadeIn.jsx";
 
 export default function FaqSection() {
@@ -21,9 +21,9 @@ export default function FaqSection() {
     <section id="faq" className="scroll-mt-20">
       <div className="mx-auto max-w-4xl px-4 py-16 sm:py-20">
         <FadeIn className="text-center">
-          <p className="text-brand-700 text-sm font-semibold">FAQ</p>
+          <p className="text-brand-700 text-sm font-semibold">সাধারণ জিজ্ঞাসা</p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
-            Common questions
+            সচরাচর জিজ্ঞাসা
           </h2>
         </FadeIn>
         <div className="mt-10 space-y-3">
@@ -48,7 +48,10 @@ export default function FaqSection() {
                         duration: shouldReduceMotion ? 0 : 0.2,
                       }}
                     >
-                      <ChevronDown />
+                      <ChevronDownIcon
+                        className="chev h-5 w-5 shrink-0 transition"
+                        aria-hidden="true"
+                      />
                     </motion.span>
                   </button>
                   <AnimatePresence initial={false}>
