@@ -50,17 +50,8 @@ export default function Urgent() {
       />
 
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="bg-brand-200/30 pointer-events-none absolute -top-24 left-1/4 h-64 w-64 rounded-full blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-10 h-72 w-72 rounded-full bg-amber-200/40 blur-3xl"
-        />
-
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
-          <div className="mx-auto max-w-2xl text-center">
+          {/* <div className="mx-auto max-w-2xl text-center">
             <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
               <BoltIcon className="h-3.5 w-3.5" aria-hidden="true" />
               জরুরি সেবা নির্দেশনা
@@ -72,9 +63,9 @@ export default function Urgent() {
               জরুরি সেবা কেবল প্রকৃত সময়-সংবেদনশীল প্রয়োজনের জন্য। নিচের নির্দেশনাগুলো
               দেখে অফিসিয়াল পোর্টালে বিস্তারিত যাচাই করুন।
             </p>
-          </div>
+          </div> */}
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             <div className="border-ink-100 relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-white p-7 shadow-sm sm:p-8">
               {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
               <div>

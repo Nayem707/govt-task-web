@@ -19,7 +19,7 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="scroll-mt-20">
-      <div className="mx-auto max-w-4xl px-4 py-16 sm:py-20">
+      <div className="mx-auto max-w-3xl px-4 pb-16 sm:pb-16 md:pt-20 md:pb-20">
         <FadeIn className="text-center">
           <p className="text-brand-700 text-sm font-semibold">সাধারণ জিজ্ঞাসা</p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
@@ -31,11 +31,11 @@ export default function FaqSection() {
             const isOpen = openItems.has(index);
 
             return (
-              <FadeIn key={question} delay={index * 0.05}>
+              <FadeIn key={question}>
                 <div className="ring-ink-100 rounded-2xl bg-white p-5 ring-1">
                   <button
                     type="button"
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-semibold"
+                    className="text-brand-800 flex w-full cursor-pointer items-center justify-between gap-4 text-left font-semibold"
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${index}`}
                     onClick={() => toggleItem(index)}
@@ -69,12 +69,11 @@ export default function FaqSection() {
                             : { height: 0, opacity: 0 }
                         }
                         transition={{
-                          duration: shouldReduceMotion ? 0 : 0.25,
                           ease: "easeInOut",
                         }}
                         className="overflow-hidden"
                       >
-                        <p className="text-ink-500 pt-3 text-sm">{answer}</p>
+                        <p className="text-brand-900 pt-3 text-sm">{answer}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

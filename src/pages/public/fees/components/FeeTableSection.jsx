@@ -46,7 +46,7 @@ const cardThemes = [
 export default function FeeTableSection({ title, groups, icon: Icon, tone }) {
   return (
     <section className="mt-12">
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-3 rounded-2xl bg-amber-50 px-5 py-4 sm:px-6 sm:py-5">
         <span
           className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tone}`}
         >
@@ -66,10 +66,7 @@ export default function FeeTableSection({ title, groups, icon: Icon, tone }) {
               className="overflow-hidden rounded-3xl border"
               style={{ borderColor: theme.borderColor }}
             >
-              <div
-                className="flex items-center gap-3 border-b border-white/20 px-5 py-4 text-white"
-                style={{ backgroundColor: theme.headerBackground }}
-              >
+              <div className="flex items-center gap-3 border-b border-white/20 px-5 py-4 text-black">
                 <span
                   className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white"
                   style={{ backgroundColor: theme.iconBackground }}

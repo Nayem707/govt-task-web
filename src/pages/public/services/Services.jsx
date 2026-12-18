@@ -36,8 +36,7 @@ const services = [
     category: "mrp",
     title: "মেশিন-রিডেবল পাসপোর্ট (এমআরপি)",
     subtitle: "পুনঃইস্যু, সংশোধন ও নবায়ন",
-    description:
-      "এমআরপি পাসপোর্টধারীদের জন্য পুনঃইস্যু, তথ্য সংশোধন ও নবায়ন সেবা।",
+    description: "এমআরপি পাসপোর্টধারীদের জন্য পুনঃইস্যু, তথ্য সংশোধন ও নবায়ন সেবা।",
     action: "বিস্তারিত জানুন",
     to: "/instructions",
     icon: DocumentTextIcon,
@@ -58,8 +57,7 @@ const services = [
     category: "tracking",
     title: "আবেদনের অগ্রগতি",
     subtitle: "আবেদনের অবস্থা জানুন",
-    description:
-      "এনরোলমেন্ট আইডি ব্যবহার করে পাসপোর্ট আবেদনের বর্তমান অবস্থা দেখুন।",
+    description: "এনরোলমেন্ট আইডি ব্যবহার করে পাসপোর্ট আবেদনের বর্তমান অবস্থা দেখুন।",
     action: "অবস্থা দেখুন",
     to: "/status",
     icon: MagnifyingGlassIcon,
@@ -171,7 +169,7 @@ export default function Services() {
     <main className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.08),_transparent_45%)]" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-7 sm:py-10">
+      <div className="relative mx-auto max-w-7xl px-4 pb-7 sm:pb-10">
         <header className="relative isolate overflow-hidden rounded-xl border border-white/80 bg-emerald-50/60">
           <img
             src="/images/home-hero-bangladesh.webp"
@@ -180,7 +178,7 @@ export default function Services() {
             className="absolute inset-0 h-full w-full object-cover object-center opacity-45"
             draggable={false}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/45 via-white/90 to-white/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-white/80 to-white/5" />
           <div className="relative px-5 py-7 text-center sm:px-8 sm:py-8">
             <span className="inline-flex rounded-full border border-emerald-900/10 bg-emerald-100/80 px-3 py-1 text-xs font-bold tracking-wide text-emerald-900">
               সেবাসমূহ
@@ -256,10 +254,7 @@ export default function Services() {
 
         <aside className="mt-5 flex flex-col gap-2 rounded-xl border border-amber-300/70 bg-amber-50/90 p-4 shadow-sm sm:flex-row sm:items-center">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-700">
-            <ExclamationTriangleIcon
-              className="h-5 w-5"
-              aria-hidden="true"
-            />
+            <ExclamationTriangleIcon className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="text-sm text-slate-800">
             <p className="font-semibold">

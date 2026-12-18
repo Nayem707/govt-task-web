@@ -6,7 +6,7 @@ export default function Steps() {
     <main>
       <PageHero
         eyebrow="আবেদন নির্দেশিকা"
-        title="ই-পাসপোর্টের জন্য কীভাবে আবেদন করবেন"
+        title="ই-পাসপোর্টের পাঁচটি ধাপ"
         description="অনলাইনে নিবন্ধন থেকে পাসপোর্ট সংগ্রহ পর্যন্ত এই পাঁচটি ধাপ অনুসরণ করুন।"
         // imageSrc="/images/passport-steps-header.png"
         // imageAlt="বাংলাদেশ ই-পাসপোর্ট আবেদনের পাঁচটি ধাপ"

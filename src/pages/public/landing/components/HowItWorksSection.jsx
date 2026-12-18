@@ -29,7 +29,7 @@ export default function HowItWorksSection({ showHeader = true }) {
             <h2 className="text-ink-900 mt-5 w-full text-4xl leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               আপনার{" "}
               <span className="whitespace-nowrap">
-                <span className="from-brand-700 via-brand-600 to-brand-800 bg-gradient-to-r bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-700 via-teal-600 to-teal-800 bg-clip-text text-transparent">
                   ই-পাসপোর্ট
                 </span>
               </span>{" "}
@@ -89,12 +89,12 @@ export default function HowItWorksSection({ showHeader = true }) {
                     <div className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-emerald-800/20 bg-white/95 py-4 pr-4 pl-7 shadow-xs transition-colors hover:border-emerald-700/60 sm:gap-6 sm:py-5 sm:pr-6 sm:pl-9">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-ink-900 text-base font-bold tracking-tight sm:text-lg">
+                          <h3 className="text-base font-bold tracking-tight text-emerald-800 sm:text-lg">
                             {step.title}
                           </h3>
                           {isLast && (
                             <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
-                              চূড়ান্ত ধাপ
+                              চূড়ান্ত ধাপ
                             </span>
                           )}
                         </div>
