@@ -10,11 +10,8 @@ import {
   LockClosedIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
-import Button from "../../../components/ui/Button.jsx";
+import { Button, FormField, Input } from "../../../components/ui";
 import { login, resolvePostLoginPath } from "../../../features/auth";
-
-const fieldClass =
-  "block w-full rounded-xl border border-ink-300 bg-white py-3 pr-4 pl-10 text-ink-900 shadow-sm outline-none transition placeholder:text-ink-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-100";
 
 export default function Login() {
   const dispatch = useDispatch();
@@ -95,68 +92,68 @@ export default function Login() {
               </div>
             </div>
 
-            <label
-              htmlFor="login-email"
-              className="text-ink-700 block text-sm font-semibold"
+            <FormField
+              id="login-email"
+              label="ইমেইল"
+              labelClassName="text-ink-700"
             >
-              ইমেইল
-            </label>
-            <div className="relative mt-2">
-              <EnvelopeIcon
-                className="text-ink-500 pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2"
-                aria-hidden="true"
-              />
-              <input
-                id="login-email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                className={fieldClass}
-              />
-            </div>
+              <div className="relative">
+                <EnvelopeIcon
+                  className="text-ink-500 pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+                <Input
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  withLeadingIcon
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </div>
+            </FormField>
 
-            <label
-              htmlFor="login-password"
-              className="text-ink-700 mt-5 block text-sm font-semibold"
+            <FormField
+              id="login-password"
+              label="পাসওয়ার্ড"
+              className="mt-5"
+              labelClassName="text-ink-700"
             >
-              পাসওয়ার্ড
-            </label>
-            <div className="relative mt-2">
-              <LockClosedIcon
-                className="text-ink-500 pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2"
-                aria-hidden="true"
-              />
-              <input
-                id="login-password"
-                name="password"
-                type={passwordVisible ? "text" : "password"}
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                className={fieldClass}
-                style={{ paddingRight: "3rem" }}
-              />
-              <button
-                type="button"
-                className="text-ink-500 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-brand-600 absolute top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
-                aria-label={
-                  passwordVisible ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"
-                }
-                aria-pressed={passwordVisible}
-                style={{ right: "0.5rem" }}
-                onClick={() => setPasswordVisible((visible) => !visible)}
-              >
-                {passwordVisible ? (
-                  <EyeSlashIcon className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <EyeIcon className="h-5 w-5" aria-hidden="true" />
-                )}
-              </button>
-            </div>
+              <div className="relative">
+                <LockClosedIcon
+                  className="text-ink-500 pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+                <Input
+                  id="login-password"
+                  name="password"
+                  type={passwordVisible ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                  withLeadingIcon
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  className="pr-12"
+                />
+                <button
+                  type="button"
+                  className="text-ink-500 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-brand-600 absolute top-1/2 right-2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+                  aria-label={
+                    passwordVisible ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"
+                  }
+                  aria-pressed={passwordVisible}
+                  onClick={() => setPasswordVisible((visible) => !visible)}
+                >
+                  {passwordVisible ? (
+                    <EyeSlashIcon className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    <EyeIcon className="h-5 w-5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+            </FormField>
 
             <Button type="submit" className="mt-6 w-full">
               ব্যবহারকারী হিসেবে প্রবেশ করুন

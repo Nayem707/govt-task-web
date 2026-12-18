@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { PageBreadcrumb } from "../../../components/ui";
 import OfficialCta from "../shared/OfficialCta.jsx";
 import PageHero from "../shared/PageHero.jsx";
 import {
@@ -64,13 +64,7 @@ export default function Instructions() {
       />
 
       <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
-        <nav className="text-ink-500 mb-8 text-sm">
-          <Link to="/" className="hover:text-brand-800">
-            হোম
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-ink-800 font-medium">নির্দেশাবলী</span>
-        </nav>
+        <PageBreadcrumb current="নির্দেশাবলী" />
 
         <section>
           <div className="flex flex-wrap items-end justify-between gap-3">

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRightIcon,
@@ -7,6 +6,7 @@ import {
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
 import { CheckIcon } from "@heroicons/react/20/solid";
+import { useChecklist } from "../../../hooks/useChecklist";
 import PageHero from "../shared/PageHero.jsx";
 
 const checklistItems = [
@@ -32,20 +32,12 @@ const notices = [
 ];
 
 export default function Urgent() {
-  const [checkedItems, setCheckedItems] = useState({});
-  const completedCount = checklistItems.filter(
-    (item) => checkedItems[item],
-  ).length;
-  const progressPercent = Math.round(
-    (completedCount / checklistItems.length) * 100,
-  );
-
-  function toggleChecklistItem(item) {
-    setCheckedItems((current) => ({
-      ...current,
-      [item]: !current[item],
-    }));
-  }
+  const {
+    checkedItems,
+    toggle: toggleChecklistItem,
+    completedCount,
+    progressPercent,
+  } = useChecklist(checklistItems);
 
   return (
     <main>

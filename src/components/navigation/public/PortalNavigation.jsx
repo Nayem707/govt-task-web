@@ -16,7 +16,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import Button from "../../ui/Button.jsx";
-import { OFFICIAL, nav } from "../../../pages/public/landing/constants";
+import { nav } from "../../../pages/public/landing/constants";
 
 const navIcons = {
   "/": HomeIcon,

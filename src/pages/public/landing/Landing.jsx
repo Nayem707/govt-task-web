@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import {
   DocumentsNoticesSection,
   FaqSection,
-  HelpSection,
   HeroSection,
   HowItWorksSection,
   ServicesSection,
@@ -23,7 +22,6 @@ export default function Landing() {
       <SuperExpressdelivery />
       <DocumentsNoticesSection />
       <FaqSection />
-      {/* <HelpSection /> */}
     </main>
   );
 }

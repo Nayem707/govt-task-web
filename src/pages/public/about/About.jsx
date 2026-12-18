@@ -7,7 +7,7 @@ export default function About() {
       <PageHero
         eyebrow="ABOUT"
         title="A starter, not a framework."
-        description="This app is React 19, Tailwind CSS v4, and Redux Toolkit on Vite. The landing page is a route. The counter is a feature. Nothing else is wired until you add it."
+        description="This app is React 19, Tailwind CSS v4, and Redux Toolkit on Vite. The landing page is a route. Auth and accessibility live as features. Nothing else is wired until you add it."
         imageSrc="/images/passports.png"
         imageAlt="Bangladesh e-Passport covers"
       />

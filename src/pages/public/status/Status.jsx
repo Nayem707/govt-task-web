@@ -1,17 +1,28 @@
-import { useState } from "react";
-import { Link } from "react-router";
-import { ArrowRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { OFFICIAL } from "../landing/constants";
-import OfficialCta from "../shared/OfficialCta.jsx";
-import PageHero from "../shared/PageHero.jsx";
+import {
+  ArrowRightIcon,
+  MagnifyingGlassIcon,
+} from '@heroicons/react/24/outline'
+import {
+  FormField,
+  Input,
+  PageBreadcrumb,
+  Panel,
+} from '../../../components/ui'
+import { useFormState } from '../../../hooks/useFormState'
+import { OFFICIAL } from '../landing/constants'
+import OfficialCta from '../shared/OfficialCta.jsx'
+import PageHero from '../shared/PageHero.jsx'
 
 export default function Status() {
-  const [applicationId, setApplicationId] = useState("");
-  const [dateOfBirth, setDateOfBirth] = useState("");
+  const { values, updateField } = useFormState({
+    applicationId: '',
+    dateOfBirth: '',
+  })
 
   function handleSubmit(event) {
-    event.preventDefault();
-    window.open(OFFICIAL, "_blank", "noopener,noreferrer");
+    event.preventDefault()
+    // UI-only: opens official portal until a real status API exists.
+    window.open(OFFICIAL, '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -21,20 +32,12 @@ export default function Status() {
         title="আবেদনের অবস্থা যাচাই"
         description="আবেদন আইডি ও জন্মতারিখ ব্যবহার করে ই-পাসপোর্ট আবেদনের অগ্রগতি দেখুন।"
         meta="সর্বশেষ হালনাগাদ: ৩ জুন ২০২৬"
-        // imageSrc="/images/passport-status-header.png"
-        // imageAlt="ই-পাসপোর্ট আবেদনের অবস্থা যাচাই"
       />
 
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-        <nav className="text-ink-500 mb-8 text-sm">
-          <Link to="/" className="hover:text-brand-800">
-            হোম
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-ink-800 font-medium">আবেদনের অবস্থা</span>
-        </nav>
+        <PageBreadcrumb current="আবেদনের অবস্থা" />
 
-        <section className="border-ink-100 rounded-3xl border bg-white p-6 shadow-sm sm:p-8">
+        <Panel>
           <div className="flex items-start gap-3">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700">
               <MagnifyingGlassIcon className="h-6 w-6" aria-hidden="true" />
@@ -70,53 +73,39 @@ export default function Status() {
           </div>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-            <div>
-              <label
-                htmlFor="applicationId"
-                className="text-ink-800 block text-sm font-semibold"
-              >
-                আবেদন আইডি / অনলাইন নিবন্ধন আইডি
-              </label>
-              <input
+            <FormField
+              id="applicationId"
+              label="আবেদন আইডি / অনলাইন নিবন্ধন আইডি"
+            >
+              <Input
                 id="applicationId"
                 name="applicationId"
                 type="text"
-                value={applicationId}
-                onChange={(event) => setApplicationId(event.target.value)}
+                value={values.applicationId}
+                onChange={updateField('applicationId')}
                 placeholder="OIDXXXXXXXXXX অথবা XXXX-XXXXXXXXXX"
                 autoComplete="off"
-                className="border-ink-300 text-ink-900 placeholder:text-ink-300 focus:border-brand-600 focus:ring-brand-600/20 mt-2 w-full rounded-xl border bg-white px-4 py-3 transition outline-none focus:ring-2"
               />
-            </div>
+            </FormField>
 
-            <div>
-              <label
-                htmlFor="dateOfBirth"
-                className="text-ink-800 block text-sm font-semibold"
-              >
-                জন্মতারিখ নির্বাচন করুন
-              </label>
-              <input
+            <FormField id="dateOfBirth" label="জন্মতারিখ নির্বাচন করুন">
+              <Input
                 id="dateOfBirth"
                 name="dateOfBirth"
                 type="date"
-                value={dateOfBirth}
-                onChange={(event) => setDateOfBirth(event.target.value)}
-                className="border-ink-300 text-ink-900 focus:border-brand-600 focus:ring-brand-600/20 mt-2 w-full rounded-xl border bg-white px-4 py-3 transition outline-none focus:ring-2"
+                value={values.dateOfBirth}
+                onChange={updateField('dateOfBirth')}
               />
               <p className="text-ink-500 mt-1.5 text-xs">
                 তারিখের বিন্যাস: দিন/মাস/বছর
               </p>
-            </div>
+            </FormField>
 
             <button
               type="submit"
-              className="bg-brand-800 hover:bg-brand-900 focus-visible:outline-brand-600 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
+              className="bg-brand-800 hover:bg-brand-900 focus-visible:outline-brand-600 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto"
             >
-              <MagnifyingGlassIcon
-                className="h-5 w-5"
-                aria-hidden="true"
-              />
+              <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
               অবস্থা যাচাই করুন
             </button>
           </form>
@@ -125,7 +114,7 @@ export default function Status() {
             আবেদনের হালনাগাদ অবস্থা সরকারি পোর্টালে যাচাই করা হয়। এই ফর্ম জমা
             দিলে epassport.gov.bd খুলবে।
           </p>
-        </section>
+        </Panel>
 
         <div className="mt-10">
           <OfficialCta
@@ -137,5 +126,5 @@ export default function Status() {
         </div>
       </div>
     </main>
-  );
+  )
 }

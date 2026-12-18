@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   ArrowTopRightOnSquareIcon,
   BookOpenIcon,
@@ -8,6 +7,7 @@ import {
   IdentificationIcon,
 } from "@heroicons/react/24/outline";
 import { CheckIcon as CheckSolidIcon } from "@heroicons/react/20/solid";
+import { useChecklist } from "../../../../hooks/useChecklist";
 import { OFFICIAL, documents } from "../constants";
 import FadeIn from "./FadeIn.jsx";
 
@@ -59,19 +59,13 @@ const getDocumentIcon = (text, index) => {
 };
 
 export default function DocumentsNoticesSection() {
-  const [checkedItems, setCheckedItems] = useState({});
-
-  const toggleDocument = (item) => {
-    setCheckedItems((prev) => ({
-      ...prev,
-      [item]: !prev[item],
-    }));
-  };
-
-  const completedCount = documents.filter((doc) => checkedItems[doc]).length;
-  const totalCount = documents.length;
-  const progressPercent =
-    totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+  const {
+    checkedItems,
+    toggle: toggleDocument,
+    completedCount,
+    totalCount,
+    progressPercent,
+  } = useChecklist(documents);
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-amber-50 via-amber-50/60 to-white">

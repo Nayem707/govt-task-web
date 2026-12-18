@@ -39,8 +39,6 @@ const socials = [
 ];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="text-ink-100 bg-brand-900 relative overflow-hidden">
       {/* Decorative glows */}

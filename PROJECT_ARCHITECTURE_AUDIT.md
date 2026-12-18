@@ -624,15 +624,167 @@ Phase 1 scope: routing foundation, guards, navigation, logout, layout compositio
 
 Manual guard/redirect matrix (demo auth) was validated by code path review + login restore helper; full role-switch UI remains limited (admin entry still not in login UI — ISSUE-012 deferred).
 
-### 9. Remaining known limitations
+### 9. Remaining known limitations (after Phase 1)
 
 - Auth is still **demo/in-memory** (ISSUE-001).
 - No API layer, no session persistence, no JWT.
 - Register/admin/about visual dual-theme remains (ISSUE-006).
-- Counter feature still in store (ISSUE-007).
+- Counter feature still in store (ISSUE-007) — **resolved in Phase 2**.
 - No automated test suite (ISSUE-011).
-- Landing illustration weight still large inside its own chunk.
+- Landing illustration weight still large inside its own chunk — partially eased by illustration extraction (Phase 2).
 
-### 10. Future phases (not started)
+### 10. Future phases
 
-- Phase 2+: real auth, API services, dash nested modules, design-system unification, tests, remove dead counter, optional admin demo entry.
+- **Phase 2** (component architecture / code quality): see section P below — **completed**.
+- **Phase 3+**: real auth, API services, dash nested modules, design-system unification, tests, optional admin demo entry.
+
+---
+
+## P. Phase 2 Implementation Summary (2026-12-18)
+
+Phase 2 scope: reusable UI primitives (only where justified), separation of concerns, custom hooks, feature cleanup, page maintainability, styling consistency without redesign. No routing rework, real auth, APIs, new state libraries, or Phase 3 work.
+
+### 1. Issues resolved from the original audit
+
+| ID / theme | Status | Notes |
+|------------|--------|-------|
+| ISSUE-007 — dead `counter` feature | **Implemented + verified** | Slice, UI, barrel removed; store is `auth` only |
+| Thin / inconsistent form field markup | **Implemented + verified** | Shared `FormField` + `Input` / `Textarea` on Contact, Status, Login |
+| Breadcrumb duplication (Fees / Instructions / forms) | **Implemented + verified** | Shared `PageBreadcrumb` |
+| Mega `HowItWorksSection` inline SVGs | **Implemented** | Illustrations extracted to `HowItWorksIllustrations.jsx` |
+| Checklist state duplicated (Urgent + Documents) | **Implemented + verified** | Shared `useChecklist` |
+| Local form object state repeated | **Implemented + verified** | Shared `useFormState` (Contact, Status) |
+| Dead `HelpSection` (commented out on Landing) | **Implemented** | Component + barrel export removed |
+| Unused imports / store residue | **Implemented + verified** | Lint/build clean of Phase 2 errors |
+| ISSUE-001 demo auth | **Unchanged (by design)** | Model preserved |
+| ISSUE-006 dual visual systems | **Deferred** | Register/admin/about slate theme left intentional |
+| ISSUE-011 tests | **Deferred** | No test runner added |
+| Full design-system / Modal / Select / etc. | **Not created** | No recurring consumers; avoided one-off abstractions |
+
+### 2. Components extracted or refactored
+
+- **Landing:** `HowItWorksIllustrations.jsx` separated from `HowItWorksSection.jsx`; unused `HelpSection` removed; `DocumentsNoticesSection` uses `useChecklist`.
+- **Forms:** `Contact.jsx`, `Status.jsx`, `Login.jsx` compose `FormField` + controls; submit actions remain plain styled buttons on Contact/Status to preserve look (Login keeps branded `Button`).
+- **Public pages:** `Fees.jsx`, `Instructions.jsx`, Contact, Status use `PageBreadcrumb`.
+- **Urgent:** checklist interaction via `useChecklist` (presentation unchanged).
+- **Routing chrome:** `RouteFallback` uses shared `Spinner`.
+- **About copy:** counter reference removed from description text.
+
+### 3. New reusable UI components (`src/components/ui/`)
+
+| Component | Justification | Consumers |
+|-----------|---------------|-----------|
+| `Input` / `Textarea` + `inputStyles` | Repeated control classes across forms | Contact, Status, Login |
+| `FormField` | Label + error + control composition | Contact, Status, Login |
+| `PageBreadcrumb` | Identical হোম / current crumbs | Fees, Instructions, Contact, Status |
+| `Panel` | Shared white rounded content shell on form pages | Contact, Status |
+| `Spinner` | Lazy-route fallback | `RouteFallback` |
+| `Button` | Already existed; kept as branded CTA primitive | Hero, PortalNavigation, Login |
+
+**Not added (no clear duplication):** Select, Checkbox, Radio, Modal/Dialog, Badge, Alert, Empty/Error state cards, generic Card.
+
+### 4. Custom hooks created
+
+| Hook | Responsibility | Consumers |
+|------|----------------|-----------|
+| `src/hooks/useFormState.js` | Object form values + per-field updaters | Contact, Status |
+| `src/hooks/useChecklist.js` | Toggle map + progress metrics | Urgent, DocumentsNoticesSection |
+
+No generic “useFetch” / validation framework — UI-only forms still open the official portal.
+
+### 5. Separation of concerns improvements
+
+- Presentation pages compose UI primitives; field chrome is not re-copied.
+- Checklist / form local state extracted from section markup.
+- Illustrations are data/modules, not buried inside section layout.
+- Contact/Status comments mark forms as **UI-only** until a real API exists.
+- Auth remains in `features/auth`; accessibility remains local to its feature (no new global slices).
+
+### 6. Feature architecture changes
+
+- **Removed:** `src/features/counter/*` (unused boilerplate).
+- **Store:** `configureStore` reducers → `{ auth }` only.
+- **Unchanged barrels:** `features/auth`, `features/accessibility` public exports.
+- Counter was never routed; removal is safe after store + About text updates.
+
+### 7. State management improvements
+
+- Dead Redux slice removed (fewer subscriptions / less store surface).
+- No new global UI state; checklist/form state stays local via hooks.
+- Auth model and slices unchanged.
+- No RTK Query / React Query / Zustand.
+
+### 8. Dead code removed
+
+- `features/counter` (Counter.jsx, counterSlice.js, index.js)
+- `HelpSection.jsx` + barrel export
+- One-off `scripts/split-how-it-works.mjs` (migration helper)
+- Unused imports (`Link` on Contact after breadcrumb extract; unused icons on FeeTableSection; unused `OFFICIAL` / `year` leftovers where applicable)
+
+### 9. Files created and modified
+
+**Created**
+
+- `src/components/ui/Input.jsx`, `Textarea.jsx`, `FormField.jsx`, `PageBreadcrumb.jsx`, `Panel.jsx`, `Spinner.jsx`, `inputStyles.js`
+- `src/components/ui/index.js` (barrel expanded)
+- `src/hooks/useFormState.js`, `useChecklist.js`
+- `src/pages/public/landing/components/HowItWorksIllustrations.jsx`
+
+**Modified (primary)**
+
+- `src/app/store.js`
+- `src/pages/public/contact/Contact.jsx`, `status/Status.jsx`, `urgent/Urgent.jsx`
+- `src/pages/public/fees/Fees.jsx`, `fees/components/FeeTableSection.jsx`
+- `src/pages/public/instructions/Instructions.jsx`
+- `src/pages/public/landing/Landing.jsx`, `DocumentsNoticesSection.jsx`, `HowItWorksSection.jsx`, `components/index.js`
+- `src/pages/auth/login/Login.jsx`, `public/about/About.jsx`
+- `src/components/routing/RouteFallback.jsx`
+- `src/components/navigation/public/PortalNavigation.jsx`, `Footer.jsx`
+- `PROJECT_ARCHITECTURE_AUDIT.md` (this section)
+
+**Deleted**
+
+- `src/features/counter/*`
+- `src/pages/public/landing/components/HelpSection.jsx`
+- `scripts/split-how-it-works.mjs`
+
+### 10. API / business-logic boundary (documented only)
+
+No backend, mock clients, or invent endpoints in this phase.
+
+**Intended future layout (when APIs exist):**
+
+- `src/services/` — shared HTTP client, error mapping, auth header helpers
+- `src/features/<name>/api.js` (or `services.js`) — feature-scoped endpoints
+- Pages/hooks call feature services; UI primitives stay presentation-only
+
+Current Contact/Status/Login submit paths remain client-only redirects / demo login.
+
+### 11. Tests and build verification
+
+| Check | Result |
+|-------|--------|
+| `npm run lint` | **Pass** (pre-existing Fast Refresh / a11y ref warnings only) |
+| `npm run build` | **Pass** |
+| Broken imports | **None** (build succeeded) |
+| Automated unit tests | **N/A** — none in stack; not added |
+| Visual / interaction | **Verified (spot-check)** — Landing (HowItWorks + document checklist), `/login` form, `/contact` + breadcrumb; Status/Urgent/Fees/a11y recommended for fuller manual pass |
+
+### 12. Remaining architectural limitations
+
+- Demo auth (ISSUE-001); no persistence/JWT.
+- Dual theme: Register / About / admin shells vs e-Passport public brand (ISSUE-006).
+- No API/service layer yet (acceptable until server exists).
+- No automated tests (ISSUE-011).
+- `AccessibilityMenu.jsx` still large; further split deferred (behavior preserved).
+- HowItWorks illustration asset weight still significant (maintainability improved; payload not optimized).
+- Dashboard pages remain placeholders.
+
+### 13. Recommendations for Phase 3
+
+1. Real authentication + session persistence; keep guards, replace demo `login`.
+2. Introduce `src/services` + feature API modules when first real endpoint lands.
+3. Unify Register/About/admin visuals with brand tokens (or explicitly mark them as internal tooling).
+4. Route/data performance: illustration lazy chunks, image strategy, optional admin demo entry (ISSUE-012).
+5. Add a minimal test harness (Vitest) for auth paths, hooks, and UI primitives.
+6. Only then consider Modal/Select/etc. if multiple consumers appear.

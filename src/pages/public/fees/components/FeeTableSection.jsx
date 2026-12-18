@@ -1,10 +1,4 @@
-import {
-  BuildingOffice2Icon,
-  ClockIcon,
-  CreditCardIcon,
-  GlobeAltIcon,
-  UserGroupIcon,
-} from "@heroicons/react/24/outline";
+import { ClockIcon, CreditCardIcon } from "@heroicons/react/24/outline";
 
 const cardThemes = [
   {
