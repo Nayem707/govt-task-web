@@ -877,4 +877,109 @@ Scope: measure bottlenecks, optimize load/runtime without redesign, new features
 3. Consider CSS/`content-visibility` for long landing sections if field LCP still weak.
 4. Only replace Motion if a lighter accordion/menu animation is designed.
 5. Add Lighthouse CI or Web Vitals RUM before claiming production CWV gains.
-6. Phase 4+ product work (real auth, APIs) remains separate from performance.
+6. Product work (real auth, APIs) remains separate — see Phase 4 for testing/reliability.
+
+---
+
+## R. Phase 4 – Testing, Reliability & Error Handling (2026-12-18)
+
+Scope: practical test harness, critical-path coverage, safer client error handling. No backend auth, no MSW (no APIs), no UI redesign, no Phase 5.
+
+### 1. Existing testing infrastructure (before Phase 4)
+
+- **None.** No Vitest/Jest config, no `*.test.*` files, no RTL.
+- Route-level `errorElement={<RouteError />}` already existed from Phase 1.
+- Accessibility `readStoredSettings` already had a try/catch on JSON parse.
+
+### 2. Testing tools added
+
+| Package | Role |
+|---------|------|
+| `vitest` | Unit/integration runner (Vite-native) |
+| `jsdom` | DOM environment |
+| `@testing-library/react` | Component/hook rendering |
+| `@testing-library/user-event` | Realistic interactions |
+| `@testing-library/jest-dom` | DOM matchers |
+
+**Not added:** MSW (no network layer to mock).
+
+Scripts: `npm test` (`vitest run`), `npm run test:watch`.
+
+Config: `vite.config.js` → `test: { environment: 'jsdom', setupFiles: './src/test/setup.js' }`.
+
+### 3. Test coverage areas
+
+1. Auth path helpers + demo login validation + auth slice  
+2. `RequireAuth` / `GuestOnly` role redirects  
+3. `useLogout` clears state and navigates home  
+4. `useFormState` / `useChecklist`  
+5. Accessibility storage + `applyAccessibilitySettings`  
+6. Shared UI: `Button`, `FormField`, `PageBreadcrumb`  
+7. `NotFound`, `AppErrorBoundary`, Login form validation / demo sign-in  
+
+### 4. Important test cases (representative)
+
+- `resolvePostLoginPath` rejects `//evil`, `/login`, cross-role `/admin` or `/app`  
+- Guest → `/app` lands on login; user → `/admin` → `/app`; admin guest routes → `/admin`  
+- Corrupt / non-object `localStorage` → defaults; `persistSettings` survives quota errors  
+- Login empty/invalid email → `role="alert"`; valid demo login → `/app` + Redux user  
+- Error boundary shows generic BN copy (no raw `Error.message`); retry recovers  
+
+### 5. Error-handling improvements
+
+| Change | Purpose |
+|--------|---------|
+| `AppErrorBoundary` around routes in `main.jsx` | Isolate unexpected render failures |
+| `RouteError` no longer surfaces `error.message` | Avoid leaking internals to users |
+| `settingsStorage` read/write hardening | Invalid JSON, arrays, null, quota |
+| `validateDemoLogin` + Login alerts | Consistent client-side demo validation |
+| `FormField` optional `error` + `role="alert"` | Accessible field-level feedback |
+
+**Unchanged by design:** demo auth remains client-only; Contact/Status stay UI-only (no invented APIs).
+
+### 6. Files created / modified
+
+**Created:** `src/test/setup.js`, `src/test/test-utils.jsx`, `AppErrorBoundary.jsx`, `validateDemoLogin.js`, `settingsStorage.js`, and `*.test.js(x)` under auth, guards, hooks, a11y, ui, login, not-found, routing.
+
+**Modified:** `package.json`, `vite.config.js`, `main.jsx`, `Login.jsx`, `FormField.jsx`, `RouteError.jsx`, `useAccessibilitySettings.js`, auth/a11y barrels, this audit.
+
+### 7. Test execution results
+
+```
+Test Files  15 passed (15)
+Tests       43 passed (43)
+```
+
+(`npm test` / Vitest 5.x)
+
+### 8. Build and lint results
+
+| Check | Result |
+|-------|--------|
+| `npm test` | **Pass** (43/43) |
+| `npm run lint` | **Pass** (pre-existing Fast Refresh / a11y ref warnings only) |
+| `npm run build` | **Pass** |
+
+### 9. Known limitations
+
+- Demo guards are **not** production security; tests document client redirect behavior only.  
+- Full AccessibilityMenu / layout chrome / Motion dialogs not exhaustively E2E-tested (cost vs value; settings + apply covered).  
+- No visual/regression or Playwright suite.  
+- No coverage thresholds enforced in CI yet.  
+- Register form still lightly validated (native / demo only).  
+- Contact/Status rely on HTML constraints + portal redirect, not shared validators.
+
+### 10. Remaining reliability risks
+
+- In-memory auth lost on refresh.  
+- No server-side session or CSRF model.  
+- Lazy route chunk failures surface via `RouteError` but offline/CDN failures need hosting monitoring.  
+- A11y menu Escape/focus covered by implementation review + prior phases; automated modal focus matrix incomplete.  
+
+### 11. Recommended next steps
+
+1. Wire `npm test` into CI.  
+2. Optional Playwright smoke for public routes + login redirect matrix.  
+3. Expand Register validation to reuse `validateDemoLogin` patterns.  
+4. Real auth + API layer (future phase) with MSW once endpoints exist.  
+5. Coverage thresholds only for `features/auth` and `routes/guard`.  

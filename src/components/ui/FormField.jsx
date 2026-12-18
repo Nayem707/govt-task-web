@@ -6,7 +6,10 @@ export default function FormField({
   children,
   className = '',
   labelClassName: labelExtra = '',
+  error,
 }) {
+  const errorId = error ? `${id}-error` : undefined
+
   return (
     <div className={className}>
       <label
@@ -16,6 +19,15 @@ export default function FormField({
         {label}
       </label>
       <div className="mt-2">{children}</div>
+      {error ? (
+        <p
+          id={errorId}
+          role="alert"
+          className="text-red-700 mt-2 text-sm"
+        >
+          {error}
+        </p>
+      ) : null}
     </div>
   )
 }

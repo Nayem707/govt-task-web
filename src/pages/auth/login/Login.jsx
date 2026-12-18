@@ -11,7 +11,11 @@ import {
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import { Button, FormField, Input } from "../../../components/ui";
-import { login, resolvePostLoginPath } from "../../../features/auth";
+import {
+  login,
+  resolvePostLoginPath,
+  validateDemoLogin,
+} from "../../../features/auth";
 
 export default function Login() {
   const dispatch = useDispatch();
@@ -20,11 +24,12 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [formError, setFormError] = useState("");
 
-  function signIn(role) {
+  function signIn(role, nextEmail) {
     const user = {
-      name: email.split("@")[0] || "User",
-      email,
+      name: nextEmail.split("@")[0] || "User",
+      email: nextEmail,
       role,
     };
     dispatch(login(user));
@@ -33,7 +38,13 @@ export default function Login() {
 
   function onSubmit(event) {
     event.preventDefault();
-    signIn("user");
+    const result = validateDemoLogin({ email, password });
+    if (!result.ok) {
+      setFormError(result.message);
+      return;
+    }
+    setFormError("");
+    signIn("user", result.email);
   }
 
   return (
@@ -106,11 +117,15 @@ export default function Login() {
                   id="login-email"
                   name="email"
                   type="email"
-                  required
                   autoComplete="email"
                   withLeadingIcon
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  aria-invalid={Boolean(formError) || undefined}
+                  aria-describedby={formError ? "login-form-error" : undefined}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    if (formError) setFormError("");
+                  }}
                 />
               </div>
             </FormField>
@@ -130,11 +145,15 @@ export default function Login() {
                   id="login-password"
                   name="password"
                   type={passwordVisible ? "text" : "password"}
-                  required
                   autoComplete="current-password"
                   withLeadingIcon
                   value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  aria-invalid={Boolean(formError) || undefined}
+                  aria-describedby={formError ? "login-form-error" : undefined}
+                  onChange={(event) => {
+                    setPassword(event.target.value);
+                    if (formError) setFormError("");
+                  }}
                   className="pr-12"
                 />
                 <button
@@ -154,6 +173,16 @@ export default function Login() {
                 </button>
               </div>
             </FormField>
+
+            {formError ? (
+              <p
+                id="login-form-error"
+                role="alert"
+                className="text-red-700 mt-4 text-sm"
+              >
+                {formError}
+              </p>
+            ) : null}
 
             <Button type="submit" className="mt-6 w-full">
               ব্যবহারকারী হিসেবে প্রবেশ করুন

@@ -1,28 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { applyAccessibilitySettings } from './applySettings'
-import {
-  DEFAULT_SETTINGS,
-  FONT_SIZE_STEPS,
-  PROFILES,
-  STORAGE_KEY,
-} from './constants'
-
-function readStoredSettings() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return DEFAULT_SETTINGS
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) }
-  } catch {
-    return DEFAULT_SETTINGS
-  }
-}
+import { DEFAULT_SETTINGS, FONT_SIZE_STEPS, PROFILES } from './constants'
+import { persistSettings, readStoredSettings } from './settingsStorage'
 
 export function useAccessibilitySettings() {
   const [settings, setSettings] = useState(readStoredSettings)
 
   useEffect(() => {
     applyAccessibilitySettings(settings)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+    persistSettings(settings)
   }, [settings])
 
   const fontPercent = useMemo(() => {

@@ -3,18 +3,24 @@ import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
 export default function RouteError() {
   const error = useRouteError()
 
+  if (error && !(error instanceof Response) && !isRouteErrorResponse(error)) {
+    console.error('RouteError:', error)
+  }
+
   const title = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
     : 'কিছু একটা ভুল হয়েছে'
 
+  // Avoid leaking internal Error.message / stack details to users.
   const detail = isRouteErrorResponse(error)
-    ? error.data?.message || 'এই পৃষ্ঠাটি লোড করা যায়নি।'
-    : error instanceof Error
-      ? error.message
-      : 'অপ্রত্যাশিত ত্রুটি।'
+    ? 'এই পৃষ্ঠাটি লোড করা যায়নি।'
+    : 'অপ্রত্যাশিত ত্রুটি। পরে আবার চেষ্টা করুন।'
 
   return (
-    <main className="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center px-6 py-20 text-center">
+    <main
+      role="alert"
+      className="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center px-6 py-20 text-center"
+    >
       <p className="text-brand-700 text-sm font-semibold tracking-wide uppercase">
         Error
       </p>
