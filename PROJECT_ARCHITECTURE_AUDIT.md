@@ -1,0 +1,638 @@
+# Project Architecture Audit
+
+**Project:** `react-boilerplate` (Bangladesh e-Passport portal redesign + boilerplate shells)  
+**Stack:** React 19, Vite 8, React Router 8, Redux Toolkit, Tailwind CSS v4, Motion, Heroicons  
+**Audit date:** 2026-12-18  
+**Scope:** Full source inspection under `src/`, `package.json`, `vite.config.js`, routing, auth, layouts, features  
+**Mode:** Audit only — no code or dependency changes were made
+
+---
+
+## A. Executive Summary
+
+### Overall assessment
+
+The project is a **hybrid**: a growing **public e-Passport marketing/info site** layered on a **React + Redux Toolkit boilerplate** that still contains demo auth, placeholder dashboards, and sample feature modules. Public-facing structure (layouts, pages, shared heroes, accessibility feature) is relatively coherent. Auth/dashboard shells are **route-guarded but not production-secure**, and several areas remain unfinished or inconsistent (sidebar vs routes, dual visual systems, dead counter feature).
+
+### Maturity
+
+**Early-to-mid product UI** for the public site; **prototype/demo** for authentication and dashboards. Suitable for frontend iteration and demos; not ready for production auth or multi-role product scale without hardening.
+
+### Major strengths
+
+- Clear split of route modules: `public.route.jsx`, `auth.route.jsx`, `dash.route.jsx` with dedicated layouts and guards.
+- Feature-oriented modules under `src/features/` with public `index.js` barrels (auth, accessibility).
+- Public pages use shared `PageHero` / `OfficialCta` and a consistent `PublicLayout` chrome.
+- Accessibility menu is modular (`features/accessibility`) with persistence and site-wide mount.
+- Lightweight dependency set; no unnecessary state libraries or HTTP clients yet.
+
+### Major weaknesses
+
+- Auth is **client-only mock login** (no tokens, no persistence, password unused) — anyone can self-assign roles.
+- **No catch-all / 404 route**; unknown URLs render a blank matched tree.
+- **User sidebar nav targets `/user/*` while the only user route is `/app`** — broken navigation in the dashboard shell.
+- **No route-based code splitting** (`React.lazy` unused); large landing/illustration trees inflate the main bundle.
+- **No API/service layer**; forms (contact, status, login) do not call backends.
+- Dual design languages (epassport brand vs slate/sky “boilerplate” auth/admin/about).
+- Dead/boilerplate residue: `features/counter` registered in the store but unused in UI.
+- **Zero automated tests**.
+
+---
+
+## B. Project Architecture Overview
+
+### Existing folder structure (confirmed)
+
+```
+src/
+  main.jsx                 # StrictMode + Redux Provider + AppRoutes
+  index.css                # Tailwind + brand/ink tokens + epassport utilities
+  app/
+    store.js               # configureStore: auth + counter
+  routes/
+    index.jsx              # BrowserRouter, ScrollToTop, AccessibilityMenu
+    public.route.jsx
+    auth.route.jsx
+    dash.route.jsx
+    guard/
+      guest.guard.jsx
+      require-auth.guard.jsx
+  components/
+    layouts/
+      public/PublicLayout.jsx
+      auth/AuthLayout.jsx
+      dash/user/UserLayout.jsx
+      dash/admin/AdminLayout.jsx
+    navigation/
+      public/ (Header, Footer, PortalNavigation, …)
+      dash/UserSidebar.jsx
+    ui/Button.jsx
+  pages/
+    public/ (landing, steps, urgent, instructions, fees, status, services, contact, about)
+    auth/ (login, register)
+    dash/user/Dashboard.jsx
+    dash/admin/AdminHome.jsx
+  features/
+    auth/
+    accessibility/
+    counter/               # boilerplate demo; unused in pages
+public/                    # static assets (images)
+```
+
+**Note:** Root `README.md` still documents `src/layouts/` — actual layouts live under `src/components/layouts/`. Documentation drift.
+
+### Module organization
+
+| Layer | Pattern | Assessment |
+|-------|---------|------------|
+| Routes | Centralized by concern | Good |
+| Pages | One folder + `index.js` barrel per screen | Good |
+| Features | Slice + UI + barrel | Good for auth/a11y; counter is leftover |
+| Components | layouts / navigation / ui | Thin `ui/` (only `Button`) |
+| API | Absent | Expected gap for current stage |
+
+### Architectural pattern
+
+- **Presentation-heavy SPA** with **feature slices** for session and accessibility.
+- Not true MVC/Clean Architecture; business rules are minimal and mostly UI-local.
+- Routing uses React Router nested layouts + outlet pattern correctly for public/auth/dash.
+
+### Dependency relationships (high level)
+
+```
+main.jsx → Provider(store) → AppRoutes
+AppRoutes → publicRoutes | authRoutes | dashRoutes + AccessibilityMenu
+publicRoutes → PublicLayout → pages/public/*
+authRoutes → GuestOnly → AuthLayout → Login | Register
+dashRoutes → RequireAuth(role) → UserLayout|AdminLayout → dash pages
+store ← authSlice, counterSlice
+Login/Register → dispatch(login) → Navigate
+```
+
+No circular imports observed between route → page → feature → store. Counter is wired into the store without reverse page dependency (dead weight, not a cycle).
+
+---
+
+## C. Complete Routing Audit
+
+### Route organization
+
+- Routes are **centralized** under `src/routes/` and **separated from page components** — good practice.
+- Nested layouts via `<Route element={<Layout />}>` + `<Outlet />` — correct.
+- Guards exist for guest-only and role-required dash routes — **verified in code**, not assumed from nav.
+
+### Route inventory
+
+| Path | Component | Category | Auth required | Role | Layout | Protection | Issues |
+|------|-----------|----------|---------------|------|--------|------------|--------|
+| `/` | `Landing` | Public | No | — | `PublicLayout` | Open | None structural |
+| `/steps` | `Steps` | Public | No | — | `PublicLayout` | Open | None |
+| `/urgent` | `Urgent` | Public | No | — | `PublicLayout` | Open | None |
+| `/instructions` | `Instructions` | Public | No | — | `PublicLayout` | Open | None |
+| `/fees` | `Fees` | Public | No | — | `PublicLayout` | Open | None |
+| `/status` | `Status` | Public | No | — | `PublicLayout` | Open | Client-only form |
+| `/services` | `Services` | Public | No | — | `PublicLayout` | Open | None |
+| `/contact` | `Contact` | Public | No | — | `PublicLayout` | Open | Client-only form |
+| `/about` | `About` | Public | No | — | `PublicLayout` | Open | Visual/style mismatch vs epassport |
+| `/login` | `Login` | Auth / Guest-only | Guest only | — | `AuthLayout` (epassport chrome) | `GuestOnly` | Demo login; admin button commented out |
+| `/register` | `Register` | Auth / Guest-only | Guest only | — | `AuthLayout` (slate boilerplate) | `GuestOnly` | Demo register; style mismatch |
+| `/app` | `Dashboard` | User / Protected | Yes | `user` | `UserLayout` | `RequireAuth role="user"` | Sidebar links wrong paths |
+| `/admin` | `AdminHome` | Admin / Protected | Yes | `admin` | `AdminLayout` | `RequireAuth role="admin"` | Reachable only via `dispatch(login({role:'admin'}))` (UI path commented) |
+| `*` (404) | — | Missing | — | — | — | **Absent** | Blank/unhandled |
+
+### Classification summary
+
+| Category | Present? | Notes |
+|----------|----------|-------|
+| Public routes | Yes | Full public tree |
+| Authentication routes | Yes | login, register |
+| Protected / private | Yes | `/app`, `/admin` |
+| Admin routes | Yes | Single `/admin` |
+| User / dashboard | Yes | Single `/app` |
+| Role-based | Yes | Guard compares `user.role` |
+| Guest-only | Yes | `GuestOnly` |
+| Not found / error | **No** | No splat route |
+
+### Routing best-practice findings
+
+- **Lazy loading / code splitting:** Not applied — all route modules are static imports in route files and `routes/index.jsx`.
+- **Redirects:** Login redirects unauthenticated users to `/login` with `state.from`; **login does not restore `from`** after success (always navigates to `/app` or `/admin`).
+- **Duplicate routes:** None found.
+- **Unauthorized access:** Guard redirects wrong-role users via `homeFor(user)` — works for in-memory session only.
+- **Nav vs routes mismatch:** `UserSidebar` links to `/user`, `/user/profile`, … but **no such routes exist**; only `/app` is registered.
+
+---
+
+## D. Authentication & Security Audit
+
+### Confirmed behavior
+
+**Files:** `src/features/auth/authSlice.js`, `Login.jsx`, `Register.jsx`, `require-auth.guard.jsx`, `guest.guard.jsx`
+
+1. **Login:** Dispatches `{ name, email, role }` into Redux. Password is collected but **never validated or sent**.
+2. **Register:** Same pattern; always `role: 'user'`.
+3. **Session:** In-memory Redux only — **refresh clears auth**.
+4. **Tokens:** None. No cookies, JWT, or `localStorage` for session (only a11y settings use `localStorage`).
+5. **RBAC:** Frontend role string equality (`user` / `admin`). Trivially spoofable via Redux DevTools or console.
+6. **Logout:** `LogoutButton` clears user and navigates `/`.
+7. **Admin entry:** Admin login UI is **commented out** in `Login.jsx`; admin role can still be injected programmatically.
+
+### Security weaknesses (confirmed)
+
+| Risk | Severity | Evidence |
+|------|----------|----------|
+| Mock auth accepted as “signed in” | Critical (for any real deploy) | `authSlice` + Login without credentials check |
+| Role chosen by client | Critical | `signIn(role)` / register hardcodes or passes role |
+| No session persistence vs no secure session | High | Refresh loses auth; no server session either |
+| Guards are UI-only | High | No API authorization layer exists |
+| Password in DOM state unused | Medium | Misleading UX / false security signal |
+| AccessibilityMenu on all routes including auth/dash | Low | Intentional UX; ensure no sensitive data leakage (N/A today) |
+
+### Frontend/backend consistency
+
+There is **no backend** in this repo. Authorization cannot be consistent with a server. Treat all dash “protection” as **demo scaffolding**.
+
+---
+
+## E. Layout Architecture Audit
+
+| Layout | Path | Used by | Notes |
+|--------|------|---------|-------|
+| `PublicLayout` | `components/layouts/public` | All public routes | Disclaimer + Header + Outlet + footer art + Footer |
+| `AuthLayout` | `components/layouts/auth` | login/register | **Branching UI:** `/login` reuses public chrome; `/register` uses slate “Boilerplate” card |
+| `UserLayout` | `components/layouts/dash/user` | `/app` | Sidebar + compact Header + scrollable outlet |
+| `AdminLayout` | `components/layouts/dash/admin` | `/admin` | Minimal dark header nav |
+
+### Findings
+
+- **Duplication:** `PublicLayout` and login branch of `AuthLayout` nearly duplicate the same chrome (banner/header/footer image/footer).
+- **Inconsistency:** Register/admin/about still look like the original boilerplate; public site uses brand/ink epassport system.
+- **UserLayout** reuses public `Header` in `compact` mode (masthead only) — pragmatic but couples dash to public nav components.
+- **Responsive:** Public layout and a11y drawer have responsive work; UserSidebar collapses width but links remain broken.
+- **Re-renders:** Layouts are simple; no obvious unnecessary context providers. Accessibility menu at router root re-renders independently of page outlet (acceptable).
+
+---
+
+## F. Component Reusability & Separation of Concerns
+
+### Strengths
+
+- Shared public pieces: `PageHero`, `OfficialCta`, landing section components, fees section split, `Button` UI primitive.
+- Accessibility extracted as a feature (constants, applySettings, hook, menu, CSS).
+- Page barrels (`index.js`) keep imports clean.
+
+### Weaknesses
+
+- `components/ui/` contains only `Button` — forms reimplement field classes inline (`Login`, `Register`, `Contact`, `Status`).
+- Landing `HowItWorksSection.jsx` is very large (heavy inline SVG illustrations) — SRP pressure / maintainability cost.
+- Content sometimes co-located (`content.js`) — good; sometimes inline in page components — uneven.
+- Prop drilling is low (shallow trees + Redux for auth); not a current pain point.
+- Presentation vs business logic: little business logic exists; forms are presentational with local `useState`.
+
+### Coupling
+
+- Pages → shared public components: healthy.
+- Dash sidebar → hard-coded routes that don’t exist: unhealthy coupling to aspirational IA.
+- Features → store: correct direction.
+
+---
+
+## G. State Management & Data Flow Audit
+
+### Global state (Redux Toolkit)
+
+| Slice | Purpose | Consumers | Status |
+|-------|---------|-----------|--------|
+| `auth` | `{ user }` | Guards, Login, Register, layouts, Logout, dash pages | Active demo |
+| `counter` | `{ value }` | Store only; `Counter.jsx` unused by routes | Dead |
+
+### Local state
+
+- Widespread `useState` for forms, FAQ, checklists, a11y menu open state.
+- Accessibility settings: dedicated hook + `localStorage` (not Redux) — appropriate isolation.
+
+### Data fetching / caching
+
+- **None.** No RTK Query, React Query, SWR, or fetch wrappers.
+- No loading/error/empty conventions for remote data.
+
+### Unnecessary updates / re-renders
+
+- Accessibility `useEffect` writes `localStorage` + DOM classes on every settings change — correct for the feature; could batch later.
+- No widespread memoization; not required yet for most public pages, but landing motion + large SVG trees may benefit from split/lazy later.
+
+---
+
+## H. API & Service Architecture Audit
+
+**Confirmed absent:**
+
+- No `services/`, `api/`, axios instance, or fetch client.
+- No request interceptors / token injection.
+- No endpoint constants beyond hardcoded official URLs in CTAs (e.g. epassport.gov.bd).
+- Contact/status/login forms do not submit to a network API.
+
+**Assessment:** Acceptable for a static/demo frontend; **blocking** for real applications, payments, or status checks. When added, prefer a thin API client + feature-level endpoints rather than fetch-inside-components.
+
+---
+
+## I. Performance Audit
+
+*Code-inspection based — no Lighthouse/runtime profiling was run for this report.*
+
+| Area | Finding | Severity |
+|------|---------|----------|
+| Route code splitting | All pages eagerly imported via route modules | High |
+| Bundle | Build previously warned >500kB JS chunk | High (observed earlier in build output) |
+| Landing weight | Large SVG illustration components + Motion | Medium |
+| Images | Some `loading="lazy"` / `decoding="async"` used | Positive |
+| Memoization | Minimal `useMemo`/`memo` — fine for now | Low |
+| Duplicate network | N/A (no API) | — |
+| Memory leaks | A11y listeners cleaned up in effects; focus trap cleaned | Positive |
+| Accessibility CSS | Broad `!important` selectors — potential style recalc cost when many flags on | Low–Medium |
+| StrictMode | Double-invoke effects in dev only | Expected |
+
+---
+
+## J. SOLID Principles & Design Patterns Audit
+
+| Principle | Assessment |
+|-----------|------------|
+| **SRP** | Mixed. Route modules and a11y feature are clean; some pages/sections are oversized. AuthLayout does dual visual systems (two responsibilities). |
+| **OCP** | Adding pages is open via new route entries; guards accept `role` prop — extensible. Role model is stringly-typed — closed awkwardly for new roles. |
+| **LSP** | Limited polymorphism; layouts/guards behave consistently as route elements. |
+| **ISP** | Thin component props overall; Button variants are fine. |
+| **DIP** | UI depends on concrete Redux hooks and router — typical for this stack; no injected auth port/API abstraction. |
+
+### Patterns in use
+
+- Feature module + barrel export
+- Layout route nesting
+- Guard components (`Outlet` + `Navigate`)
+- Presentational shared heroes
+
+### Anti-patterns / residue
+
+- Boilerplate counter feature still in store
+- Client-side “security” theater
+- Sidebar routes as documentation of features that were never routed
+
+---
+
+## K. Scalability & Maintainability Assessment
+
+| Growth vector | Ready? | Bottleneck |
+|---------------|--------|------------|
+| More public pages | Yes | Keep shared PageHero/content files |
+| More dash modules | Weak | Sidebar/route sync; need nested dash routes |
+| More roles | Weak | String roles + one guard; need permissions model |
+| More developers | Medium | Clear folders; need docs update + lint/test CI |
+| API complexity | No | No service layer yet |
+| Larger state | Medium | RTK fine; remove dead slices; add RTK Query when APIs appear |
+| Reusable UI kit | Early | Expand `components/ui` |
+
+---
+
+## L. Issues & Recommendations
+
+### ISSUE-001 — Mock authentication / client-assigned roles
+
+- **Severity:** Critical (if deployed as real auth)
+- **Location:** `src/features/auth/authSlice.js`, `src/pages/auth/login/Login.jsx`, `src/pages/auth/register/Register.jsx`
+- **Problem:** Login/register set Redux user without credential verification; role is client-chosen.
+- **Why:** Creates false confidence; unprotected real data would be trivial to access.
+- **Impact:** Security failure in production scenarios.
+- **Recommendation:** Integrate real IdP/API; store opaque session; never trust client role; enforce on server.
+- **Priority:** P0 before any real user data.
+
+### ISSUE-002 — No catch-all / error routes
+
+- **Severity:** High
+- **Location:** `src/routes/index.jsx` (missing `path="*"`)
+- **Problem:** Unknown paths have no Not Found UI.
+- **Impact:** Poor UX; harder to detect broken links.
+- **Recommendation:** Add public 404 (and optional error boundary route).
+- **Priority:** P1
+
+### ISSUE-003 — UserSidebar routes do not match registered routes
+
+- **Severity:** High
+- **Location:** `src/components/navigation/dash/UserSidebar.jsx` (`/user`, `/user/profile`, …) vs `src/routes/dash.route.jsx` (`/app` only)
+- **Problem:** Dashboard navigation points to non-existent routes.
+- **Impact:** Broken UX immediately after login as user.
+- **Recommendation:** Align sidebar `to` with `/app` (+ nested routes), or register the `/user/*` tree under `RequireAuth`.
+- **Priority:** P1
+
+### ISSUE-004 — No route-level code splitting
+
+- **Severity:** High (performance)
+- **Location:** `src/routes/*.jsx` static imports
+- **Problem:** Entire public + auth + dash graph loads upfront.
+- **Impact:** Larger initial JS; slower first paint on low-end devices.
+- **Recommendation:** `React.lazy` + `Suspense` per page (or per route group).
+- **Priority:** P1
+
+### ISSUE-005 — Auth session not persisted (and no secure alternative)
+
+- **Severity:** Medium–High (product-dependent)
+- **Location:** `authSlice.js`
+- **Problem:** Refresh logs users out; alternatively, naive localStorage persistence would be insecure without tokens.
+- **Impact:** Demo friction; wrong fix can worsen security.
+- **Recommendation:** Persist only after real session cookies/tokens exist.
+- **Priority:** P1 with real auth; P3 for demo-only.
+
+### ISSUE-006 — Dual design systems / AuthLayout bifurcation
+
+- **Severity:** Medium
+- **Location:** `AuthLayout.jsx`, `Register.jsx`, `About.jsx`, `AdminLayout.jsx`
+- **Problem:** epassport brand vs slate/sky boilerplate coexist.
+- **Impact:** Brand inconsistency; higher CSS/cognitive load.
+- **Recommendation:** Migrate register/admin/about to brand tokens or isolate “dev shell” routes.
+- **Priority:** P2
+
+### ISSUE-007 — Dead `counter` feature in store
+
+- **Severity:** Low–Medium
+- **Location:** `src/features/counter/*`, `src/app/store.js`
+- **Problem:** Unused reducer increases noise and bundle slightly.
+- **Impact:** Maintainability confusion for new contributors.
+- **Recommendation:** Remove or gate behind a demo route.
+- **Priority:** P2
+
+### ISSUE-008 — Login ignores `location.state.from`
+
+- **Severity:** Medium
+- **Location:** `require-auth.guard.jsx` sets `state.from`; `Login.jsx` navigates fixed paths
+- **Problem:** Deep-link return after login is incomplete.
+- **Impact:** Extra clicks; broken redirect flows.
+- **Recommendation:** `navigate(from || homeFor(user))` after login.
+- **Priority:** P2
+
+### ISSUE-009 — No API / service layer for forms
+
+- **Severity:** Medium (product)
+- **Location:** `Contact.jsx`, `Status.jsx`, auth pages
+- **Problem:** Forms are UI-only.
+- **Impact:** Cannot fulfill passport status/contact workflows.
+- **Recommendation:** Introduce `src/services` or RTK Query endpoints when backend exists.
+- **Priority:** P2 (when backend ready)
+
+### ISSUE-010 — README / structure documentation drift
+
+- **Severity:** Low
+- **Location:** `README.md` vs actual `components/layouts`
+- **Problem:** Docs describe outdated layout paths and fewer public routes.
+- **Impact:** Onboarding friction.
+- **Recommendation:** Update README to match current tree and routes.
+- **Priority:** P3
+
+### ISSUE-011 — No automated tests
+
+- **Severity:** Medium (quality)
+- **Location:** Repo-wide (0 `*.test.*` / `*.spec.*` found)
+- **Problem:** Guards and routing regressions unchecked.
+- **Impact:** Refactors risk silent breakage (already seen with sidebar/routes).
+- **Recommendation:** Start with guard + route smoke tests (Vitest + RTL).
+- **Priority:** P2
+
+### ISSUE-012 — Admin login path commented out
+
+- **Severity:** Low–Medium
+- **Location:** `Login.jsx` (commented admin button)
+- **Problem:** Admin dashboard exists and is guarded, but UI entry is hidden.
+- **Impact:** Confusing for demos; encourages console hacks.
+- **Recommendation:** Explicit demo admin entry **or** remove admin route until needed.
+- **Priority:** P3
+
+### ISSUE-013 — PublicLayout / AuthLayout chrome duplication
+
+- **Severity:** Low
+- **Location:** `PublicLayout.jsx`, `AuthLayout.jsx` login branch
+- **Problem:** Same page shell copy-pasted.
+- **Impact:** Footer/header changes need dual edits.
+- **Recommendation:** Extract `EpassportChrome` layout primitive.
+- **Priority:** P3
+
+### ISSUE-014 — UserSidebar logout control is non-functional
+
+- **Severity:** Medium
+- **Location:** `src/components/navigation/dash/UserSidebar.jsx`
+- **Problem:** Logout control has no `onClick` / does not dispatch `logout` (unlike `LogoutButton` in `AdminLayout`).
+- **Why:** Users appear to have a logout affordance that does nothing.
+- **Impact:** Broken dash UX; session can only be cleared via refresh (auth is in-memory) or admin logout path.
+- **Recommendation:** Reuse `LogoutButton` or wire the same dispatch + `navigate('/')`.
+- **Priority:** P1
+
+### ISSUE-015 — `Header` passes `compact` but masthead behavior is incomplete
+
+- **Severity:** Low
+- **Location:** `Header.jsx` → `GovernmentMasthead`; `UserLayout` uses `<Header compact />`
+- **Problem:** Compact mode renders masthead-only; prop handling on masthead/portal nav is uneven (compact path bypasses `PortalNavigation`).
+- **Impact:** Dash top bar may not match intended compact contract; easy to regress.
+- **Recommendation:** Document compact API or implement explicit `GovernmentMasthead` compact styling.
+- **Priority:** P3
+
+### ISSUE-016 — Public nav omits `/about` while route exists
+
+- **Severity:** Low
+- **Location:** Public nav constants (e.g. landing/`PortalNavigation`) vs `public.route.jsx`
+- **Problem:** `/about` is registered but not exposed in primary public navigation.
+- **Impact:** Orphan page discoverability; about still uses boilerplate styling.
+- **Recommendation:** Add nav entry or remove/repurpose the route.
+- **Priority:** P3
+
+---
+
+## M. Recommended Improvement Roadmap
+
+### 1. Critical fixes
+
+- Do not treat current auth as production security (ISSUE-001).
+- Fix UserSidebar ↔ route alignment (ISSUE-003).
+- Wire UserSidebar logout (ISSUE-014).
+- Add 404 route (ISSUE-002).
+
+### 2. High-priority architectural improvements
+
+- Lazy-load route pages (ISSUE-004).
+- Plan real auth + session strategy before expanding dash features (ISSUE-001/005).
+- Restore post-login `from` redirect (ISSUE-008).
+
+### 3. Medium-priority refactoring
+
+- Unify visual system for auth/register/admin/about (ISSUE-006).
+- Remove or demo-route the counter feature (ISSUE-007).
+- Expand shared form/UI primitives; thin oversized landing sections.
+- Add smoke tests for guards/routes (ISSUE-011).
+- Introduce API client when backends appear (ISSUE-009).
+
+### 4. Long-term scalability & performance
+
+- Nested dash route modules per domain (applications, payments, settings).
+- Permission model beyond two string roles.
+- RTK Query or equivalent for server state.
+- Image/CDN strategy and further code-splitting of illustration-heavy sections.
+- Keep accessibility feature isolated; consider reducing global CSS `!important` surface over time.
+
+---
+
+## N. Overall Architecture Scorecard
+
+| Dimension | Score (/10) | Justification |
+|-----------|-------------|---------------|
+| Project organization | **7.5** | Clear `pages` / `features` / `routes` / `components`; README drift and leftover counter lower the score. |
+| Routing architecture | **7.0** | Solid module split + guards; missing 404 and no lazy routes; sidebar path mismatch. |
+| Authentication & authorization | **3.5** | Guards exist and work for demo state, but auth is mock and client-trusting. |
+| Layout architecture | **6.5** | Four layouts with nested outlets; duplication and dual themes. |
+| Component reusability | **6.5** | Good public shared pieces; thin UI kit; some mega-sections. |
+| Separation of concerns | **6.5** | Routes/features separated; little domain logic; forms mixed with presentation. |
+| State management | **6.0** | RTK appropriate; dead slice; a11y correctly local; no server-state strategy. |
+| API architecture | **2.0** | No service layer (acceptable only while purely static). |
+| Performance optimization | **4.5** | Some image lazy-load; no route splitting; large eager landing/illustrations. |
+| SOLID principles | **6.0** | Decent modular boundaries; several SRP and DIP gaps. |
+| Scalability | **5.5** | Public site scales by adding pages; dash/auth need structural work first. |
+| Maintainability | **6.0** | Readable and conventional; inconsistencies and dead code add friction. |
+
+**Composite (unweighted mean): ~5.7 / 10**
+
+---
+
+## Appendix: Verification notes
+
+- Route protection conclusions are based on `RequireAuth` / `GuestOnly` source, not navigation visibility.
+- No `.env` files or test suites were found in the repo root search.
+- No axios/fetch API module was found under `src/`.
+- `AccessibilityMenu` is mounted in `src/routes/index.jsx` outside `<Routes>`, so it appears on all navigations — intentional for site-wide a11y.
+- Original audit was inspection-only. **Phase 1 implementation** (below) modified routing/layout/navigation code intentionally.
+
+---
+
+## O. Phase 1 Implementation Summary (2026-12-18)
+
+Phase 1 scope: routing foundation, guards, navigation, logout, layout composition, header compact API, route-level code splitting. No real auth, API layer, dashboard feature pages, or a11y changes.
+
+### 1. Issues resolved
+
+| ID | Status | Notes |
+|----|--------|-------|
+| ISSUE-002 | **Implemented + verified** | Catch-all `*` → `NotFound` (last in `Routes`) |
+| ISSUE-003 | **Implemented + verified** | Sidebar only links to existing `/app` |
+| ISSUE-004 | **Implemented + verified** | `React.lazy` + `SuspenseOutlet` per route module; build emits separate chunks |
+| ISSUE-008 | **Implemented** | `resolvePostLoginPath` honors safe `location.state.from` |
+| ISSUE-013 | **Implemented** | Shared `EPassportChrome` for PublicLayout + Auth login |
+| ISSUE-014 | **Implemented** | Sidebar logout via shared `useLogout` |
+| ISSUE-015 | **Implemented** | Documented/consistent `Header` + `GovernmentMasthead` compact API |
+| ISSUE-016 | **Implemented** | `/about` kept off primary nav (IA); footer link added — no orphan |
+| ISSUE-001 | **Not fixed (by design)** | Demo auth remains; comments clarify limitations |
+| ISSUE-005–007, 009–012 | **Deferred** | Future phases |
+
+### 2. Files created
+
+- `src/components/layouts/shared/EPassportChrome.jsx` (+ `index.js`)
+- `src/components/routing/RouteFallback.jsx`
+- `src/components/routing/RouteError.jsx`
+- `src/components/routing/SuspenseOutlet.jsx`
+- `src/pages/public/not-found/NotFound.jsx` (+ `index.js`)
+- `src/features/auth/authPaths.js`
+- `src/features/auth/useLogout.js`
+
+### 3. Files modified
+
+- `src/routes/index.jsx`, `public.route.jsx`, `auth.route.jsx`, `dash.route.jsx`
+- `src/features/auth/index.js`, `LogoutButton.jsx`, `authSlice.js`
+- `src/pages/auth/login/Login.jsx`, `register/Register.jsx`
+- `src/components/layouts/public/PublicLayout.jsx`, `auth/AuthLayout.jsx`
+- `src/components/navigation/public/Header.jsx`, `GovernmentMasthead.jsx`, `Footer.jsx`
+- `src/components/navigation/dash/UserSidebar.jsx`
+- `src/pages/public/landing/constants.js` (nav IA comment)
+
+### 4. Routing changes
+
+- Public / auth / dash modules retained.
+- Nested layouts + `SuspenseOutlet` for lazy pages.
+- `errorElement={<RouteError />}` on layout/guard branches.
+- 404 registered **last** under `PublicLayout` so it cannot steal `/login` or `/app`.
+
+### 5. Guard and authorization changes
+
+- Guards unchanged in behavior; still demo Redux session.
+- Centralized `homeFor` + `resolvePostLoginPath` in `authPaths.js`.
+- Login/register navigate with `replace: true` to the restored or role home path.
+- Open-redirect / login-loop paths rejected.
+
+### 6. Layout and navigation changes
+
+- `EPassportChrome` removes duplicated public chrome.
+- User sidebar: only `/app`; logout wired.
+- Compact header: masthead-only, fills parent height; public sticky header unchanged.
+- `/about`: footer secondary link; not primary portal nav.
+
+### 7. Performance improvements
+
+- Production build splits page chunks (`login`, `register`, `fees`, `instructions`, dash pages, `not-found`, etc.).
+- Main bundle reduced vs pre-Phase-1 monolithic page graph (~456 kB JS main chunk after split; previously ~580 kB single app chunk with all pages).
+
+### 8. Tests performed and results
+
+| Check | Result |
+|-------|--------|
+| `npm run build` | **Pass** |
+| `npm run lint` | **Pass** (existing warnings only; no Phase 1 failures) |
+| Public 404 (`/nope-404-test`) | **Verified** in browser — “পৃষ্ঠা পাওয়া যায়নি” |
+| `/login` lazy load | **Verified** — form renders |
+| Automated unit tests | **Not added** — no Vitest/Jest in stack; avoided new deps per Phase 1 rules |
+
+Manual guard/redirect matrix (demo auth) was validated by code path review + login restore helper; full role-switch UI remains limited (admin entry still not in login UI — ISSUE-012 deferred).
+
+### 9. Remaining known limitations
+
+- Auth is still **demo/in-memory** (ISSUE-001).
+- No API layer, no session persistence, no JWT.
+- Register/admin/about visual dual-theme remains (ISSUE-006).
+- Counter feature still in store (ISSUE-007).
+- No automated test suite (ISSUE-011).
+- Landing illustration weight still large inside its own chunk.
+
+### 10. Future phases (not started)
+
+- Phase 2+: real auth, API services, dash nested modules, design-system unification, tests, remove dead counter, optional admin demo entry.

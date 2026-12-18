@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const socials = [
   {
     label: "Facebook",
@@ -117,6 +119,14 @@ export default function Footer() {
               </p>
               <p className="text-ink-300 mt-0.5">
                 © বাংলাদেশ ই-পাসপোর্ট অনলাইন নিবন্ধন পোর্টাল, সংস্করণ ৫.১০.০
+              </p>
+              <p className="text-ink-400 mt-1">
+                <Link
+                  to="/about"
+                  className="hover:text-ink-100 underline-offset-2 hover:underline"
+                >
+                  এই প্রকল্প সম্পর্কে
+                </Link>
               </p>
             </div>
           </div>

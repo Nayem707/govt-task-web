@@ -1,25 +1,14 @@
 import { Link, Outlet, useLocation } from 'react-router'
-import { DisclaimerBanner, Footer, Header } from '../../navigation'
+import { EPassportChrome } from '../shared'
 
 export default function AuthLayout() {
   const { pathname } = useLocation()
 
   if (pathname === '/login') {
     return (
-      <div className="epassport-page text-ink-900 min-h-svh bg-white font-sans antialiased">
-        <DisclaimerBanner />
-        <Header />
+      <EPassportChrome>
         <Outlet />
-        <img
-          src="/images/footer_top_bg.png"
-          alt=""
-          aria-hidden="true"
-          className="block h-auto w-full"
-          loading="lazy"
-          decoding="async"
-        />
-        <Footer />
-      </div>
+      </EPassportChrome>
     )
   }
 

@@ -1,5 +1,6 @@
 export const OFFICIAL = "https://www.epassport.gov.bd/landing";
 
+/** Primary public IA — `/about` stays secondary (footer) as project meta, not portal service nav. */
 export const nav = [
   { to: "/", label: "হোম" },
   { to: "/services", label: "সেবাসমূহ" },

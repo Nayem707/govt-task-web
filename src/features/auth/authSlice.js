@@ -1,5 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit'
 
+/**
+ * Demo/local session only — in-memory Redux user with a client-chosen role.
+ * Not production authentication (no tokens, persistence, or credential checks).
+ */
 const authSlice = createSlice({
   name: 'auth',
   initialState: { user: null },

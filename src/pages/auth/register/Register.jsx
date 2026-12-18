@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { Link, useNavigate } from 'react-router'
-import { login } from '../../../features/auth'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { login, resolvePostLoginPath } from '../../../features/auth'
 
 const fieldClass =
   'mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100'
@@ -9,14 +9,16 @@ const fieldClass =
 export default function Register() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const location = useLocation()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
   function onSubmit(event) {
     event.preventDefault()
-    dispatch(login({ name, email, role: 'user' }))
-    navigate('/app')
+    const user = { name, email, role: 'user' }
+    dispatch(login(user))
+    navigate(resolvePostLoginPath(user, location.state?.from), { replace: true })
   }
 
   return (

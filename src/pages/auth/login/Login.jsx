@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import {
   ArrowRightIcon,
-  BuildingOffice2Icon,
   EnvelopeIcon,
   EyeIcon,
   EyeSlashIcon,
@@ -12,7 +11,7 @@ import {
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import Button from "../../../components/ui/Button.jsx";
-import { login } from "../../../features/auth";
+import { login, resolvePostLoginPath } from "../../../features/auth";
 
 const fieldClass =
   "block w-full rounded-xl border border-ink-300 bg-white py-3 pr-4 pl-10 text-ink-900 shadow-sm outline-none transition placeholder:text-ink-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-100";
@@ -20,23 +19,24 @@ const fieldClass =
 export default function Login() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
 
   function signIn(role) {
-    dispatch(login({ name: email.split("@")[0] || "User", email, role }));
-    navigate(role === "admin" ? "/admin" : "/app");
+    const user = {
+      name: email.split("@")[0] || "User",
+      email,
+      role,
+    };
+    dispatch(login(user));
+    navigate(resolvePostLoginPath(user, location.state?.from), { replace: true });
   }
 
   function onSubmit(event) {
     event.preventDefault();
     signIn("user");
-  }
-
-  function onAdminSignIn(event) {
-    if (!event.currentTarget.form.reportValidity()) return;
-    signIn("admin");
   }
 
   return (
@@ -162,16 +162,6 @@ export default function Login() {
               ব্যবহারকারী হিসেবে প্রবেশ করুন
               <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
             </Button>
-            {/* <Button
-              type="button"
-              variant="outline"
-              size="compact"
-              className="mt-3 w-full"
-              onClick={onAdminSignIn}
-            >
-              <BuildingOffice2Icon className="h-4 w-4" aria-hidden="true" />
-              প্রশাসক হিসেবে প্রবেশ করুন
-            </Button> */}
 
             <p className="text-ink-500 mt-6 text-center text-sm">
               নতুন অ্যাকাউন্ট প্রয়োজন?{" "}

@@ -1,34 +1,21 @@
-import { NavLink } from "react-router";
+import { NavLink } from 'react-router'
 import {
-  ArrowLeftOnRectangleIcon,
-  BanknotesIcon,
-  ClipboardDocumentListIcon,
-  Cog6ToothIcon,
+  ArrowRightStartOnRectangleIcon,
   HomeIcon,
-  IdentificationIcon,
-  ShieldCheckIcon,
-  UserCircleIcon,
-} from "@heroicons/react/24/outline";
+} from '@heroicons/react/24/outline'
+import { useLogout } from '../../../features/auth'
 
+/**
+ * Only registered user routes appear here.
+ * Future modules: add entries when nested routes under `/app` exist.
+ */
 const sidebarNav = [
-  { to: "/user", label: "ড্যাশবোর্ড", icon: HomeIcon, end: true },
-  { to: "/user/profile", label: "প্রোফাইল", icon: UserCircleIcon },
-  {
-    to: "/user/applications",
-    label: "আবেদনসমূহ",
-    icon: ClipboardDocumentListIcon,
-  },
-  {
-    to: "/user/passport",
-    label: "পাসপোর্ট তথ্য",
-    icon: IdentificationIcon,
-  },
-  { to: "/user/payments", label: "পেমেন্ট", icon: BanknotesIcon },
-  { to: "/user/security", label: "নিরাপত্তা", icon: ShieldCheckIcon },
-  { to: "/user/settings", label: "সেটিংস", icon: Cog6ToothIcon },
-];
+  { to: '/app', label: 'ড্যাশবোর্ড', icon: HomeIcon, end: true },
+]
 
 export default function UserSidebar() {
+  const onLogout = useLogout()
+
   return (
     <aside className="fixed inset-y-0 left-0 z-40 flex h-svh w-16 shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white sm:w-20 lg:w-[280px]">
       <div className="hidden shrink-0 border-b border-slate-100 px-5 py-5 lg:block">
@@ -54,8 +41,8 @@ export default function UserSidebar() {
             className={({ isActive }) =>
               `flex items-center justify-center gap-3 rounded-lg px-2 py-2.5 text-sm font-medium transition-colors lg:justify-start lg:px-3 ${
                 isActive
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? 'bg-brand-50 text-brand-700'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`
             }
           >
@@ -70,12 +57,16 @@ export default function UserSidebar() {
           type="button"
           aria-label="লগ আউট"
           title="লগ আউট"
-          className="flex w-full items-center justify-center gap-3 rounded-lg px-2 py-2.5 text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-red-600 lg:justify-start lg:px-3"
+          onClick={onLogout}
+          className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg px-2 py-2.5 text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-red-600 lg:justify-start lg:px-3"
         >
-          <ArrowLeftOnRectangleIcon className="h-5 w-5 shrink-0" />
+          <ArrowRightStartOnRectangleIcon
+            className="h-5 w-5 shrink-0"
+            aria-hidden="true"
+          />
           <span className="hidden lg:inline">লগ আউট</span>
         </button>
       </div>
     </aside>
-  );
+  )
 }
