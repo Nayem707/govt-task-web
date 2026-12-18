@@ -63,7 +63,7 @@ export default function DocumentsNoticesSection() {
   } = useChecklist(documents);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-t from-amber-50 via-amber-50/10 to-white">
+    <section className="relative overflow-hidden bg-gradient-to-t from-amber-50/30 via-amber-50/10 to-white">
       {/* Subtle decorative glows */}
       <div
         aria-hidden="true"
@@ -113,7 +113,7 @@ export default function DocumentsNoticesSection() {
           <FadeIn delay={0.08}>
             <div
               id="documents"
-              className="group relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white bg-sky-50/40 p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
+              className="group bg-brand-50/40 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
