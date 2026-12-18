@@ -5,6 +5,8 @@ import {
   Bars3BottomLeftIcon,
   BoltSlashIcon,
   BookOpenIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   CursorArrowRaysIcon,
   DocumentTextIcon,
   EyeIcon,
@@ -73,21 +75,25 @@ function ToggleCard({ label, pressed, onClick, icon: Icon }) {
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className="group flex cursor-pointer flex-col items-center gap-2 text-center"
+      className="group flex min-w-0 cursor-pointer flex-col items-center gap-1.5 text-center sm:gap-2"
     >
       <span
-        className={`inline-flex size-12 items-center justify-center rounded-full border-2 transition sm:size-14 ${
+        className={`inline-flex size-11 items-center justify-center rounded-full border-2 transition sm:size-14 ${
           pressed
             ? 'border-brand-600 bg-brand-800 text-white shadow-md'
             : 'border-brand-200 bg-white text-brand-700 group-hover:border-brand-400 group-hover:bg-brand-50'
         }`}
       >
         {Icon ? (
-          <Icon className="size-5" aria-hidden="true" data-a11y-keep />
+          <Icon
+            className="size-4 sm:size-5"
+            aria-hidden="true"
+            data-a11y-keep
+          />
         ) : null}
       </span>
       <span
-        className={`max-w-full text-[10px] leading-snug font-semibold sm:text-[11px] ${
+        className={`line-clamp-2 max-w-full text-[9px] leading-snug font-semibold break-words sm:text-[11px] ${
           pressed ? 'text-brand-800' : 'text-ink-700'
         }`}
       >
@@ -103,28 +109,32 @@ function ProfileCard({ profile, active, onSelect, icon: Icon }) {
       type="button"
       aria-pressed={active}
       onClick={() => onSelect(profile.id)}
-      className="group flex cursor-pointer flex-col items-center gap-2 text-center"
+      className="group flex min-w-0 cursor-pointer flex-col items-center gap-1.5 text-center sm:gap-2"
     >
       <span
-        className={`inline-flex size-12 items-center justify-center rounded-full border-2 transition sm:size-14 ${
+        className={`inline-flex size-11 items-center justify-center rounded-full border-2 transition sm:size-14 ${
           active
             ? 'border-brand-600 bg-brand-800 text-white shadow-md'
             : 'border-brand-200 bg-white text-brand-700 group-hover:border-brand-400 group-hover:bg-brand-50'
         }`}
       >
         {Icon ? (
-          <Icon className="size-5" aria-hidden="true" data-a11y-keep />
+          <Icon
+            className="size-4 sm:size-5"
+            aria-hidden="true"
+            data-a11y-keep
+          />
         ) : null}
       </span>
-      <span className="w-full">
+      <span className="w-full min-w-0">
         <p
-          className={`text-[11px] leading-snug font-bold ${
+          className={`line-clamp-2 text-[9px] leading-snug font-bold sm:text-[11px] ${
             active ? 'text-brand-800' : 'text-ink-900'
           }`}
         >
           {profile.label}
         </p>
-        <p className="mt-0.5 text-[10px] leading-relaxed text-ink-500">
+        <p className="mt-0.5 hidden text-[10px] leading-relaxed text-ink-500 sm:line-clamp-2 sm:block">
           {profile.description}
         </p>
       </span>
@@ -246,7 +256,9 @@ export default function AccessibilityMenu() {
     return () => window.removeEventListener('pointermove', onMove)
   }, [settings.readingGuide])
 
-  const triggerSize = settings.largeWidget ? 'size-16' : 'size-12'
+  const triggerSize = settings.largeWidget
+    ? 'size-14 sm:size-16'
+    : 'size-11 sm:size-12'
 
   return (
     <>
@@ -265,14 +277,16 @@ export default function AccessibilityMenu() {
         aria-expanded={open}
         aria-controls="accessibility-menu-dialog"
         onClick={() => setOpen(true)}
-        className={`fixed right-5 bottom-5 z-[70] inline-flex ${triggerSize} shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/20 bg-brand-600 text-white shadow-[0_8px_24px_rgba(6,95,70,0.3)] transition hover:bg-brand-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+        className={`fixed right-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[70] inline-flex ${triggerSize} shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/20 bg-brand-600 text-white shadow-[0_8px_24px_rgba(6,95,70,0.3)] transition hover:bg-brand-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:right-5 sm:bottom-5 ${
           open ? 'pointer-events-none opacity-0' : ''
         }`}
         title="অ্যাক্সেসিবিলিটি মেনু"
         tabIndex={open ? -1 : 0}
       >
         <AccessibilityIcon
-          className={settings.largeWidget ? 'size-8' : 'size-6'}
+          className={
+            settings.largeWidget ? 'size-7 sm:size-8' : 'size-5 sm:size-6'
+          }
         />
         <span className="sr-only">অ্যাক্সেসিবিলিটি মেনু খুলুন</span>
       </button>
@@ -301,13 +315,13 @@ export default function AccessibilityMenu() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-              className="relative flex h-full w-full max-w-[22rem] flex-col overflow-hidden border-l border-brand-100 bg-white shadow-2xl sm:max-w-md"
+              className="relative flex h-dvh w-full max-w-[100vw] flex-col overflow-hidden border-l border-brand-100 bg-white shadow-2xl sm:max-w-md md:max-w-lg"
             >
-              <header className="bg-brand-800 px-4 py-4 text-white sm:px-5">
+              <header className="shrink-0 bg-brand-800 px-3 py-3 text-white sm:px-5 sm:py-4">
                 <div className="flex items-center justify-between gap-3">
                   <h2
                     id={titleId}
-                    className="text-base font-bold tracking-tight sm:text-lg"
+                    className="text-sm font-bold tracking-tight sm:text-lg"
                   >
                     অ্যাক্সেসিবিলিটি মেনু
                   </h2>
@@ -321,12 +335,12 @@ export default function AccessibilityMenu() {
                   </button>
                 </div>
 
-                <div className="mt-4 space-y-2">
+                <div className="mt-3 space-y-2 sm:mt-4">
                   <a
                     href="https://www.epassport.gov.bd/contact"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-brand-800 transition hover:bg-brand-50"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-3 py-2.5 text-xs font-semibold text-brand-800 transition hover:bg-brand-50 sm:text-sm"
                   >
                     <FlagIcon className="size-4" aria-hidden="true" />
                     একটি সমস্যা রিপোর্ট করুন
@@ -336,7 +350,7 @@ export default function AccessibilityMenu() {
                       type="button"
                       aria-pressed={settings.language === 'bn'}
                       onClick={() => updateSetting('language', 'bn')}
-                      className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold text-white"
+                      className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-2 py-2 text-[11px] font-semibold text-white sm:px-3 sm:text-xs"
                     >
                       <LanguageIcon className="size-3.5" aria-hidden="true" />
                       বাংলা
@@ -345,25 +359,25 @@ export default function AccessibilityMenu() {
                       type="button"
                       aria-pressed={settings.largeWidget}
                       onClick={() => toggleSetting('largeWidget')}
-                      className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                      className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
                         settings.largeWidget
                           ? 'border-white bg-white text-brand-800'
                           : 'border-white/25 bg-white/10 text-white hover:bg-white/15'
                       }`}
                     >
                       <ArrowsPointingOutIcon
-                        className="size-3.5"
+                        className="size-3.5 shrink-0"
                         aria-hidden="true"
                       />
-                      বড় আকারের উইজেট
+                      <span className="truncate">বড় আকারের উইজেট</span>
                     </button>
                   </div>
                 </div>
               </header>
 
-              <div className="a11y-menu-scroll flex-1 space-y-7 overflow-y-auto px-4 py-5 sm:px-5">
+              <div className="a11y-menu-scroll min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-3 py-4 sm:space-y-7 sm:px-5 sm:py-5">
                 <Section icon={UserGroupIcon} title="অ্যাক্সেসিবিলিটি প্রোফাইল">
-                  <div className="grid grid-cols-3 gap-x-2 gap-y-4">
+                  <div className="grid grid-cols-3 gap-x-1.5 gap-y-3 sm:gap-x-2 sm:gap-y-4">
                     {PROFILES.map((profile) => (
                       <ProfileCard
                         key={profile.id}
@@ -377,19 +391,76 @@ export default function AccessibilityMenu() {
                 </Section>
 
                 <Section icon={BookOpenIcon} title="কন্টেন্ট সমন্বয়">
-                  <div className="rounded-xl border border-brand-100 bg-brand-50/40 p-3">
+                  <div className="rounded-2xl border border-ink-300 bg-white p-3 sm:p-4">
                     <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-xs font-bold text-ink-800">
-                        ফন্ট সাইজ ({fontPercent})
+                      <p className="text-xs font-semibold text-brand-800 sm:text-sm">
+                        ফন্ট সাইজ
                       </p>
-                      <span className="text-[11px] text-ink-500">
-                        লেভেল {settings.fontSizeLevel}
+                      <span className="text-xs font-semibold text-brand-800 sm:text-sm">
+                        {fontPercent}
                       </span>
                     </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="ফন্ট সাইজ কমান"
+                        disabled={settings.fontSizeLevel <= 1}
+                        onClick={() =>
+                          updateSetting(
+                            'fontSizeLevel',
+                            Math.max(1, settings.fontSizeLevel - 1),
+                          )
+                        }
+                        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-brand-800 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <ChevronLeftIcon
+                          className="size-5"
+                          aria-hidden="true"
+                          data-a11y-keep
+                        />
+                      </button>
+
+                      <input
+                        type="range"
+                        min={1}
+                        max={5}
+                        step={1}
+                        value={settings.fontSizeLevel}
+                        aria-label="ফন্ট সাইজ"
+                        onChange={(event) =>
+                          updateSetting(
+                            'fontSizeLevel',
+                            Number(event.target.value),
+                          )
+                        }
+                        className="a11y-font-slider h-2 flex-1 cursor-pointer appearance-none rounded-full bg-ink-300 accent-brand-800"
+                      />
+
+                      <button
+                        type="button"
+                        aria-label="ফন্ট সাইজ বাড়ান"
+                        disabled={settings.fontSizeLevel >= 5}
+                        onClick={() =>
+                          updateSetting(
+                            'fontSizeLevel',
+                            Math.min(5, settings.fontSizeLevel + 1),
+                          )
+                        }
+                        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-brand-800 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <ChevronRightIcon
+                          className="size-5"
+                          aria-hidden="true"
+                          data-a11y-keep
+                        />
+                      </button>
+                    </div>
+
                     <div
                       role="group"
-                      aria-label="ফন্ট সাইজ"
-                      className="grid grid-cols-5 gap-2"
+                      aria-label="ফন্ট সাইজ লেভেল"
+                      className="mt-4 flex items-center justify-between px-1"
                     >
                       {FONT_SIZE_STEPS.map((step) => (
                         <button
@@ -399,10 +470,10 @@ export default function AccessibilityMenu() {
                           onClick={() =>
                             updateSetting('fontSizeLevel', step.level)
                           }
-                          className={`inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-2 text-sm font-bold transition ${
+                          className={`inline-flex min-w-8 cursor-pointer items-center justify-center rounded-md px-2.5 py-1 text-sm font-bold transition ${
                             settings.fontSizeLevel === step.level
-                              ? 'border-brand-600 bg-brand-800 text-white shadow-md'
-                              : 'border-brand-200 bg-white text-ink-700 hover:border-brand-400 hover:bg-brand-50'
+                              ? 'bg-brand-800 text-white'
+                              : 'bg-transparent text-brand-800 hover:bg-brand-50'
                           }`}
                         >
                           {step.level}
@@ -411,7 +482,7 @@ export default function AccessibilityMenu() {
                     </div>
                   </div>
 
-                  <div className="mt-3 grid grid-cols-3 gap-x-2 gap-y-4">
+                  <div className="mt-3 grid grid-cols-3 gap-x-1.5 gap-y-3 sm:gap-x-2 sm:gap-y-4">
                     {CONTENT_TOGGLES.map((item) => (
                       <ToggleCard
                         key={item.key}
@@ -425,7 +496,7 @@ export default function AccessibilityMenu() {
                 </Section>
 
                 <Section icon={SwatchIcon} title="রং সমন্বয়">
-                  <div className="grid grid-cols-3 gap-x-2 gap-y-4">
+                  <div className="grid grid-cols-3 gap-x-1.5 gap-y-3 sm:gap-x-2 sm:gap-y-4">
                     {COLOR_TOGGLES.map((item) => (
                       <ToggleCard
                         key={item.key}
@@ -447,12 +518,12 @@ export default function AccessibilityMenu() {
                           key={item.key}
                           role="group"
                           aria-label={item.label}
-                          className="flex items-center justify-between gap-3 rounded-2xl border border-ink-300 bg-white px-3 py-2.5"
+                          className="flex flex-col gap-2 rounded-2xl border border-ink-300 bg-white px-3 py-2.5 min-[400px]:flex-row min-[400px]:items-center min-[400px]:justify-between min-[400px]:gap-3"
                         >
                           <span className="shrink-0 text-xs font-semibold text-brand-800">
                             {item.label}
                           </span>
-                          <div className="flex flex-wrap items-center justify-end gap-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5 min-[400px]:justify-end">
                             {COLOR_SWATCHES.map((color) => {
                               const isActive = selected === color
                               return (
@@ -467,7 +538,7 @@ export default function AccessibilityMenu() {
                                       isActive ? '' : color,
                                     )
                                   }
-                                  className={`size-6 cursor-pointer rounded-full border border-ink-500 transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+                                  className={`size-5 cursor-pointer rounded-full border border-ink-500 transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:size-6 ${
                                     isActive
                                       ? 'ring-2 ring-brand-600 ring-offset-1'
                                       : ''
@@ -484,7 +555,7 @@ export default function AccessibilityMenu() {
                 </Section>
 
                 <Section icon={WrenchScrewdriverIcon} title="টুলস">
-                  <div className="grid grid-cols-3 gap-x-2 gap-y-4">
+                  <div className="grid grid-cols-3 gap-x-1.5 gap-y-3 sm:gap-x-2 sm:gap-y-4">
                     {TOOL_TOGGLES.map((item) => (
                       <ToggleCard
                         key={item.key}
@@ -499,8 +570,8 @@ export default function AccessibilityMenu() {
 
               </div>
 
-              <footer className="flex items-center justify-between gap-3 bg-brand-800 px-4 py-3 sm:px-5">
-                <p className="text-[11px] text-white/75">
+              <footer className="flex shrink-0 flex-col gap-2 bg-brand-800 px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5">
+                <p className="text-[10px] text-white/75 sm:text-[11px]">
                   সেটিংস স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়
                 </p>
                 <button

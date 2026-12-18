@@ -150,7 +150,7 @@ export default function Footer() {
       <a
         href="#contact"
         aria-label="সহায়তা ও যোগাযোগ"
-        className="fixed right-5 bottom-[4.75rem] z-30 flex size-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-brand-600 text-white shadow-[0_8px_24px_rgba(6,95,70,0.3)] transition hover:bg-brand-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+        className="fixed right-3 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.25rem)] z-30 flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-brand-600 text-white shadow-[0_8px_24px_rgba(6,95,70,0.3)] transition hover:bg-brand-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:right-5 sm:bottom-[4.75rem] sm:size-12"
       >
         <svg
           viewBox="0 0 24 24"
