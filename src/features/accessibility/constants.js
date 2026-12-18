@@ -157,6 +157,15 @@ export const COLOR_PICKERS = [
   { key: 'backgroundColor', label: 'ব্যাকগ্রাউন্ড রং' },
 ]
 
+export const COLOR_SWATCHES = [
+  '#ffffff',
+  '#000000',
+  '#ff7f27',
+  '#3f84ed',
+  '#ed4c5c',
+  '#8ed124',
+]
+
 export const TOOL_TOGGLES = [
   { key: 'textSimplifier', label: 'লেখা সরলকারী' },
   { key: 'pageStructure', label: 'পৃষ্ঠার কাঠামো' },

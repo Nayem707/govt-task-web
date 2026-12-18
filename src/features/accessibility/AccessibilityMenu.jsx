@@ -29,6 +29,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import './accessibility.css'
 import {
   COLOR_PICKERS,
+  COLOR_SWATCHES,
   COLOR_TOGGLES,
   CONTENT_TOGGLES,
   FONT_SIZE_STEPS,
@@ -72,20 +73,26 @@ function ToggleCard({ label, pressed, onClick, icon: Icon }) {
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`flex min-h-[4.75rem] cursor-pointer flex-col items-start justify-between gap-2 rounded-xl border px-3 py-3 text-left transition ${
-        pressed
-          ? 'border-brand-500 bg-brand-50 text-brand-900 shadow-sm'
-          : 'border-brand-100 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50/50'
-      }`}
+      className="group flex cursor-pointer flex-col items-center gap-2 text-center"
     >
-      {Icon ? (
-        <Icon
-          className={`size-6 ${pressed ? 'text-brand-700' : 'text-brand-600'}`}
-          aria-hidden="true"
-          data-a11y-keep
-        />
-      ) : null}
-      <span className="text-xs leading-snug font-semibold">{label}</span>
+      <span
+        className={`inline-flex size-12 items-center justify-center rounded-full border-2 transition sm:size-14 ${
+          pressed
+            ? 'border-brand-600 bg-brand-800 text-white shadow-md'
+            : 'border-brand-200 bg-white text-brand-700 group-hover:border-brand-400 group-hover:bg-brand-50'
+        }`}
+      >
+        {Icon ? (
+          <Icon className="size-5" aria-hidden="true" data-a11y-keep />
+        ) : null}
+      </span>
+      <span
+        className={`max-w-full text-[10px] leading-snug font-semibold sm:text-[11px] ${
+          pressed ? 'text-brand-800' : 'text-ink-700'
+        }`}
+      >
+        {label}
+      </span>
     </button>
   )
 }
@@ -96,23 +103,31 @@ function ProfileCard({ profile, active, onSelect, icon: Icon }) {
       type="button"
       aria-pressed={active}
       onClick={() => onSelect(profile.id)}
-      className={`cursor-pointer rounded-xl border px-3 py-3 text-left transition ${
-        active
-          ? 'border-brand-500 bg-brand-50 shadow-sm'
-          : 'border-brand-100 bg-white hover:border-brand-300 hover:bg-brand-50/40'
-      }`}
+      className="group flex cursor-pointer flex-col items-center gap-2 text-center"
     >
-      {Icon ? (
-        <Icon
-          className={`mb-2 size-5 ${active ? 'text-brand-700' : 'text-brand-600'}`}
-          aria-hidden="true"
-          data-a11y-keep
-        />
-      ) : null}
-      <p className="text-xs font-bold text-ink-900">{profile.label}</p>
-      <p className="mt-1 text-[11px] leading-relaxed text-ink-500">
-        {profile.description}
-      </p>
+      <span
+        className={`inline-flex size-12 items-center justify-center rounded-full border-2 transition sm:size-14 ${
+          active
+            ? 'border-brand-600 bg-brand-800 text-white shadow-md'
+            : 'border-brand-200 bg-white text-brand-700 group-hover:border-brand-400 group-hover:bg-brand-50'
+        }`}
+      >
+        {Icon ? (
+          <Icon className="size-5" aria-hidden="true" data-a11y-keep />
+        ) : null}
+      </span>
+      <span className="w-full">
+        <p
+          className={`text-[11px] leading-snug font-bold ${
+            active ? 'text-brand-800' : 'text-ink-900'
+          }`}
+        >
+          {profile.label}
+        </p>
+        <p className="mt-0.5 text-[10px] leading-relaxed text-ink-500">
+          {profile.description}
+        </p>
+      </span>
     </button>
   )
 }
@@ -141,12 +156,6 @@ const COLOR_ICONS = {
   contrast: EyeIcon,
   saturation: SwatchIcon,
   monochrome: PaintBrushIcon,
-}
-
-const COLOR_PICKER_ICONS = {
-  textColor: DocumentTextIcon,
-  headingColor: HashtagIcon,
-  backgroundColor: SwatchIcon,
 }
 
 const TOOL_ICONS = {
@@ -354,7 +363,7 @@ export default function AccessibilityMenu() {
 
               <div className="a11y-menu-scroll flex-1 space-y-7 overflow-y-auto px-4 py-5 sm:px-5">
                 <Section icon={UserGroupIcon} title="অ্যাক্সেসিবিলিটি প্রোফাইল">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-x-2 gap-y-4">
                     {PROFILES.map((profile) => (
                       <ProfileCard
                         key={profile.id}
@@ -390,10 +399,10 @@ export default function AccessibilityMenu() {
                           onClick={() =>
                             updateSetting('fontSizeLevel', step.level)
                           }
-                          className={`cursor-pointer rounded-lg border py-2 text-sm font-bold transition ${
+                          className={`inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-2 text-sm font-bold transition ${
                             settings.fontSizeLevel === step.level
-                              ? 'border-brand-600 bg-brand-800 text-white'
-                              : 'border-brand-100 bg-white text-ink-700 hover:border-brand-300'
+                              ? 'border-brand-600 bg-brand-800 text-white shadow-md'
+                              : 'border-brand-200 bg-white text-ink-700 hover:border-brand-400 hover:bg-brand-50'
                           }`}
                         >
                           {step.level}
@@ -402,7 +411,7 @@ export default function AccessibilityMenu() {
                     </div>
                   </div>
 
-                  <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="mt-3 grid grid-cols-3 gap-x-2 gap-y-4">
                     {CONTENT_TOGGLES.map((item) => (
                       <ToggleCard
                         key={item.key}
@@ -416,7 +425,7 @@ export default function AccessibilityMenu() {
                 </Section>
 
                 <Section icon={SwatchIcon} title="রং সমন্বয়">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-x-2 gap-y-4">
                     {COLOR_TOGGLES.map((item) => (
                       <ToggleCard
                         key={item.key}
@@ -430,39 +439,52 @@ export default function AccessibilityMenu() {
 
                   <div className="mt-3 grid gap-2">
                     {COLOR_PICKERS.map((item) => {
-                      const PickerIcon = COLOR_PICKER_ICONS[item.key]
+                      const selected = (
+                        settings[item.key] || ''
+                      ).toLowerCase()
                       return (
-                      <label
-                        key={item.key}
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-brand-100 bg-white px-3 py-2.5 transition hover:border-brand-300"
-                      >
-                        <span className="inline-flex items-center gap-2 text-xs font-semibold text-ink-700">
-                          {PickerIcon ? (
-                            <PickerIcon
-                              className="size-4 text-brand-600"
-                              aria-hidden="true"
-                              data-a11y-keep
-                            />
-                          ) : null}
-                          {item.label}
-                        </span>
-                        <input
-                          type="color"
-                          value={settings[item.key] || '#000000'}
+                        <div
+                          key={item.key}
+                          role="group"
                           aria-label={item.label}
-                          onChange={(event) =>
-                            updateSetting(item.key, event.target.value)
-                          }
-                          className="h-8 w-10 cursor-pointer rounded border border-brand-100 bg-transparent p-0"
-                        />
-                      </label>
+                          className="flex items-center justify-between gap-3 rounded-2xl border border-ink-300 bg-white px-3 py-2.5"
+                        >
+                          <span className="shrink-0 text-xs font-semibold text-brand-800">
+                            {item.label}
+                          </span>
+                          <div className="flex flex-wrap items-center justify-end gap-1.5">
+                            {COLOR_SWATCHES.map((color) => {
+                              const isActive = selected === color
+                              return (
+                                <button
+                                  key={color}
+                                  type="button"
+                                  aria-label={`${item.label}: ${color}`}
+                                  aria-pressed={isActive}
+                                  onClick={() =>
+                                    updateSetting(
+                                      item.key,
+                                      isActive ? '' : color,
+                                    )
+                                  }
+                                  className={`size-6 cursor-pointer rounded-full border border-ink-500 transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+                                    isActive
+                                      ? 'ring-2 ring-brand-600 ring-offset-1'
+                                      : ''
+                                  }`}
+                                  style={{ backgroundColor: color }}
+                                />
+                              )
+                            })}
+                          </div>
+                        </div>
                       )
                     })}
                   </div>
                 </Section>
 
                 <Section icon={WrenchScrewdriverIcon} title="টুলস">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-x-2 gap-y-4">
                     {TOOL_TOGGLES.map((item) => (
                       <ToggleCard
                         key={item.key}
