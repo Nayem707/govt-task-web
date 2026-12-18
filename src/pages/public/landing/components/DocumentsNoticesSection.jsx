@@ -113,7 +113,7 @@ export default function DocumentsNoticesSection() {
           <FadeIn delay={0.08}>
             <div
               id="documents"
-              className="group bg-brand-50/40 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 border-white p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
+              className="group bg-brand-50/40 border-brand-50 relative flex scroll-mt-20 flex-col justify-between overflow-hidden rounded-3xl border-4 p-7 backdrop-blur-xl transition-shadow duration-300 hover:shadow-sky-950/15 sm:p-8"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -167,7 +167,7 @@ export default function DocumentsNoticesSection() {
                           className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm transition-all ${
                             isChecked
                               ? "border-brand-200 bg-brand-50/70 text-ink-900"
-                              : "border-ink-100 bg-ink-50/40 text-ink-700 hover:border-brand-200 hover:bg-brand-50/40"
+                              : "border-ink-100 text-ink-700 hover:border-brand-200 hover:bg-brand-50/40 bg-white"
                           }`}
                         >
                           {/* Checkbox Circle */}
@@ -188,7 +188,7 @@ export default function DocumentsNoticesSection() {
                           <span
                             className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
                               isChecked
-                                ? "bg-brand-100 text-brand-700"
+                                ? "bg-brand-200 text-brand-700"
                                 : "text-ink-500 ring-ink-200/70 bg-white ring-1 ring-amber-100"
                             }`}
                           >

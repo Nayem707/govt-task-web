@@ -76,23 +76,18 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-ink-700 mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
-            নতুন ই-পাসপোর্টের আবেদন, পুনঃইস্যু এবং আবেদনের অবস্থা জানুন—সবকিছু
-            অনলাইনে সহজে ও নিরাপদে করুন।
+            নতুন ই-পাসপোর্টের আবেদন, পুনঃইস্যু এবং আবেদনের অবস্থা জানুন—সবকিছু অনলাইনে
+            সহজে ও নিরাপদে করুন।
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button
-              to="/login"
-              className="w-full sm:w-auto"
-            >
+            <Button to="/login" className="w-full sm:w-auto">
               <DocumentTextSolidIcon
                 className="h-5 w-5 shrink-0"
                 aria-hidden="true"
               />
               আবেদন করুন
-              <span className="sr-only">
-                (লগ ইন পেজ খুলবে)
-              </span>
+              <span className="sr-only">(লগ ইন পেজ খুলবে)</span>
             </Button>
             <Button
               to="/status"
@@ -115,41 +110,14 @@ export default function HeroSection() {
         >
           <div className="flex items-center gap-3 border-b border-emerald-900/10 px-5 py-4">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-800">
-              <CheckCircleIcon
-                className="h-5 w-5"
-                aria-hidden="true"
-              />
+              <CheckCircleIcon className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 className="text-sm font-bold sm:text-base">
               পাসপোর্ট আবেদনের প্রক্রিয়া
             </h2>
           </div>
 
-          <div className="grid gap-3 px-5 py-2 sm:grid-cols-[minmax(0,1.15fr)_minmax(120px,0.85fr)] sm:gap-2">
-            <ol className="min-w-0 py-2">
-              {processSteps.map(({ title, subtitle, icon: Icon }, index) => (
-                <li key={title} className="relative flex gap-3 py-2.5">
-                  {index < processSteps.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-11 bottom-0 left-4 w-px bg-emerald-900/15"
-                    />
-                  )}
-                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-100/90 text-emerald-800">
-                    <Icon
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <span className="pt-0.5">
-                    <span className="block text-sm font-semibold">{title}</span>
-                    <span className="text-ink-500 block text-xs">
-                      {subtitle}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+          <div className="grid gap-2 px-5 py-2 sm:grid-cols-[minmax(0,0.70fr)_minmax(120px,0.70fr)] sm:gap-2">
             <div className="">
               <img
                 src="/images/bd-epassport.webp"
@@ -161,6 +129,27 @@ export default function HeroSection() {
                 draggable={false}
               />
             </div>
+            <ol className="">
+              {processSteps.map(({ title, subtitle, icon: Icon }, index) => (
+                <li key={title} className="relative flex gap-3 py-2.5">
+                  {index < processSteps.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-11 bottom-0 left-4 w-px bg-emerald-900/15"
+                    />
+                  )}
+                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center text-emerald-800">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <span className="pt-0.5">
+                    <span className="block text-sm font-semibold">{title}</span>
+                    <span className="text-ink-500 block text-xs">
+                      {subtitle}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </FadeIn>
       </div>
