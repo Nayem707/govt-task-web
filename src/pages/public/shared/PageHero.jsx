@@ -23,7 +23,7 @@ export default function PageHero({
             aria-hidden="true"
             width={1600}
             height={225}
-            className="h-full w-full object-contain object-bottom opacity-25 sm:opacity-35 lg:object-cover lg:object-center lg:opacity-50"
+            className="h-full w-full object-cover object-bottom opacity-80 sm:opacity-35 lg:object-cover lg:object-center lg:opacity-50"
             loading="eager"
             decoding="async"
           />
@@ -81,7 +81,7 @@ export default function PageHero({
             ) : null}
 
             {meta ? (
-              <p className="mx-auto mt-4 inline-flex w-fit max-w-full items-center gap-2 truncate rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-medium text-[#065f46] shadow-sm backdrop-blur-md sm:mt-5 sm:px-3.5 sm:text-sm lg:mx-0">
+              <p className="mx-auto mt-2 inline-flex w-fit max-w-full items-center gap-2 truncate rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-medium text-[#065f46] shadow-sm backdrop-blur-md sm:mt-4 sm:px-3.5 sm:text-sm lg:mx-0">
                 <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#006a4e] shadow-[0_0_8px_rgba(0,106,78,0.6)]" />
                 <span className="truncate">{meta}</span>
               </p>

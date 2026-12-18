@@ -2,12 +2,14 @@ import { Link } from "react-router";
 import {
   ArrowRightIcon,
   BoltIcon,
+  ClipboardDocumentCheckIcon,
   DocumentTextIcon,
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
 import { CheckIcon } from "@heroicons/react/20/solid";
 import { useChecklist } from "../../../hooks/useChecklist";
 import PageHero from "../shared/PageHero.jsx";
+import PageBreadcrumb from "../../../components/ui/PageBreadcrumb.jsx";
 
 const checklistItems = [
   "জরুরি সেবা আপনার প্রকৃত সময়-সংবেদনশীল প্রয়োজনের জন্য উপযুক্ত",
@@ -48,9 +50,9 @@ export default function Urgent() {
         // imageSrc="/images/passport-urgent-header.png"
         // imageAlt="জরুরি ই-পাসপোর্ট প্রক্রিয়াকরণ ও ডেলিভারি"
       />
-
       <section className="relative overflow-hidden">
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:py-20">
+          <PageBreadcrumb current="জরুরি সেবা" />
           {/* <div className="mx-auto max-w-2xl text-center">
             <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
               <BoltIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -67,22 +69,22 @@ export default function Urgent() {
 
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             <div className="border-ink-100 relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-white p-7 shadow-sm sm:p-8">
-              {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
-              <div>
+              <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
-                  <span className="bg-brand-50 text-brand-700 ring-brand-100 grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1">
-                    <BoltIcon className="h-5 w-5" aria-hidden="true" />
+                  <span className="bg-brand-50 text-brand-700 ring-brand-100 grid h-12 w-12 shrink-0 place-items-center rounded-2xl ring-1">
+                    <BoltIcon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-brand-700 text-xs font-semibold tracking-wide">
                       আবেদনের পূর্বপ্রস্তুতি
                     </p>
                     <h3 className="text-ink-900 mt-0.5 text-xl font-extrabold">
-                      জরুরি আবেদনের প্রস্তুতি
+                      প্রয়োজনীয় কাগজপত্র সংগ্রহে রাখুন
                     </h3>
                   </div>
                 </div>
 
+                {/* Progress Badge */}
                 <span className="bg-brand-50 text-brand-700 ring-brand-200/80 shrink-0 rounded-full px-3 py-1 text-xs font-bold ring-1">
                   {completedCount}/{checklistItems.length} প্রস্তুত
                 </span>
@@ -110,7 +112,7 @@ export default function Urgent() {
                         type="button"
                         onClick={() => toggleChecklistItem(item)}
                         aria-pressed={isChecked}
-                        className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm transition-all ${
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm transition-all ${
                           isChecked
                             ? "border-brand-200 bg-brand-50/70 text-ink-900"
                             : "border-ink-100 bg-ink-50/40 text-ink-700 hover:border-brand-200 hover:bg-brand-50/40"
@@ -132,7 +134,7 @@ export default function Urgent() {
                           className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
                             isChecked
                               ? "bg-brand-100 text-brand-700"
-                              : "text-ink-500 ring-ink-200/70 bg-white ring-1"
+                              : "text-ink-500 ring-ink-200/70 bg-white ring-1 ring-amber-100"
                           }`}
                         >
                           <DocumentTextIcon
