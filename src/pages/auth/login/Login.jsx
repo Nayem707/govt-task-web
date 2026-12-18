@@ -162,7 +162,7 @@ export default function Login() {
               ব্যবহারকারী হিসেবে প্রবেশ করুন
               <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
             </Button>
-            <Button
+            {/* <Button
               type="button"
               variant="outline"
               size="compact"
@@ -171,7 +171,7 @@ export default function Login() {
             >
               <BuildingOffice2Icon className="h-4 w-4" aria-hidden="true" />
               প্রশাসক হিসেবে প্রবেশ করুন
-            </Button>
+            </Button> */}
 
             <p className="text-ink-500 mt-6 text-center text-sm">
               নতুন অ্যাকাউন্ট প্রয়োজন?{" "}
