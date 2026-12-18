@@ -26,6 +26,7 @@ export default function Fees() {
         title="পাসপোর্ট ফি ও পরিশোধের পদ্ধতি"
         description="ফি, পরিশোধের মাধ্যম, পাসপোর্ট পাওয়ার সময়সীমা এবং হালনাগাদ ফি তালিকা।"
         meta="সর্বশেষ হালনাগাদ: ১২ জুলাই ২০২৬"
+        titleClassName="bg-gradient-to-r from-emerald-700 via-teal-600 to-sky-700 bg-clip-text text-transparent"
         // imageSrc="/images/passport-fees-header.png"
         // imageAlt="e-Passport fees, payment methods, delivery times, and passport page options"
       />

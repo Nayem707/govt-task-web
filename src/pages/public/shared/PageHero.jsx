@@ -6,6 +6,7 @@ export default function PageHero({
   imageSrc = "/images/passports.webp",
   imageAlt = "বাংলাদেশ ই-পাসপোর্ট",
   backgroundImage = "/images/page-hero-bangladesh.webp",
+  titleClassName = "text-emerald-800",
 }) {
   return (
     <div className="relative isolate overflow-hidden py-4 sm:py-6 md:py-5 lg:py-8">
@@ -54,7 +55,7 @@ export default function PageHero({
               ) : null}
             </div>
 
-            <h1 className="mx-auto mt-2 max-w-3xl text-2xl leading-tight font-extrabold tracking-tight text-emerald-800 sm:mt-3 sm:text-3xl md:text-4xl lg:mx-0 lg:text-5xl">
+            <h1 className={`mx-auto mt-2 max-w-3xl text-2xl leading-tight font-extrabold tracking-tight sm:mt-3 sm:text-3xl md:text-4xl lg:mx-0 lg:text-5xl ${titleClassName}`}>
               {title}
             </h1>
 

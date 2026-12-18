@@ -52,7 +52,7 @@ export default function FeeTableSection({ title, groups, icon: Icon, tone }) {
         >
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
-        <h2 className="text-ink-900 text-xl font-extrabold tracking-tight sm:text-2xl">
+        <h2 className="bg-gradient-to-r from-emerald-700 via-teal-600 to-sky-700 bg-clip-text text-xl font-extrabold tracking-tight text-transparent sm:text-2xl">
           {title}
         </h2>
       </div>
