@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, useLocation } from 'react-router'
+import { AccessibilityMenu } from '../features/accessibility'
 import { authRoutes } from './auth.route'
 import { dashRoutes } from './dash.route'
 import { publicRoutes } from './public.route'
@@ -23,6 +24,7 @@ export default function AppRoutes() {
         {authRoutes}
         {dashRoutes}
       </Routes>
+      <AccessibilityMenu />
     </BrowserRouter>
   )
 }

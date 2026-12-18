@@ -1,0 +1,214 @@
+/* Applied globally via documentElement classes from the accessibility menu */
+
+html.a11y-font-scaled {
+  font-size: calc(100% * var(--a11y-font-scale, 1));
+}
+
+html.a11y-dyslexia-font,
+html.a11y-dyslexia-font body {
+  font-family: 'Comic Sans MS', 'OpenDyslexic', 'Atkinson Hyperlegible', cursive,
+    sans-serif !important;
+  letter-spacing: 0.04em;
+}
+
+html.a11y-letter-spacing body,
+html.a11y-letter-spacing p,
+html.a11y-letter-spacing li,
+html.a11y-letter-spacing span,
+html.a11y-letter-spacing a {
+  letter-spacing: var(--a11y-letter-spacing, 0.08em) !important;
+}
+
+html.a11y-line-height body,
+html.a11y-line-height p,
+html.a11y-line-height li {
+  line-height: var(--a11y-line-height, 1.9) !important;
+}
+
+html.a11y-font-weight body,
+html.a11y-font-weight p,
+html.a11y-font-weight li,
+html.a11y-font-weight span,
+html.a11y-font-weight a,
+html.a11y-font-weight button {
+  font-weight: var(--a11y-font-weight, 700) !important;
+}
+
+html.a11y-highlight-headings h1,
+html.a11y-highlight-headings h2,
+html.a11y-highlight-headings h3,
+html.a11y-highlight-headings h4,
+html.a11y-highlight-headings h5,
+html.a11y-highlight-headings h6 {
+  background: #fff3a3 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  outline: 2px solid #e6b800;
+  outline-offset: 2px;
+  padding-inline: 0.2em;
+}
+
+html.a11y-highlight-links a {
+  background: #c8f7c5 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  font-weight: 700 !important;
+}
+
+html.a11y-text-color body,
+html.a11y-text-color p,
+html.a11y-text-color li,
+html.a11y-text-color span,
+html.a11y-text-color a {
+  color: var(--a11y-text-color) !important;
+}
+
+html.a11y-heading-color h1,
+html.a11y-heading-color h2,
+html.a11y-heading-color h3,
+html.a11y-heading-color h4,
+html.a11y-heading-color h5,
+html.a11y-heading-color h6 {
+  color: var(--a11y-heading-color) !important;
+}
+
+html.a11y-bg-color,
+html.a11y-bg-color body,
+html.a11y-bg-color .epassport-page {
+  background-color: var(--a11y-bg-color) !important;
+}
+
+html.a11y-contrast body,
+html.a11y-saturation body,
+html.a11y-monochrome body {
+  filter: var(--a11y-filter, none);
+}
+
+html.a11y-contrast body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.a11y-dark-mode,
+html.a11y-dark-mode body,
+html.a11y-dark-mode .epassport-page {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+html.a11y-dark-mode .epassport-page h1,
+html.a11y-dark-mode .epassport-page h2,
+html.a11y-dark-mode .epassport-page h3,
+html.a11y-dark-mode .epassport-page h4,
+html.a11y-dark-mode .epassport-page h5,
+html.a11y-dark-mode .epassport-page h6,
+html.a11y-dark-mode .epassport-page p,
+html.a11y-dark-mode .epassport-page li,
+html.a11y-dark-mode .epassport-page span,
+html.a11y-dark-mode .epassport-page a,
+html.a11y-dark-mode .epassport-page label {
+  color: #e2e8f0 !important;
+}
+
+html.a11y-dark-mode .epassport-page header,
+html.a11y-dark-mode .epassport-page footer,
+html.a11y-dark-mode .epassport-page section,
+html.a11y-dark-mode .epassport-page nav,
+html.a11y-dark-mode .epassport-page aside,
+html.a11y-dark-mode .epassport-page main,
+html.a11y-dark-mode .epassport-page form,
+html.a11y-dark-mode .epassport-page article {
+  background-color: #111827 !important;
+  border-color: #334155 !important;
+}
+
+html.a11y-hide-images img:not([data-a11y-keep]),
+html.a11y-hide-images picture,
+html.a11y-hide-images video,
+html.a11y-hide-images svg:not([data-a11y-keep]) {
+  visibility: hidden !important;
+}
+
+html.a11y-hide-images #accessibility-menu-dialog img,
+html.a11y-hide-images #accessibility-menu-dialog svg,
+html.a11y-hide-images [aria-controls='accessibility-menu-dialog'] svg {
+  visibility: visible !important;
+}
+
+html.a11y-text-simplifier p,
+html.a11y-text-simplifier li {
+  max-width: 42rem;
+  font-size: 1.05em;
+}
+
+html.a11y-page-structure h1,
+html.a11y-page-structure h2,
+html.a11y-page-structure h3,
+html.a11y-page-structure h4,
+html.a11y-page-structure h5,
+html.a11y-page-structure h6 {
+  border-left: 4px solid #006a4e;
+  padding-left: 0.6rem;
+}
+
+html.a11y-page-structure main,
+html.a11y-page-structure section,
+html.a11y-page-structure article,
+html.a11y-page-structure nav,
+html.a11y-page-structure aside,
+html.a11y-page-structure header,
+html.a11y-page-structure footer {
+  outline: 1px dashed rgba(0, 106, 78, 0.45);
+  outline-offset: -2px;
+}
+
+html.a11y-keyboard-nav *:focus-visible {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25) !important;
+}
+
+html.a11y-stop-animations *,
+html.a11y-stop-animations *::before,
+html.a11y-stop-animations *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-large-cursor,
+html.a11y-large-cursor * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' stroke='%23fff' stroke-width='1.5' d='M4 3l7 17 2-7 7-2z'/%3E%3C/svg%3E")
+      4 4,
+    auto !important;
+}
+
+#accessibility-menu-dialog button,
+#accessibility-menu-dialog a,
+#accessibility-menu-dialog label,
+#accessibility-menu-dialog input[type='color'],
+[aria-controls='accessibility-menu-dialog'] {
+  cursor: pointer !important;
+}
+
+.a11y-reading-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 3.25rem;
+  pointer-events: none;
+  z-index: 2147483000;
+  background: rgba(250, 204, 21, 0.22);
+  border-block: 2px solid rgba(202, 138, 4, 0.85);
+  transform: translateY(-50%);
+}
+
+.a11y-menu-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.a11y-menu-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
