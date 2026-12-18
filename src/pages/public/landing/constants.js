@@ -1,4 +1,7 @@
-export const OFFICIAL = "https://www.epassport.gov.bd/landing";
+import { OFFICIAL_PORTAL_URL } from "../../../config/appConfig.js";
+
+/** @deprecated Prefer importing OFFICIAL_PORTAL_URL from config/appConfig — kept for existing page imports. */
+export const OFFICIAL = OFFICIAL_PORTAL_URL;
 
 /** Primary public IA — `/about` stays secondary (footer) as project meta, not portal service nav. */
 export const nav = [

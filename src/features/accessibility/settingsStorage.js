@@ -1,4 +1,5 @@
 import { DEFAULT_SETTINGS, STORAGE_KEY } from './constants'
+import { sanitizeSettings } from './sanitizeSettings'
 
 /** Read accessibility prefs; corrupted/invalid storage falls back safely. */
 export function readStoredSettings() {
@@ -7,11 +8,7 @@ export function readStoredSettings() {
     if (!raw) return { ...DEFAULT_SETTINGS }
 
     const parsed = JSON.parse(raw)
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return { ...DEFAULT_SETTINGS }
-    }
-
-    return { ...DEFAULT_SETTINGS, ...parsed }
+    return sanitizeSettings(parsed)
   } catch {
     return { ...DEFAULT_SETTINGS }
   }
@@ -20,7 +17,10 @@ export function readStoredSettings() {
 /** Persist settings without throwing if storage is unavailable. */
 export function persistSettings(settings) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(sanitizeSettings(settings)),
+    )
     return true
   } catch {
     return false

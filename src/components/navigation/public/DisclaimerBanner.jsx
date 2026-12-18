@@ -14,7 +14,7 @@ export default function DisclaimerBanner() {
           <a
             href={OFFICIAL}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="font-semibold underline"
           >
             সরকারি ওয়েবসাইটে যান →

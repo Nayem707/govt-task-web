@@ -1,3 +1,5 @@
+import { OFFICIAL_PORTAL_URL } from '../../../config/appConfig.js'
+
 export const paymentMethods = [
   { name: 'VISA', logo: '/images/payment-logos/visa.webp', style: 'font-black italic tracking-wide text-[#1a1f71]' },
   { name: 'Master Card', logo: '/images/payment-logos/mastercard.webp', style: 'font-extrabold text-[#eb001b]' },
@@ -20,9 +22,9 @@ export const paymentMethods = [
 ]
 
 export const receiptLinks = [
-  { label: 'A-Challan', href: 'https://www.epassport.gov.bd/landing' },
-  { label: 'DGePay', href: 'https://www.epassport.gov.bd/landing' },
-  { label: 'ShurjoPay', href: 'https://www.epassport.gov.bd/landing' },
+  { label: 'A-Challan', href: OFFICIAL_PORTAL_URL },
+  { label: 'DGePay', href: OFFICIAL_PORTAL_URL },
+  { label: 'ShurjoPay', href: OFFICIAL_PORTAL_URL },
 ]
 
 export const deliveryNotes = [

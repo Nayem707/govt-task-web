@@ -11,6 +11,8 @@ export default defineConfig({
     globals: false,
   },
   build: {
+    // Do not ship source maps to static hosts by default (avoids source disclosure).
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks(id) {

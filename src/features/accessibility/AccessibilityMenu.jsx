@@ -28,6 +28,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { OFFICIAL_CONTACT_URL } from '../../config/appConfig.js'
 import './accessibility.css'
 import {
   COLOR_PICKERS,
@@ -353,9 +354,9 @@ export default function AccessibilityMenu() {
 
                 <div className="mt-3 space-y-2 sm:mt-4">
                   <a
-                    href="https://www.epassport.gov.bd/contact"
+                    href={OFFICIAL_CONTACT_URL}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-3 py-2.5 text-xs font-semibold text-brand-800 transition hover:bg-brand-50 sm:text-sm"
                   >
                     <FlagIcon className="size-4" aria-hidden="true" />

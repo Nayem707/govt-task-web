@@ -1,4 +1,5 @@
 import { FONT_SIZE_STEPS } from './constants'
+import { sanitizeCssColor } from './sanitizeSettings'
 
 const ROOT = () => document.documentElement
 
@@ -9,6 +10,11 @@ export function applyAccessibilitySettings(settings) {
   const fontStep =
     FONT_SIZE_STEPS.find((step) => step.level === settings.fontSizeLevel) ||
     FONT_SIZE_STEPS[0]
+
+  const textColor = sanitizeCssColor(settings.textColor) || 'inherit'
+  const headingColor = sanitizeCssColor(settings.headingColor) || 'inherit'
+  const backgroundColor =
+    sanitizeCssColor(settings.backgroundColor) || 'inherit'
 
   root.style.setProperty('--a11y-font-scale', String(fontStep.scale))
   root.style.setProperty(
@@ -23,18 +29,9 @@ export function applyAccessibilitySettings(settings) {
     '--a11y-font-weight',
     settings.fontWeight ? '700' : 'inherit',
   )
-  root.style.setProperty(
-    '--a11y-text-color',
-    settings.textColor || 'inherit',
-  )
-  root.style.setProperty(
-    '--a11y-heading-color',
-    settings.headingColor || 'inherit',
-  )
-  root.style.setProperty(
-    '--a11y-bg-color',
-    settings.backgroundColor || 'inherit',
-  )
+  root.style.setProperty('--a11y-text-color', textColor)
+  root.style.setProperty('--a11y-heading-color', headingColor)
+  root.style.setProperty('--a11y-bg-color', backgroundColor)
   root.style.setProperty(
     '--a11y-filter',
     [
@@ -57,9 +54,9 @@ export function applyAccessibilitySettings(settings) {
     'a11y-contrast': settings.contrast,
     'a11y-saturation': settings.saturation,
     'a11y-monochrome': settings.monochrome,
-    'a11y-text-color': Boolean(settings.textColor),
-    'a11y-heading-color': Boolean(settings.headingColor),
-    'a11y-bg-color': Boolean(settings.backgroundColor),
+    'a11y-text-color': Boolean(sanitizeCssColor(settings.textColor)),
+    'a11y-heading-color': Boolean(sanitizeCssColor(settings.headingColor)),
+    'a11y-bg-color': Boolean(sanitizeCssColor(settings.backgroundColor)),
     'a11y-text-simplifier': settings.textSimplifier,
     'a11y-page-structure': settings.pageStructure,
     'a11y-keyboard-nav': settings.keyboardNav,

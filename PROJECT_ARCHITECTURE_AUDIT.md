@@ -982,4 +982,142 @@ Tests       43 passed (43)
 2. Optional Playwright smoke for public routes + login redirect matrix.  
 3. Expand Register validation to reuse `validateDemoLogin` patterns.  
 4. Real auth + API layer (future phase) with MSW once endpoints exist.  
-5. Coverage thresholds only for `features/auth` and `routes/guard`.  
+5. Coverage thresholds only for `features/auth` and `routes/guard`.
+
+---
+
+## S. Phase 5 – Security, Configuration & Production Readiness (2026-12-18)
+
+Scope: frontend security audit, config hygiene, dependency audit, deployment requirements. No fake production auth, no invented APIs, no unauthorized infrastructure changes.
+
+### 1. Security audit summary
+
+| Area | Status |
+|------|--------|
+| Demo auth / client guards | **CRITICAL limitation** (by design) — not a security boundary |
+| XSS / HTML injection | **Low risk** — no `dangerouslySetInnerHTML`; React escaping used |
+| Secrets in repo / client | **No private secrets found**; public portal URLs only |
+| Browser storage | A11y prefs only; hardened sanitize + whitelist |
+| Dependencies (`npm audit`) | **0 vulnerabilities** (verified 2026-12-18) |
+| Production build | Pass; `sourcemap: false` |
+| Host security headers | **Template only** (`public/_headers`) — **not verified as active** |
+
+**Verdict: READY WITH CONDITIONS** — suitable as an unofficial design/demo SPA on HTTPS with SPA fallback and host headers; **not** ready as a real e-Passport or authenticated production service.
+
+### 2. Authentication & authorization limitations
+
+| ID | Severity | Finding | Type |
+|----|----------|---------|------|
+| SEC-AUTH-01 | **CRITICAL** | Login/register set arbitrary `role` in Redux; no credential verification; password never checked against a store | Verified limitation |
+| SEC-AUTH-02 | **CRITICAL** | `RequireAuth` / `GuestOnly` are UX redirects only; DevTools can mutate Redux and bypass | Verified limitation |
+| SEC-AUTH-03 | **HIGH** | No server session, cookies, CSRF, or token lifecycle | Future backend requirement |
+| SEC-AUTH-04 | **MEDIUM** | Auth is in-memory only (refresh logs out) — safer than insecure localStorage tokens, but confirms demo status | Verified |
+| SEC-AUTH-05 | **INFORMATIONAL** | Post-login `state.from` is path-validated (blocks `//`, guest routes, cross-role) | Mitigated client open-redirect |
+
+**Backend required for production auth:** credential verification, httpOnly Secure cookies or proper token handling, server-side authorization on every sensitive route/API, session revocation, rate limiting, audit logging. Do **not** treat this SPA’s guards as authorization.
+
+### 3. Input validation & XSS findings
+
+| ID | Severity | Finding | Status |
+|----|----------|---------|--------|
+| SEC-XSS-01 | **INFORMATIONAL** | No `dangerouslySetInnerHTML` / `eval` / `innerHTML` writes found | Clear |
+| SEC-XSS-02 | **LOW** | A11y colors written to CSS variables — **fixed** with hex/swatch allowlist | Fixed |
+| SEC-XSS-03 | **LOW** | Some `target="_blank"` links missing full `noopener noreferrer` | Fixed |
+| SEC-XSS-04 | **INFORMATIONAL** | Forms use controlled React inputs; Contact/Status remain UI-only portal opens | Documented |
+| SEC-XSS-05 | **LOW** | Register previously accepted any email shape without shared validation | Fixed (`validateDemoLogin`) |
+
+### 4. Environment & secret management
+
+| ID | Severity | Finding | Status |
+|----|----------|---------|--------|
+| SEC-ENV-01 | **MEDIUM** | No `.env` / `.env.example`; `.gitignore` lacked explicit `.env` rules | Fixed |
+| SEC-ENV-02 | **INFORMATIONAL** | Official portal URL hardcoded in multiple modules | Centralized in `src/config/appConfig.js` + `VITE_*` public vars |
+| SEC-ENV-03 | **INFORMATIONAL** | No private API keys in source (confirmed by search) | Clear |
+
+**Rule:** only public values in `VITE_*`. Never put private secrets in Vite env — they ship to the browser.
+
+### 5. Dependency audit results
+
+```
+npm audit → found 0 vulnerabilities
+```
+
+No dependency upgrades performed (none required). Lockfile retained. `sharp` remains a **dev** image tool only.
+
+### 6. Browser security requirements (host must enforce)
+
+| Header / control | Requirement | In-repo status |
+|------------------|-------------|----------------|
+| HTTPS + HSTS | Required for any real deployment | Host/CDN — not verified here |
+| `X-Content-Type-Options: nosniff` | Recommended | Templated in `public/_headers` |
+| `Referrer-Policy` | Recommended | Meta tag + `_headers` template |
+| `X-Frame-Options: DENY` / CSP `frame-ancestors` | Clickjacking defense | Templated; **unverified on live** |
+| `Permissions-Policy` | Restrict camera/mic/geo/payment | Templated |
+| CSP | Needs measurement (Google Fonts, images) | Commented example in `_headers` |
+| Secure cookies | Future auth | Backend responsibility |
+
+`vite` / `vite preview` do **not** apply `_headers`. Claim headers active only after checking production responses.
+
+### 7. API / backend integration requirements
+
+No API client layer exists (intentional).
+
+**When APIs are added:**
+
+- `src/services/` HTTP client + `src/features/<name>/api.js`
+- Base URL via public `VITE_API_BASE_URL` (origin only; auth via cookies)
+- Server validates every mutation; never trust `role` from the client
+- CORS allowlist; no `*` with credentials
+- Structured error mapping; no stack traces to clients
+
+### 8. Browser storage & privacy
+
+| Store | Contents | Risk | Status |
+|-------|----------|------|--------|
+| `localStorage` (`epassport-accessibility-settings`) | A11y prefs only | Malformed JSON / odd keys / CSS color injection | Hardened (`sanitizeSettings`) |
+| Redux (memory) | Demo `{ name, email, role }` | Tamperable; no password stored | Documented |
+| sessionStorage / cookies / IndexedDB | Unused | — | Clear |
+
+Logout clears Redux auth; a11y prefs intentionally persist.
+
+### 9. Production deployment requirements
+
+1. Build: `npm run build` → serve `dist/` over **HTTPS**.  
+2. SPA fallback: all non-file routes → `index.html` (`public/_redirects` for Netlify; nginx `try_files`; Cloudflare/Pages equivalent).  
+3. Apply security headers at CDN/host; verify with response inspection.  
+4. Do not publish source maps (build sets `sourcemap: false`).  
+5. Keep disclaimer visible — this is **not** an official government service.  
+6. Do not enable demo login as “real” account access without backend auth.
+
+### 10. Issues fixed in this phase
+
+- `.gitignore` `.env` rules + `.env.example` (public placeholders only)  
+- `src/config/appConfig.js` for public portal/contact/mode  
+- A11y settings whitelist + CSS color sanitization  
+- External link `rel="noopener noreferrer"` consistency; footer `#` links no longer force `_blank`  
+- Register uses `validateDemoLogin`; password never dispatched to Redux  
+- `build.sourcemap: false`; document `referrer` + unofficial meta description  
+- Optional `public/_headers` + `public/_redirects` templates  
+- Tests for sanitization (47 total tests still green)
+
+### 11. Issues requiring backend or infrastructure
+
+- Real authentication & authorization (SEC-AUTH-01–03)  
+- HTTPS/HSTS, live CSP, WAF, rate limits  
+- PII handling, retention, legal/privacy review for any real applicant data  
+- Official branding / government affiliation approval (product/legal)  
+- Payment or biometric flows must never be simulated in this frontend alone  
+
+### 12. Remaining security risks
+
+- Anyone can self-assign `admin`/`user` in the demo Redux store.  
+- Host misconfiguration (no SPA fallback / no headers) remains possible.  
+- Google Fonts are third-party requests (privacy/CSP consideration).  
+- Social footer links are placeholders (`#`).  
+- Disclaimer must remain; removing it would create misleading affiliation risk (**HIGH** product risk if removed).
+
+### 13. Files created / modified (Phase 5)
+
+**Created:** `src/config/appConfig.js`, `.env.example`, `public/_headers`, `public/_redirects`, `sanitizeSettings.js` (+ tests).
+
+**Modified:** `.gitignore`, `vite.config.js`, `index.html`, `constants.js`, a11y storage/apply, Register, DisclaimerBanner, AccessibilityMenu, Footer, fees `content.js`, `authSlice.js`, this audit.

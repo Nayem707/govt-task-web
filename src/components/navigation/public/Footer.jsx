@@ -72,12 +72,15 @@ export default function Footer() {
           </h3>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            {socials.map((item) => (
+            {socials.map((item) => {
+              const isExternal = /^https?:/i.test(item.href)
+              return (
               <a
                 key={item.label}
                 href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(isExternal
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
                 aria-label={item.label}
                 className="group text-ink-100 hover:border-brand-400/40 hover:bg-brand-600 hover:shadow-brand-500/25 focus-visible:ring-brand-400 focus-visible:ring-offset-ink-900 grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 ring-1 ring-white/5 transition duration-200 ring-inset hover:-translate-y-0.5 hover:text-white hover:shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
@@ -90,7 +93,7 @@ export default function Footer() {
                   {item.icon}
                 </svg>
               </a>
-            ))}
+            )})}
           </div>
         </div>
 
