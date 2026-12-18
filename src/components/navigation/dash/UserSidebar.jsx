@@ -190,7 +190,7 @@ export default function UserSidebar({
             className="absolute inset-y-0 left-0 flex h-dvh w-[min(85vw,22rem)] flex-col overflow-hidden bg-white shadow-2xl"
             initial={shouldReduceMotion ? false : { x: '-100%' }}
             animate={{ x: 0 }}
-            exit={shouldReduceMotion ? undefined : { x: '-100%' }}
+            exit={shouldReduceMotion ? { x: 0 } : { x: '-100%' }}
             transition={{
               duration: shouldReduceMotion ? 0 : 0.25,
               ease: 'easeInOut',
