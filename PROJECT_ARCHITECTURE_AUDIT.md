@@ -1121,3 +1121,88 @@ Logout clears Redux auth; a11y prefs intentionally persist.
 **Created:** `src/config/appConfig.js`, `.env.example`, `public/_headers`, `public/_redirects`, `sanitizeSettings.js` (+ tests).
 
 **Modified:** `.gitignore`, `vite.config.js`, `index.html`, `constants.js`, a11y storage/apply, Register, DisclaimerBanner, AccessibilityMenu, Footer, fees `content.js`, `authSlice.js`, this audit.
+
+---
+
+## T. Phase 6 – User Dashboard Pages & Routing (2026-12-18)
+
+### 1. User dashboard architecture
+
+- Feature module: `src/features/user-portal/` (paths, nav, demo data).
+- Shell: `UserLayout` + `UserSidebar` + `UserDashHeader` (no per-page chrome duplication).
+- Pages under `src/pages/dash/user/*`, lazy-loaded from `dash.route.jsx`.
+- Auth: existing `RequireAuth role="user"`; demo Redux user only.
+- Shared UI: `src/components/dash/*` + existing `Button` / `FormField` / `Input`.
+
+### 2. Implemented pages and routes
+
+| Route | Page |
+|-------|------|
+| `/user` → `/user/dashboard` | redirect |
+| `/user/dashboard` | Overview |
+| `/user/applications` | Applications list |
+| `/user/applications/:applicationId` | Application detail |
+| `/user/apply` | Demo apply form (UI-only) |
+| `/user/tracking` | Demo tracking |
+| `/user/profile` | Profile (auth + demo fields) |
+| `/user/settings` | Settings (points to existing a11y menu) |
+| `/user/notifications` | Notifications |
+| `/user/support` | Help & links |
+| `/user/*` (unknown) | `UserNotFound` |
+| `/app`, `/app/*` | **Redirect → `/user/dashboard`** |
+
+### 3. Layout changes
+
+- Fixed desktop sidebar (icon rail → full labels at `lg`).
+- Mobile drawer + hamburger in `UserDashHeader`.
+- Sticky portal header (user chip, notification badge).
+- Content container `max-w-6xl` with consistent padding.
+- Removed compact public `Header` from user shell (portal-specific chrome).
+
+### 4. Navigation changes
+
+- Sidebar groups: প্রধান + অ্যাকাউন্ট; every item maps to a live route.
+- Logout remains in sidebar.
+- Post-login home is `/user/dashboard` (`authPaths.homeFor`).
+
+### 5. Dynamic route parameters
+
+- `:applicationId` via `useParams` + `getDemoApplication`.
+- Missing IDs → empty/not-found state (not a crash).
+
+### 6. Query parameter behavior
+
+- Applications: `?status=&search=&page=` via `useSearchParams` (replace updates).
+- Tracking: `?ref=`.
+- Notifications: `?filter=unread|all`.
+- Invalid status falls back to “all”; page clamped to available range.
+
+### 7. Reusable components introduced
+
+`DemoNotice`, `PageHeader`, `StatusBadge`, `EmptyState`, `StatCard`, `UserDashHeader`.
+
+### 8. State and demo data
+
+- Demo data centralized in `features/user-portal/demoData.js` (explicitly non-official).
+- Temporary UI (mobile menu, mark-read) stays local.
+- No invented API/persistence.
+
+### 9. Files created / modified
+
+**Created:** user-portal feature; dash components; user pages (Overview, Applications*, Apply, Tracking, Profile, Settings, Notifications, Support, UserNotFound); path/list tests.
+
+**Modified:** `dash.route.jsx`, `UserLayout`, `UserSidebar`, `authPaths` (+ tests), login/guard tests; deleted legacy `Dashboard.jsx`.
+
+### 10. Test and build results
+
+| Check | Result |
+|-------|--------|
+| `npm test` | **53 passed** |
+| `npm run lint` | Pass (pre-existing Fast Refresh warnings) |
+| `npm run build` | Pass (per-page user chunks) |
+
+### 11. Remaining backend requirements
+
+- Real application CRUD, tracking, notifications, profile persistence.
+- Server-side authorization (client guards remain demo-only).
+- Official workflow content must come from product/legal — not invented here.

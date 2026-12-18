@@ -1,1 +1,12 @@
-export { default as Dashboard } from './Dashboard.jsx'
+export { default as Overview } from './Overview.jsx'
+export { default as ApplicationsList } from './ApplicationsList.jsx'
+export { default as ApplicationDetail } from './ApplicationDetail.jsx'
+export { default as Apply } from './Apply.jsx'
+export { default as Tracking } from './Tracking.jsx'
+export { default as Profile } from './Profile.jsx'
+export { default as Settings } from './Settings.jsx'
+export { default as Notifications } from './Notifications.jsx'
+export { default as Support } from './Support.jsx'
+export { default as UserNotFound } from './UserNotFound.jsx'
+/** @deprecated Use Overview — kept for any stale imports */
+export { default as Dashboard } from './Overview.jsx'

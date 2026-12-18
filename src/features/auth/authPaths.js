@@ -1,7 +1,9 @@
+import { USER_HOME, isUserPortalPath } from '../user-portal'
+
 /** Demo auth helpers — not production security. */
 
 export function homeFor(user) {
-  return user?.role === 'admin' ? '/admin' : '/app'
+  return user?.role === 'admin' ? '/admin' : USER_HOME
 }
 
 /**
@@ -20,11 +22,12 @@ export function resolvePostLoginPath(user, from) {
   if (from.startsWith('/admin') && user?.role !== 'admin') {
     return home
   }
-  if (
-    (from === '/app' || from.startsWith('/app/')) &&
-    user?.role !== 'user'
-  ) {
+  if (isUserPortalPath(from) && user?.role !== 'user') {
     return home
+  }
+  // Legacy /app bookmarks → canonical dashboard for users
+  if (user?.role === 'user' && (from === '/app' || from.startsWith('/app/'))) {
+    return USER_HOME
   }
   return from
 }

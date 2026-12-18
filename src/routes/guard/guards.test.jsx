@@ -9,7 +9,7 @@ function ProtectedApp() {
   return (
     <Routes>
       <Route element={<RequireAuth role="user" />}>
-        <Route path="/app" element={<h1>User dashboard</h1>} />
+        <Route path="/user/dashboard" element={<h1>User dashboard</h1>} />
       </Route>
       <Route element={<RequireAuth role="admin" />}>
         <Route path="/admin" element={<h1>Admin dashboard</h1>} />
@@ -24,13 +24,16 @@ function ProtectedApp() {
 
 describe('RequireAuth', () => {
   it('redirects guests to login and preserves from path', () => {
-    renderWithProviders(<ProtectedApp />, { route: '/app', user: null })
+    renderWithProviders(<ProtectedApp />, {
+      route: '/user/dashboard',
+      user: null,
+    })
     expect(screen.getByRole('heading', { name: 'Login page' })).toBeInTheDocument()
   })
 
   it('allows matching role access', () => {
     renderWithProviders(<ProtectedApp />, {
-      route: '/app',
+      route: '/user/dashboard',
       user: { role: 'user', email: 'u@x.com' },
     })
     expect(

@@ -9,7 +9,7 @@ function LoginHarness() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route path="/app" element={<h1>User home</h1>} />
+      <Route path="/user/dashboard" element={<h1>User home</h1>} />
       <Route path="/admin" element={<h1>Admin home</h1>} />
     </Routes>
   )
@@ -28,7 +28,7 @@ describe('Login', () => {
     expect(screen.queryByRole('heading', { name: 'User home' })).not.toBeInTheDocument()
   })
 
-  it('signs in a demo user and lands on /app', async () => {
+  it('signs in a demo user and lands on /user/dashboard', async () => {
     const user = userEvent.setup()
     const { store } = renderWithProviders(<LoginHarness />, { route: '/login' })
 
