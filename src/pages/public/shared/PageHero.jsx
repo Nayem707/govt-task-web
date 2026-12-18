@@ -3,9 +3,9 @@ export default function PageHero({
   title,
   description,
   meta,
-  imageSrc = "/images/passports.png",
+  imageSrc = "/images/passports.webp",
   imageAlt = "বাংলাদেশ ই-পাসপোর্ট",
-  backgroundImage = "/images/page-hero-bangladesh.jpeg",
+  backgroundImage = "/images/page-hero-bangladesh.webp",
 }) {
   return (
     <div className="relative isolate overflow-hidden py-4 sm:py-6 md:py-5 lg:py-8">
@@ -13,12 +13,14 @@ export default function PageHero({
         <picture className="pointer-events-none absolute inset-0">
           <source
             media="(max-width: 1023px)"
-            srcSet="/images/hero-bangladesh-background.jpeg"
+            srcSet="/images/hero-bangladesh-background.webp"
           />
           <img
             src={backgroundImage}
             alt=""
             aria-hidden="true"
+            width={1600}
+            height={225}
             className="h-full w-full object-cover object-center opacity-25 sm:opacity-35 md:opacity-45 lg:opacity-60"
             loading="eager"
             decoding="async"

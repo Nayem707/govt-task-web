@@ -11,9 +11,11 @@ export default function EPassportChrome({ children, headerCompact = false }) {
       <Header compact={headerCompact} />
       {children}
       <img
-        src="/images/footer_top_bg.png"
+        src="/images/footer_top_bg.webp"
         alt=""
         aria-hidden="true"
+        width={1920}
+        height={240}
         className="block h-auto w-full"
         loading="lazy"
         decoding="async"

@@ -27,7 +27,9 @@ export default function SuperExpressdelivery() {
 
             {/* Image: centered on mobile, inline on larger screens */}
             <img
-              src="/images/passports.png"
+              src="/images/passports.webp"
+              width={800}
+              height={518}
               alt="বাংলাদেশের ই-পাসপোর্ট"
               loading="lazy"
               decoding="async"

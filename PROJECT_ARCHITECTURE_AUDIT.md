@@ -780,11 +780,101 @@ Current Contact/Status/Login submit paths remain client-only redirects / demo lo
 - HowItWorks illustration asset weight still significant (maintainability improved; payload not optimized).
 - Dashboard pages remain placeholders.
 
-### 13. Recommendations for Phase 3
+### 13. Recommendations (post–Phase 2)
 
-1. Real authentication + session persistence; keep guards, replace demo `login`.
-2. Introduce `src/services` + feature API modules when first real endpoint lands.
-3. Unify Register/About/admin visuals with brand tokens (or explicitly mark them as internal tooling).
-4. Route/data performance: illustration lazy chunks, image strategy, optional admin demo entry (ISSUE-012).
-5. Add a minimal test harness (Vitest) for auth paths, hooks, and UI primitives.
-6. Only then consider Modal/Select/etc. if multiple consumers appear.
+- **Phase 3** (performance): see section Q below — **completed**.
+- Later: real auth, API services, design-system unification, tests, admin demo entry (ISSUE-012).
+
+---
+
+## Q. Phase 3 – Performance Optimization (2026-12-18)
+
+Scope: measure bottlenecks, optimize load/runtime without redesign, new features, API work, or Phase 4.
+
+### 1. Identified performance bottlenecks
+
+| Bottleneck | Evidence | Impact |
+|------------|----------|--------|
+| Multi‑MB raster assets on hot paths | `footer_top_bg.png` 1.9 MB on every chrome page; hero/docs/passports 0.7–1.8 MB | LCP, bandwidth, CLS risk |
+| Duplicate / oversized font loading | `index.html` Inter+Noto **and** `index.css` `@import` Google Sans + full Lato + full-axis Roboto; unused `.lato-*` utilities | FCP/LCP, render-blocking CSS |
+| Monolithic main JS | Pre-opt `index-*.js` **458 KB** (gzip **147 KB**) including a11y + vendors | TBT, parse cost |
+| Eager AccessibilityMenu | Mounted on every route; pulled menu JS/CSS into critical path | Initial JS/CSS |
+| Eager below-fold landing | HowItWorks SVG illustrations + Documents/FAQ with hero | Landing JS weight |
+| Smooth `scrollTo` on every route change | `ScrollToTop` used `behavior: 'smooth'` | Extra main-thread work / INP |
+| Reading-guide `pointermove` → setState every event | AccessibilityMenu | Unnecessary re-renders when guide on |
+
+### 2. Changes implemented
+
+- **Images:** WebP pipeline (`scripts/optimize-images.mjs` + `npm run optimize:images`); hot-path `src` updated to `.webp`; width/height / `fetchPriority` / lazy where appropriate.
+- **Fonts:** Single stylesheet — Roboto 400/500/700 + Noto Sans Bengali 400/600/700; removed Inter, Lato matrix, full-axis Roboto, CSS `@import` fonts, unused font utility classes; `prefers-reduced-motion` scroll override.
+- **Bundles:** Vite `manualChunks` for `react`, `router`, `redux`, `motion`; AccessibilityMenu lazy + Suspense; landing below-fold sections lazy (direct imports so Hero/Services stay separate from HowItWorks illustrations).
+- **Runtime:** Instant route scroll; a11y panel respects `useReducedMotion`; reading guide updates via `requestAnimationFrame`.
+
+**Not done (no clear win / out of scope):** blanket `memo`/`useMemo`; removing `motion` (still needed for nav/FAQ); deleting unused original PNGs (kept as source for re-encode); Lighthouse CI (not configured).
+
+### 3. Files modified / created
+
+**Created:** `scripts/optimize-images.mjs`; `public/images/**/*.webp` (and payment-logo webps).
+
+**Modified:** `vite.config.js`, `index.html`, `src/index.css`, `src/routes/index.jsx`, `src/pages/public/landing/Landing.jsx`, hero/how-it-works/documents/services/super-express/PageHero/About/Services/Fees content, `EPassportChrome.jsx`, `AccessibilityMenu.jsx`, `package.json`.
+
+### 4. Dependencies
+
+| Change | Justification |
+|--------|----------------|
+| Added **devDependency** `sharp` | One-shot / repeatable WebP encoding for Phase 3 assets |
+| No runtime deps added | — |
+| No deps removed | All runtime packages still used |
+
+### 5. Before / after bundle measurements
+
+**JS (production build)**
+
+| Metric | Before (Phase 2 baseline) | After Phase 3 |
+|--------|---------------------------|---------------|
+| Largest app chunk | `index-*.js` **458.05 KB** (gzip **146.61 KB**) | `index-*.js` **43.10 KB** (gzip **11.66 KB**) |
+| Vendor split | Mostly inlined in main | `react` 210 KB / `motion` 162 KB / `router` 38 KB / `redux` 24 KB (cached separately) |
+| Accessibility | In main | `AccessibilityMenu-*.js` **31.58 KB** (gzip **8.42 KB**) deferred |
+| Landing | Combined sections ~eager | `landing` **4.5 KB**; `HowItWorksSection` **13.6 KB**, `DocumentsNotices` **8.1 KB**, `FaqSection` **2.3 KB** async |
+| CSS main | **86.95 KB** (gzip **14.54 KB**) | **80.39 KB** (gzip **13.05 KB**) + a11y CSS **5.37 KB** deferred |
+
+**Images (hot path examples)**
+
+| Asset | Before | After (WebP) |
+|-------|--------|--------------|
+| `footer_top_bg` | 1893 KB | **108 KB** |
+| `passport-documents-overview` | 1761 KB | **127 KB** |
+| `passports` | 1458 KB | **59 KB** |
+| `bd-epassport` | 942 KB | **32 KB** |
+| `home-hero-bangladesh` | 701 KB | **82 KB** |
+| Approx. savings vs originals encoded | — | **~8.3 MB** |
+
+### 6. Lighthouse / Core Web Vitals
+
+- **Not run in CI** (no Lighthouse automation in repo).
+- Expected directional wins: LCP (hero/footer bytes), FCP (fonts + smaller CSS/JS critical path), CLS (image dimensions), INP (scroll + rAF guide). Treat as **unverified** until measured in Chrome under comparable throttling.
+
+### 7. Improvements that could not be verified here
+
+- Exact Lighthouse score deltas.
+- Mobile network waterfalls.
+- Long-term cache hit rates from vendor chunks.
+- Visual pixel-diff of Roboto vs previous Google Sans–first stack (intentional font slim; stack still sans-serif brand-compatible).
+
+### 8. Remaining performance risks
+
+- `motion` (~162 KB) still on public chrome (mobile menu / FAQ / FadeIn).
+- HowItWorks inline SVGs still non-trivial JS when that section loads.
+- Original large PNG/JPEG files remain in `public/images` (unused by app paths but still ship if copied wholesale to host).
+- Unused header art (`passport-*-header.png`, `epassport-steps.png`, etc.) not optimized.
+- Demo auth / no HTTP caching headers (hosting concern).
+- No automated performance budget in CI.
+
+### 9. Recommended next steps
+
+1. Hosting: long-cache hashed assets; optionally stop publishing unused original rasters.
+2. Optional AVIF alongside WebP for hero/footer.
+3. Consider CSS/`content-visibility` for long landing sections if field LCP still weak.
+4. Only replace Motion if a lighter accordion/menu animation is designed.
+5. Add Lighthouse CI or Web Vitals RUM before claiming production CWV gains.
+6. Phase 4+ product work (real auth, APIs) remains separate from performance.

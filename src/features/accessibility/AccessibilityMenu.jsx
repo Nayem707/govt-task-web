@@ -26,7 +26,7 @@ import {
   WrenchScrewdriverIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import './accessibility.css'
 import {
@@ -184,8 +184,10 @@ export default function AccessibilityMenu() {
   const dialogRef = useRef(null)
   const triggerRef = useRef(null)
   const previouslyFocused = useRef(null)
+  const guideRaf = useRef(0)
   const [open, setOpen] = useState(false)
   const [guideY, setGuideY] = useState(0)
+  const shouldReduceMotion = useReducedMotion()
   const {
     settings,
     fontPercent,
@@ -251,9 +253,19 @@ export default function AccessibilityMenu() {
   useEffect(() => {
     if (!settings.readingGuide) return undefined
 
-    const onMove = (event) => setGuideY(event.clientY)
+    const onMove = (event) => {
+      const y = event.clientY
+      if (guideRaf.current) return
+      guideRaf.current = window.requestAnimationFrame(() => {
+        guideRaf.current = 0
+        setGuideY(y)
+      })
+    }
     window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      if (guideRaf.current) window.cancelAnimationFrame(guideRaf.current)
+    }
   }, [settings.readingGuide])
 
   const triggerSize = settings.largeWidget
@@ -298,9 +310,9 @@ export default function AccessibilityMenu() {
               type="button"
               aria-label="মেনু বন্ধ করুন"
               className="absolute inset-0 bg-ink-950/40"
-              initial={{ opacity: 0 }}
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0 }}
               onClick={close}
             />
 
@@ -311,10 +323,14 @@ export default function AccessibilityMenu() {
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
-              initial={{ x: '100%' }}
+              initial={shouldReduceMotion ? false : { x: '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+              exit={shouldReduceMotion ? undefined : { x: '100%' }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 380, damping: 36 }
+              }
               className="relative flex h-dvh w-full max-w-[100vw] flex-col overflow-hidden border-l border-brand-100 bg-white shadow-2xl sm:max-w-md md:max-w-lg"
             >
               <header className="shrink-0 bg-brand-800 px-3 py-3 text-white sm:px-5 sm:py-4">

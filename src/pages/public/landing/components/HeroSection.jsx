@@ -44,8 +44,12 @@ export default function HeroSection() {
     <section className="text-ink-900 relative isolate overflow-hidden bg-[#f7f8f1]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
-          src="/images/home-hero-bangladesh.jpeg"
+          src="/images/home-hero-bangladesh.webp"
           alt=""
+          width={1600}
+          height={375}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-x-0 bottom-0 h-auto w-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_28%)] select-none"
           draggable={false}
         />
@@ -148,7 +152,10 @@ export default function HeroSection() {
             </ol>
             <div className="">
               <img
-                src="/images/bd-epassport.png"
+                src="/images/bd-epassport.webp"
+                width={512}
+                height={683}
+                decoding="async"
                 alt="সবুজ রঙের বাংলাদেশ ই-পাসপোর্টের প্রচ্ছদ"
                 className=""
                 draggable={false}

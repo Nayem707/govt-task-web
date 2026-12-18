@@ -99,11 +99,13 @@ export default function ServicesSection() {
           <FadeIn className="lg:col-span-5" delay={0.08}>
             <div className="ring-offset-brand-50 relative h-full min-h-[280px] overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50 ring-4 ring-white ring-offset-2 sm:min-h-[340px] lg:min-h-[420px]">
               <img
-                src="/images/passports.png"
+                src="/images/passports.webp"
+                width={800}
+                height={518}
                 alt="বাংলাদেশের পাসপোর্টের প্রচ্ছদ"
-                width={1228}
-                height={1024}
                 className="absolute inset-0 h-full w-full object-contain p-6 drop-shadow-[0_20px_20px_rgba(15,23,42,0.2)] sm:p-10"
+                loading="lazy"
+                decoding="async"
                 draggable={false}
               />
             </div>

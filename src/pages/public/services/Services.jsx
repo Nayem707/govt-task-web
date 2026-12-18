@@ -174,7 +174,7 @@ export default function Services() {
       <div className="relative mx-auto max-w-7xl px-4 py-7 sm:py-10">
         <header className="relative isolate overflow-hidden rounded-xl border border-white/80 bg-emerald-50/60">
           <img
-            src="/images/home-hero-bangladesh.jpeg"
+            src="/images/home-hero-bangladesh.webp"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover object-center opacity-45"

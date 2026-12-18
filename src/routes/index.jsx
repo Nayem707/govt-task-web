@@ -1,10 +1,9 @@
-import { lazy } from 'react'
+import { lazy, Suspense } from 'react'
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { PublicLayout } from '../components/layouts/public'
 import RouteError from '../components/routing/RouteError.jsx'
 import SuspenseOutlet from '../components/routing/SuspenseOutlet.jsx'
-import { AccessibilityMenu } from '../features/accessibility'
 import { authRoutes } from './auth.route'
 import { dashRoutes } from './dash.route'
 import { publicRoutes } from './public.route'
@@ -13,11 +12,16 @@ const NotFound = lazy(() =>
   import('../pages/public/not-found').then((m) => ({ default: m.NotFound })),
 )
 
+const AccessibilityMenu = lazy(() =>
+  import('../features/accessibility/AccessibilityMenu.jsx'),
+)
+
 function ScrollToTop() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    // Instant jump avoids smooth-scroll work on every navigation (INP/TBT).
+    window.scrollTo(0, 0)
   }, [pathname])
 
   return null
@@ -42,7 +46,9 @@ export default function AppRoutes() {
           </Route>
         </Route>
       </Routes>
-      <AccessibilityMenu />
+      <Suspense fallback={null}>
+        <AccessibilityMenu />
+      </Suspense>
     </BrowserRouter>
   )
 }

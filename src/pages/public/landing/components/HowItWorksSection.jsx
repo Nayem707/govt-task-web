@@ -49,7 +49,9 @@ export default function HowItWorksSection({ showHeader = true }) {
           delay={0.08}
         >
           <img
-            src="/images/bd-epassport.png"
+            src="/images/bd-epassport.webp"
+            width={512}
+            height={683}
             alt="বাংলাদেশ ই-পাসপোর্টের কভার"
             loading="lazy"
             decoding="async"

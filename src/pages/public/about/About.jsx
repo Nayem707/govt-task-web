@@ -8,7 +8,7 @@ export default function About() {
         eyebrow="ABOUT"
         title="A starter, not a framework."
         description="This app is React 19, Tailwind CSS v4, and Redux Toolkit on Vite. The landing page is a route. Auth and accessibility live as features. Nothing else is wired until you add it."
-        imageSrc="/images/passports.png"
+        imageSrc="/images/passports.webp"
         imageAlt="Bangladesh e-Passport covers"
       />
       <div className="mx-auto max-w-5xl px-6 py-20">

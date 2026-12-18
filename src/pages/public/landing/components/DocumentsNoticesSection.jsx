@@ -218,7 +218,9 @@ export default function DocumentsNoticesSection() {
           <FadeIn className="flex items-center justify-center" delay={0.16}>
             <figure id="notices" className="flex items-center justify-center">
               <img
-                src="/images/passport-documents-overview.png"
+                src="/images/passport-documents-overview.webp"
+                width={960}
+                height={720}
                 alt="পাসপোর্ট, জাতীয় পরিচয়পত্র ও আবেদনসংক্রান্ত কাগজপত্র"
                 loading="lazy"
                 decoding="async"
