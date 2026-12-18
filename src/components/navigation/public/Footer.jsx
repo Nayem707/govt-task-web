@@ -146,21 +146,22 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Floating Support / Help Trigger Slot (Bottom Right) */}
+      {/* Floating Support — stacked above accessibility button */}
       <a
         href="#contact"
         aria-label="সহায়তা ও যোগাযোগ"
-        className="from-brand-500 to-brand-700 shadow-brand-900/40 hover:from-brand-400 hover:to-brand-600 hover:shadow-brand-500/30 focus-visible:ring-brand-300 focus-visible:ring-offset-ink-900 fixed right-4 bottom-4 z-30 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:right-6 sm:bottom-6"
+        className="fixed right-5 bottom-[4.75rem] z-30 flex size-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-brand-600 text-white shadow-[0_8px_24px_rgba(6,95,70,0.3)] transition hover:bg-brand-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
       >
         <svg
           viewBox="0 0 24 24"
-          className="h-7 w-7"
+          className="size-6"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
+          data-a11y-keep
         >
           <path d="M4 13a8 8 0 0 1 16 0" />
           <rect x="3" y="13" width="3.5" height="6" rx="1.5" />

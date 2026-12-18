@@ -265,7 +265,7 @@ export default function AccessibilityMenu() {
         aria-expanded={open}
         aria-controls="accessibility-menu-dialog"
         onClick={() => setOpen(true)}
-        className={`fixed right-5 bottom-5 z-[70] inline-flex ${triggerSize} cursor-pointer items-center justify-center rounded-full bg-brand-800 text-white shadow-[0_8px_24px_rgba(6,95,70,0.35)] transition hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+        className={`fixed right-5 bottom-5 z-[70] inline-flex ${triggerSize} shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/20 bg-brand-600 text-white shadow-[0_8px_24px_rgba(6,95,70,0.3)] transition hover:bg-brand-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
           open ? 'pointer-events-none opacity-0' : ''
         }`}
         title="অ্যাক্সেসিবিলিটি মেনু"
