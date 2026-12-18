@@ -1,10 +1,14 @@
 # Project Architecture Audit
 
+![Landing page hero section](public/images/audit-hero-screenshot.png)
+
 **Project:** `react-boilerplate` (Bangladesh e-Passport portal redesign + boilerplate shells)  
 **Stack:** React 19, Vite 8, React Router 8, Redux Toolkit, Tailwind CSS v4, Motion, Heroicons  
-**Audit date:** 2026-12-18  
+**Audit date:** 2026-12-18 (updated: 23:29)
 **Scope:** Full source inspection under `src/`, `package.json`, `vite.config.js`, routing, auth, layouts, features  
-**Mode:** Audit only — no code or dependency changes were made
+**Mode:** Architecture audit and visual documentation; the landing hero screenshot was captured from the running local app.
+
+> **Visual reference:** Landing-page hero captured on 2026-12-18 from `http://localhost:5173/`.
 
 ---
 
