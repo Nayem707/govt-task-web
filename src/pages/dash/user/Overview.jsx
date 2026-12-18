@@ -32,7 +32,7 @@ export default function Overview() {
         title={`স্বাগতম, ${user?.name || 'ব্যবহারকারী'}`}
         description="ডেমো ই-পাসপোর্ট ব্যবহারকারী পোর্টাল — আবেদন ও স্ট্যাটাস দেখুন।"
         actions={
-          <Button to={USER_PATHS.apply} size="compact">
+          <Button to={USER_PATHS.apply} size="compact" className="relative z-0">
             নতুন আবেদন
           </Button>
         }

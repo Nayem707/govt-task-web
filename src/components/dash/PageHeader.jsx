@@ -5,7 +5,7 @@ export default function PageHeader({
   breadcrumb = null,
 }) {
   return (
-    <header className="mb-6 sm:mb-8">
+    <div className="mb-6 sm:mb-8">
       {breadcrumb ? <div className="mb-3">{breadcrumb}</div> : null}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
@@ -19,9 +19,11 @@ export default function PageHeader({
           ) : null}
         </div>
         {actions ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
+          <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto">
+            {actions}
+          </div>
         ) : null}
       </div>
-    </header>
+    </div>
   )
 }

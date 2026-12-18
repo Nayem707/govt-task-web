@@ -29,7 +29,7 @@ export default function UserLayout() {
         onClose={() => setMobileOpen(false)}
       />
 
-      <div className="sm:ml-20 lg:ml-[280px]">
+      <div className="lg:ml-[280px]">
         <UserDashHeader onMenuOpen={() => setMobileOpen(true)} />
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
           <Outlet />

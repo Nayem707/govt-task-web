@@ -14,7 +14,7 @@ const variantClassNames = {
 };
 
 const buttonClassName =
-  "group relative z-30 inline-flex cursor-pointer items-center justify-center overflow-hidden shadow-sm ring-1 ring-offset-2 transition-all ease hover:-translate-y-0.5 hover:shadow-md active:translate-y-0";
+  "group relative isolate inline-flex cursor-pointer items-center justify-center overflow-hidden shadow-sm ring-1 ring-offset-2 transition-all ease hover:-translate-y-0.5 hover:shadow-md active:translate-y-0";
 
 export default function Button({
   children,
